@@ -15,6 +15,9 @@ export const SITE = {
   years: 8,
   // Single tag pipe. Real container is supplied via PUBLIC_GTM_ID at build time.
   gtmId: import.meta.env.PUBLIC_GTM_ID || "GTM-N67SX2N9",
+  // GA4 measurement ID, loaded directly (Consent Mode gated) so analytics works
+  // without requiring a GA4 tag to be configured inside GTM first.
+  ga4Id: import.meta.env.PUBLIC_GA4_ID || "G-YQRCT6LB0E",
   turnstileSiteKey:
     import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA",
   price: "$1000",

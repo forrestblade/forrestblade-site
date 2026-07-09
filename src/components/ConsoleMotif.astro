@@ -39,6 +39,8 @@
 <style is:global>
   .console-panel {
     margin: 0;
+    width: 100%;
+    max-width: 100%;
     background: var(--color-console);
     border: 1px solid rgba(62, 207, 142, 0.18);
     border-radius: 10px;
@@ -94,6 +96,25 @@
     gap: 0.35rem;
     font-size: 0.78rem;
     line-height: 1.5;
+    overflow: hidden;
+  }
+  @media (max-width: 640px) {
+    .console-bar,
+    .console-foot {
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+    }
+    .console-lines {
+      padding: 0.75rem;
+      min-height: 9.5rem;
+      font-size: 0.7rem;
+    }
+    .console-title {
+      font-size: 0.72rem;
+    }
+    .console-badge {
+      font-size: 0.66rem;
+    }
   }
   .console-lines li {
     color: #c8ccd0;

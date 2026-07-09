@@ -25,6 +25,7 @@ const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const canonical = new URL(pathname, SITE.origin).href;
 const ogUrl = new URL(ogImage, SITE.origin).href;
 const gtmId = SITE.gtmId;
+const gaId = SITE.ga4Id;
 
 // Site-wide structured data: Person, ProfessionalService, WebSite.
 const baseGraph = {
@@ -146,7 +147,7 @@ const extraJsonLd = jsonLd
       3. Console mirror installed around dataLayer.push.
       4. GTM (the single tag pipe) loaded last.
     -->
-    <script is:inline define:vars={{ gtmId }}>
+    <script is:inline define:vars={{ gtmId, gaId }}>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         window.dataLayer.push(arguments);
@@ -177,7 +178,12 @@ const extraJsonLd = jsonLd
         });
       }
 
-      window.__fbEvents = window.__fbEvents || [];
+      try {
+        window.__fbEvents = JSON.parse(sessionStorage.getItem("fb_events") || "[]");
+      } catch (e) {
+        window.__fbEvents = [];
+      }
+      if (!Array.isArray(window.__fbEvents)) window.__fbEvents = [];
       var SPEC = {
         consent_update: 1,
         cta_click: 1,
@@ -192,6 +198,9 @@ const extraJsonLd = jsonLd
         if (!name || !SPEC[name]) return;
         window.__fbEvents.push(item);
         if (window.__fbEvents.length > 6) window.__fbEvents.shift();
+        try {
+          sessionStorage.setItem("fb_events", JSON.stringify(window.__fbEvents));
+        } catch (e) {}
         try {
           window.dispatchEvent(new CustomEvent("fb:event", { detail: item }));
         } catch (e) {}
@@ -230,6 +239,16 @@ const extraJsonLd = jsonLd
           j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
           f.parentNode.insertBefore(j, f);
         })(window, document, "script", "dataLayer", gtmId);
+      }
+
+      // GA4 loaded directly and gated by the Consent Mode defaults set above.
+      if (gaId) {
+        var gaScript = document.createElement("script");
+        gaScript.async = true;
+        gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + gaId;
+        document.head.appendChild(gaScript);
+        gtag("js", new Date());
+        gtag("config", gaId);
       }
     </script>
 
