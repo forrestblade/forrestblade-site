@@ -1,7 +1,3 @@
-# Cloudflare Pages project config.
-# pages_build_output_dir is REQUIRED: it tells Cloudflare's build system this is
-# a Pages project (not a Worker), so it deploys with `wrangler pages deploy`
-# and picks up the Pages Function in /functions automatically.
 name = "forrestblade-site"
 compatibility_date = "2025-01-01"
 pages_build_output_dir = "./dist"
