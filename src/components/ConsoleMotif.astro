@@ -31,7 +31,12 @@
   </p>
 </figure>
 
-<style>
+<!--
+  is:global is required: the log lines are injected at runtime by console.ts,
+  so Astro's scoped styles would not reach them (dark text on dark = invisible).
+  Class names are namespaced with console- to keep this safe.
+-->
+<style is:global>
   .console-panel {
     margin: 0;
     background: var(--color-console);
@@ -97,7 +102,7 @@
     text-overflow: ellipsis;
   }
   .console-time {
-    color: #6f767c;
+    color: #8b9299;
   }
   .console-event {
     color: var(--color-signal);

@@ -1,3 +1,7 @@
+# Cloudflare Pages project config.
+# The deploy command is `npx wrangler pages deploy dist`, so the output
+# directory is passed there. We only need the project name (so wrangler knows
+# which Pages project to publish to) and a compatibility date for the Function.
+# The Pages Function in /functions is compiled and uploaded automatically.
 name = "forrestblade-site"
 compatibility_date = "2025-01-01"
-pages_build_output_dir = "dist"
