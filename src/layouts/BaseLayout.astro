@@ -192,6 +192,9 @@ const extraJsonLd = jsonLd
         form_submit: 1,
         outbound_click: 1,
       };
+      // Mirror spec events into the hero console. Called once per event from the
+      // typed track() helper, so there is no double-firing from GTM re-wrapping
+      // dataLayer.push.
       window.__fbMirror = function (item) {
         if (!item || typeof item !== "object") return;
         var name = item.event;
@@ -205,28 +208,6 @@ const extraJsonLd = jsonLd
           window.dispatchEvent(new CustomEvent("fb:event", { detail: item }));
         } catch (e) {}
       };
-
-      function wrapPush() {
-        var dl = window.dataLayer;
-        if (dl.push && dl.push.__fbWrapped) return;
-        var real = dl.push;
-        var wrapped = function () {
-          for (var i = 0; i < arguments.length; i++) {
-            try {
-              window.__fbMirror(arguments[i]);
-            } catch (e) {}
-          }
-          return real.apply(dl, arguments);
-        };
-        wrapped.__fbWrapped = true;
-        dl.push = wrapped;
-      }
-      wrapPush();
-      var tries = 0;
-      var iv = setInterval(function () {
-        wrapPush();
-        if (++tries > 25) clearInterval(iv);
-      }, 200);
 
       if (gtmId) {
         (function (w, d, s, l, i) {

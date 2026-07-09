@@ -2,11 +2,17 @@
 // names and params stay consistent with the spec in MEASUREMENT.md.
 import type { FbEvent } from "./events";
 
-/** Push a spec event to the dataLayer. GTM is the single tag pipe. */
+/** Push a spec event to the dataLayer, and mirror it into the hero console. */
 export function track(payload: FbEvent): void {
   if (typeof window === "undefined") return;
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ ...payload });
+  // Mirror a clean copy into the console panel (single source, no double-fire).
+  try {
+    window.__fbMirror?.({ ...payload });
+  } catch {
+    /* console panel is non-critical */
+  }
 }
 
 export function trackCta(ctaId: string, ctaLocation: string): void {
