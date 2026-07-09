@@ -1,0 +1,34 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import CtaButton from "../components/CtaButton.astro";
+
+const title = "Page not found | Forrest Blade";
+const description = "That page does not exist. Here is the way back.";
+---
+
+<BaseLayout title={title} description={description} noindex={true}>
+  <Section width="narrow" class="pt-20 md:pt-28">
+    <p class="font-mono text-sm text-accent">status: 404</p>
+    <h1 class="mt-4 text-4xl font-semibold md:text-5xl">
+      This page is not here.
+    </h1>
+    <p class="mt-6 text-lg text-muted">
+      The link is broken or the page moved. Nothing tragic. Here is the way back
+      to the parts that work.
+    </p>
+    <ul class="mt-8 grid gap-2 text-sm">
+      <li><a class="font-medium text-accent hover:underline" href="/">Home</a></li>
+      <li><a class="font-medium text-accent hover:underline" href="/services">Services</a></li>
+      <li><a class="font-medium text-accent hover:underline" href="/about">About</a></li>
+      <li>
+        <a class="font-medium text-accent hover:underline" href="/how-this-site-is-measured"
+          >How this site is measured</a
+        >
+      </li>
+    </ul>
+    <div class="mt-10">
+      <CtaButton ctaId="notfound_audit" ctaLocation="404" />
+    </div>
+  </Section>
+</BaseLayout>

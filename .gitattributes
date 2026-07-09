@@ -1,0 +1,9 @@
+# Normalize line endings to LF for text; treat assets as binary.
+* text=auto eol=lf
+
+*.woff2 binary
+*.ttf   binary
+*.webp  binary
+*.png   binary
+*.jpg   binary
+*.ico   binary

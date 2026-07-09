@@ -1,0 +1,46 @@
+---
+// Dismissible consent banner (not a wall). No pre-ticked boxes, no dark
+// patterns. Hidden by default; the client script reveals it only when there
+// is no stored choice. Consent Mode defaults to denied before this appears.
+---
+
+<div
+  id="consent-banner"
+  hidden
+  role="region"
+  aria-label="Privacy consent"
+  class="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-paper/95 backdrop-blur"
+>
+  <div
+    class="mx-auto flex max-w-[1200px] flex-col gap-4 px-5 py-4 md:flex-row md:items-center md:justify-between md:px-8"
+  >
+    <p class="max-w-2xl text-sm text-ink">
+      <span class="font-mono text-xs text-accent">consent_default: denied</span
+      ><br />
+      I load analytics only if you say yes. Accept to turn on GA4 and Microsoft
+      Clarity, or decline and nothing is sent. Your choice is stored in a
+      first-party cookie for 12 months.
+    </p>
+    <div class="flex shrink-0 gap-3">
+      <button
+        type="button"
+        data-consent-decline
+        class="rounded-md border border-line px-4 py-2 text-sm font-medium hover:border-accent hover:text-accent"
+      >
+        Decline
+      </button>
+      <button
+        type="button"
+        data-consent-accept
+        class="rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-ink"
+      >
+        Accept
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initConsentBanner } from "../lib/consent";
+  initConsentBanner();
+</script>

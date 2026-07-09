@@ -1,0 +1,55 @@
+---
+import { SITE, NAV } from "../lib/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-line">
+  <div
+    class="mx-auto flex max-w-[1200px] flex-col gap-8 px-5 py-12 md:flex-row md:justify-between md:px-8"
+  >
+    <div class="max-w-sm">
+      <p class="font-semibold tracking-tight">{SITE.name}</p>
+      <p class="mt-2 text-sm text-muted">
+        Marketing sites that measure themselves. Design, build, and
+        instrumentation in two weeks. Based in {SITE.city}, works remote.
+      </p>
+      <p class="mt-4 font-mono text-xs text-muted">
+        <a class="hover:text-accent" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </p>
+    </div>
+
+    <nav aria-label="Footer" class="text-sm">
+      <p class="eyebrow mb-3">site_map: <b>links</b></p>
+      <ul class="space-y-2">
+        <li><a class="text-muted hover:text-accent" href="/">Home</a></li>
+        {
+          NAV.map((item) => (
+            <li>
+              <a class="text-muted hover:text-accent" href={item.href}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a class="text-muted hover:text-accent" href="/audit"
+            >Get a free 5-minute tracking audit</a
+          >
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="border-t border-line">
+    <div
+      class="mx-auto flex max-w-[1200px] flex-col gap-2 px-5 py-6 text-xs text-muted md:flex-row md:items-center md:justify-between md:px-8"
+    >
+      <p>&copy; {year} {SITE.name}. Built and instrumented by hand.</p>
+      <p class="font-mono">
+        <a class="hover:text-accent" href="/how-this-site-is-measured"
+          >How this site is measured</a
+        >
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,133 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import CtaButton from "../components/CtaButton.astro";
+import Faq from "../components/Faq.astro";
+import { SITE } from "../lib/site";
+
+const title = "Services | Forrest Blade";
+const description =
+  "One package: a five-page marketing site, built and instrumented in two weeks. GA4 through GTM, Consent Mode v2, CRM-connected forms, the SEO basics, and a tracking plan you keep.";
+
+const included = [
+  {
+    h: "Design and build",
+    b: "Five pages, hand-built for your business. No page builder, no template I reused from the last client, nothing for you to untangle six months from now.",
+  },
+  {
+    h: "GA4 through GTM",
+    b: "One Tag Manager container runs everything. GA4 lives inside it, with events named the same way your tracking plan names them, so the two never drift.",
+  },
+  {
+    h: "Consent Mode v2",
+    b: "Nothing loads until a visitor opts in. A small banner, a real Accept and a real Decline, and the choice remembered for a year. No cookie wall.",
+  },
+  {
+    h: "CRM-connected forms",
+    b: "Forms checked on the server, spam-filtered with Turnstile, and written into your CRM with the message attached. No lead stuck behind a broken inbox rule.",
+  },
+  {
+    h: "SEO basics",
+    b: "Titles, descriptions, canonical URLs, sitemap, robots, Open Graph images, structured data. The plumbing search engines expect. I will not promise you rankings.",
+  },
+  {
+    h: "Tracking plan handoff",
+    b: "A short doc listing every event, what triggers it, and what it means. Hand it to a new hire or the next agency and they will get it fast. This page links to a live one.",
+  },
+];
+
+const faqs = [
+  {
+    q: "What platforms do you build on?",
+    a: "Astro and Tailwind, deployed to Cloudflare Pages. GA4 and Google Tag Manager for measurement, Consent Mode v2 for privacy, HubSpot for the CRM, Microsoft Clarity for heatmaps. Already on a different stack? I work with what you have rather than make you switch.",
+  },
+  {
+    q: "What happens after launch?",
+    a: "You get the site, the code, the accounts, and the tracking plan, and it runs at almost no monthly cost. Want changes later? We can scope a small piece of work. Nothing about the handoff makes you keep paying me.",
+  },
+  {
+    q: "Who owns what?",
+    a: "You do. The domain, the repo, the GTM and GA4 accounts, all of it, set up in your name from day one. There is no proprietary layer and no hostage situation if we part ways.",
+  },
+  {
+    q: "Why only five pages?",
+    a: "Five pages that are actually maintained and measured beat fifteen that nobody touches. A fixed scope is also how I hold the two-week timeline. If you genuinely need more, we talk about it before we start, not halfway through.",
+  },
+  {
+    q: "Do you write the copy?",
+    a: "I write the structure, the technical pages, and the measurement copy. For your core marketing copy I start from what you give me and tighten it. I will not pad the site with filler and call it finished.",
+  },
+];
+---
+
+<BaseLayout title={title} description={description} ogImage="/og/services.png">
+  <Section class="pt-14 md:pt-20">
+    <Eyebrow event="section_view" value="services" />
+    <h1 class="mt-4 max-w-3xl text-4xl font-semibold md:text-5xl">
+      Five pages, two weeks, measured from the first commit.
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg text-muted">
+      One package, one price, decided before we start. Here is exactly what is in
+      it and what it costs.
+    </p>
+    <div class="mt-8">
+      <CtaButton ctaId="services_hero_audit" ctaLocation="services_hero" />
+    </div>
+  </Section>
+
+  <Section class="py-8 md:py-12">
+    <Eyebrow event="section_view" value="whats_included" />
+    <h2 class="mt-4 text-3xl md:text-4xl">What is included</h2>
+    <div class="mt-10 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-2">
+      {
+        included.map((item) => (
+          <div class="bg-paper p-6">
+            <h3 class="text-lg font-semibold">{item.h}</h3>
+            <p class="mt-2 text-sm text-muted">{item.b}</p>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- Founding pricing, stated plainly -->
+  <Section class="py-8 md:py-12">
+    <div class="rounded-lg border border-accent/30 bg-white/50 p-8 md:p-12">
+      <Eyebrow event="section_view" value="founding_pricing" />
+      <h2 class="mt-4 text-3xl md:text-4xl">Founding pricing</h2>
+      <p class="mt-5 max-w-2xl text-muted">
+        My first two clients pay
+        <span class="font-semibold text-ink">{SITE.price}</span> for the whole
+        package. In return I ask for a written testimonial once the site is live
+        and you have watched it work. After those two, the price goes up. That is
+        the entire offer.
+      </p>
+      <ul class="mt-6 grid gap-3 text-sm md:grid-cols-3">
+        <li class="rounded border border-line p-4">
+          <p class="font-mono text-xs text-accent">price</p>
+          <p class="mt-1 text-lg font-semibold">{SITE.price} flat</p>
+        </li>
+        <li class="rounded border border-line p-4">
+          <p class="font-mono text-xs text-accent">timeline</p>
+          <p class="mt-1 text-lg font-semibold">Two weeks</p>
+        </li>
+        <li class="rounded border border-line p-4">
+          <p class="font-mono text-xs text-accent">spots</p>
+          <p class="mt-1 text-lg font-semibold">First two clients</p>
+        </li>
+      </ul>
+      <div class="mt-8">
+        <CtaButton ctaId="pricing_audit" ctaLocation="pricing" />
+      </div>
+    </div>
+  </Section>
+
+  <Section class="py-8 md:py-12">
+    <Eyebrow event="section_view" value="faq" />
+    <h2 class="mt-4 text-3xl md:text-4xl">Short FAQ</h2>
+    <div class="mt-8 max-w-3xl">
+      <Faq items={faqs} />
+    </div>
+  </Section>
+</BaseLayout>

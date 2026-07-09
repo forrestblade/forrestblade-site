@@ -1,0 +1,180 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import { SITE } from "../lib/site";
+
+const title = "Get a free 5-minute tracking audit | Forrest Blade";
+const description =
+  "Tell me your site and I will send back a short, honest look at what your current setup does and does not track. No pitch deck, no obligation.";
+
+const field =
+  "mt-1.5 w-full rounded-md border border-line bg-white/60 px-3.5 py-2.5 text-ink placeholder:text-muted/70 focus-visible:border-accent";
+---
+
+<BaseLayout title={title} description={description} ogImage="/og/audit.png">
+  <Section width="narrow" class="pt-14 md:pt-20">
+    <Eyebrow event="section_view" value="audit" />
+    <h1 class="mt-4 text-4xl font-semibold md:text-5xl">
+      Get a free 5-minute tracking audit
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg text-muted">
+      Send me your site. I will look at what fires, what does not, and where
+      you are losing attribution, then reply with the short version in plain
+      language. No deck, no obligation, usually within one business day.
+    </p>
+
+    <form
+      id="audit-form"
+      method="POST"
+      action="/api/audit"
+      class="mt-10 grid max-w-xl gap-5"
+      novalidate
+    >
+      <div>
+        <label for="name" class="text-sm font-medium">Name</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          required
+          autocomplete="name"
+          class={field}
+        />
+      </div>
+
+      <div>
+        <label for="email" class="text-sm font-medium">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          class={field}
+        />
+      </div>
+
+      <div>
+        <label for="company" class="text-sm font-medium">Company</label>
+        <input
+          id="company"
+          name="company"
+          type="text"
+          required
+          autocomplete="organization"
+          class={field}
+        />
+      </div>
+
+      <div>
+        <label for="website" class="text-sm font-medium">Website URL</label>
+        <input
+          id="website"
+          name="website"
+          type="url"
+          required
+          inputmode="url"
+          placeholder="https://"
+          autocomplete="url"
+          class={field}
+        />
+      </div>
+
+      <div>
+        <label for="message" class="text-sm font-medium">
+          Message <span class="font-normal text-muted">(optional)</span>
+        </label>
+        <textarea id="message" name="message" rows="4" class={field}></textarea>
+      </div>
+
+      <!-- Cloudflare Turnstile. Loaded only on this page. -->
+      <div
+        class="cf-turnstile"
+        data-sitekey={SITE.turnstileSiteKey}
+        data-theme="light"
+      >
+      </div>
+
+      <noscript>
+        <p class="text-sm text-muted">
+          This form needs JavaScript for spam protection. You can also email me
+          directly at {SITE.email}.
+        </p>
+      </noscript>
+
+      <p
+        id="form-error"
+        role="alert"
+        hidden
+        class="text-sm text-[#b3261e]"
+      >
+      </p>
+
+      <button
+        type="submit"
+        class="mt-1 inline-flex w-fit items-center justify-center rounded-md bg-accent px-5 py-3 font-medium text-white hover:bg-accent-ink"
+      >
+        Send my audit request
+      </button>
+
+      <p class="text-xs text-muted">
+        I use your details only to reply and to create your contact in my CRM.
+        See <a class="text-accent hover:underline" href="/how-this-site-is-measured"
+          >how this site is measured</a
+        >.
+      </p>
+    </form>
+  </Section>
+
+  <script
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+    async
+    defer
+    is:inline></script>
+
+  <script>
+    import { trackFormStart } from "../lib/analytics";
+    const form = document.getElementById("audit-form");
+    const errEl = document.getElementById("form-error");
+
+    // Surface a server-side rejection passed back via ?error=...
+    const messages: Record<string, string> = {
+      validation: "Please fill in your name, a valid email, company, and website.",
+      captcha: "The spam check did not pass. Please try again.",
+      input: "Something went wrong reading the form. Please try again.",
+    };
+    const reason = new URLSearchParams(location.search).get("error");
+    if (reason && errEl && messages[reason]) {
+      errEl.hidden = false;
+      errEl.textContent = messages[reason];
+    }
+
+    let started = false;
+    form?.addEventListener(
+      "focusin",
+      () => {
+        if (started) return;
+        started = true;
+        trackFormStart("audit");
+      },
+      { once: false },
+    );
+
+    // Client-side guard only. The server is the source of truth and revalidates.
+    form?.addEventListener("submit", (e) => {
+      const err = document.getElementById("form-error");
+      const token = (form as HTMLFormElement).querySelector<HTMLInputElement>(
+        'input[name="cf-turnstile-response"]',
+      );
+      if (!token || !token.value) {
+        e.preventDefault();
+        if (err) {
+          err.hidden = false;
+          err.textContent =
+            "Please complete the spam check above, then submit again.";
+        }
+      }
+    });
+  </script>
+</BaseLayout>

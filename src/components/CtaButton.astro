@@ -1,0 +1,38 @@
+---
+// Primary/secondary CTA. Fires cta_click with cta_id + cta_location on click.
+import { CTA_LABEL, CTA_HREF } from "../lib/site";
+
+interface Props {
+  href?: string;
+  label?: string;
+  ctaId: string;
+  ctaLocation: string;
+  variant?: "primary" | "secondary";
+  class?: string;
+}
+
+const {
+  href = CTA_HREF,
+  label = CTA_LABEL,
+  ctaId,
+  ctaLocation,
+  variant = "primary",
+  class: className = "",
+} = Astro.props;
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-[0.95rem] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2";
+const styles =
+  variant === "primary"
+    ? "bg-accent text-white hover:bg-accent-ink"
+    : "border border-line text-ink hover:border-accent hover:text-accent";
+---
+
+<a
+  href={href}
+  class:list={[base, styles, className]}
+  data-cta-id={ctaId}
+  data-cta-location={ctaLocation}
+>
+  {label}
+</a>

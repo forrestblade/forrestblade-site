@@ -1,0 +1,123 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import EventTable from "../components/EventTable.astro";
+import CtaButton from "../components/CtaButton.astro";
+import { NOT_COLLECTED } from "../lib/eventSpec";
+import { SITE } from "../lib/site";
+
+const title = "How this site is measured | Forrest Blade";
+const description =
+  "The public tracking plan for this site: the event spec, the consent approach in plain language, the tools used, and exactly what is not collected.";
+
+const tools = [
+  {
+    name: "Google Tag Manager",
+    role: "The single tag pipe. Every tag on this site loads through GTM and nothing else. One place to see and control what runs.",
+  },
+  {
+    name: "Google Analytics 4",
+    role: "Traffic and events, configured through GTM. Only loads after you accept, under Consent Mode v2.",
+  },
+  {
+    name: "Microsoft Clarity",
+    role: "Heatmaps and session replay for improving the pages. Also gated behind consent. Nothing records until you accept.",
+  },
+  {
+    name: "HubSpot",
+    role: "The CRM. Only receives what you type into the audit form, and only when you submit it. Not used for passive tracking.",
+  },
+];
+---
+
+<BaseLayout title={title} description={description} ogImage="/og/measured.png">
+  <Section width="narrow" class="pt-14 md:pt-20">
+    <p class="font-mono text-sm text-accent">
+      Every client gets a document like this.
+    </p>
+    <h1 class="mt-4 text-4xl font-semibold md:text-5xl">
+      How this site is measured
+    </h1>
+    <p class="mt-6 text-lg text-muted">
+      This is the tracking plan for this site, published in full. It is the same
+      document I write for every client, in the same format. If a marketing page
+      is going to measure itself, it should be willing to show its work.
+    </p>
+  </Section>
+
+  <Section width="narrow" class="py-8">
+    <Eyebrow event="section_view" value="event_spec" />
+    <h2 class="mt-4 text-3xl">The event spec</h2>
+    <p class="mt-4 text-muted">
+      Every event fired on this site, what triggers it, the parameters it
+      carries, and the GA4 event it maps to. The console panel on the home page
+      prints these live as you browse.
+    </p>
+    <div class="mt-8">
+      <EventTable />
+    </div>
+    <p class="mt-4 font-mono text-xs text-muted">
+      form_submit maps to <b class="text-accent">generate_lead</b>, marked as a
+      key event in GA4.
+    </p>
+  </Section>
+
+  <Section width="narrow" class="py-8">
+    <Eyebrow event="section_view" value="consent" />
+    <h2 class="mt-4 text-3xl">The consent approach, in plain language</h2>
+    <div class="prose mt-4">
+      <p>
+        Before you choose anything, nothing is sent. Consent Mode v2 loads with
+        every storage type set to denied, so Google's tags hold back and no
+        analytics or advertising cookies are set. That happens before Google Tag
+        Manager even finishes loading.
+      </p>
+      <p>
+        You get a small banner, not a wall you have to fight through. Two
+        buttons, Accept and Decline, both real. If you accept, I update consent
+        to granted and analytics starts. If you decline, it stays off and the
+        site works exactly the same. Your choice is stored in a first-party
+        cookie for twelve months so you are not asked again.
+      </p>
+      <p>
+        The console panel on the home page shows this honestly. Before you
+        accept, events read <code>queued: consent pending</code>. After you
+        accept, they read <code>pushed</code>. Nothing is hidden and nothing
+        fires early.
+      </p>
+    </div>
+  </Section>
+
+  <Section width="narrow" class="py-8">
+    <Eyebrow event="section_view" value="tools" />
+    <h2 class="mt-4 text-3xl">The tools</h2>
+    <div class="mt-8 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
+      {
+        tools.map((t) => (
+          <div class="bg-paper p-6">
+            <p class="font-mono text-sm font-medium text-accent">{t.name}</p>
+            <p class="mt-2 text-sm text-muted">{t.role}</p>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section width="narrow" class="py-8">
+    <Eyebrow event="section_view" value="not_collected" />
+    <h2 class="mt-4 text-3xl">What is not collected</h2>
+    <ul class="prose mt-4">
+      {NOT_COLLECTED.map((line) => <li>{line}</li>)}
+    </ul>
+    <p class="mt-6 text-sm text-muted">
+      Questions about any of this go to
+      <a class="text-accent hover:underline" href={`mailto:${SITE.email}`}
+        >{SITE.email}</a
+      >.
+    </p>
+    <div class="mt-8">
+      <CtaButton ctaId="measured_audit" ctaLocation="measured" />
+    </div>
+  </Section>
+</BaseLayout>

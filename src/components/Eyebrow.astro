@@ -1,0 +1,13 @@
+---
+// Section eyebrow set in mono, styled as a dataLayer event key.
+// Example: section_view: the_offer
+interface Props {
+  event?: string;
+  value: string;
+  as?: string;
+}
+const { event = "section_view", value, as = "p" } = Astro.props;
+const Tag = as as any;
+---
+
+<Tag class="eyebrow">{event}: <b>{value}</b></Tag>

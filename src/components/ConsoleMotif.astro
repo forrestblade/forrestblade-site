@@ -1,0 +1,139 @@
+---
+// Signature element (hero only). A dark console panel that prints the
+// visitor's OWN dataLayer events in real time. Before consent, events show a
+// "queued: consent pending" suffix and nothing is sent anywhere. After
+// consent they show "pushed". This makes the consent implementation visible
+// and honest. Vanilla JS, capped at the last 6 events, reduced-motion aware.
+---
+
+<figure
+  class="console-panel"
+  aria-label="Live dataLayer stream for this visit"
+  role="group"
+>
+  <figcaption class="console-bar">
+    <span class="console-dot" aria-hidden="true"></span>
+    <span class="console-title">dataLayer.stream</span>
+    <span id="console-state" class="console-badge">consent: denied</span>
+  </figcaption>
+
+  <p class="sr-only">
+    This panel demonstrates the site's own analytics. It lists the dataLayer
+    events fired during your visit. Nothing is sent until you accept the
+    consent banner.
+  </p>
+
+  <ol id="console-lines" class="console-lines" aria-hidden="true"></ol>
+
+  <p class="console-foot">
+    These are your events, printed as they fire. Until you accept, they are
+    queued and nothing leaves your browser.
+  </p>
+</figure>
+
+<style>
+  .console-panel {
+    margin: 0;
+    background: var(--color-console);
+    border: 1px solid rgba(62, 207, 142, 0.18);
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    box-shadow: 0 24px 60px -30px rgba(16, 18, 20, 0.55);
+  }
+  .console-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.7rem 0.9rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .console-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--color-signal);
+    box-shadow: 0 0 0 0 rgba(62, 207, 142, 0.6);
+    animation: pulse 2.4s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(62, 207, 142, 0.5);
+    }
+    70% {
+      box-shadow: 0 0 0 7px rgba(62, 207, 142, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(62, 207, 142, 0);
+    }
+  }
+  .console-title {
+    color: #cfd3d6;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .console-badge {
+    margin-left: auto;
+    color: #aeb3b7;
+    font-size: 0.72rem;
+  }
+  .console-lines {
+    list-style: none;
+    margin: 0;
+    padding: 0.9rem;
+    min-height: 12.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+  .console-lines li {
+    color: #c8ccd0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .console-time {
+    color: #6f767c;
+  }
+  .console-event {
+    color: var(--color-signal);
+    font-weight: 500;
+  }
+  .console-params {
+    color: #9aa0a6;
+  }
+  .console-suffix-queued {
+    color: #d9a441;
+  }
+  .console-suffix-pushed {
+    color: var(--color-signal);
+  }
+  .console-foot {
+    margin: 0;
+    padding: 0.7rem 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    color: #8b9096;
+    font-size: 0.72rem;
+    line-height: 1.5;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
+
+<script>
+  import { initConsole } from "../lib/console";
+  initConsole();
+</script>

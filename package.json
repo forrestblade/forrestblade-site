@@ -1,0 +1,25 @@
+{
+  "name": "forrestblade-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal studio site for Forrest Blade. Marketing sites that measure themselves.",
+  "scripts": {
+    "dev": "astro dev",
+    "prebuild": "node scripts/generate-og.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "og": "node scripts/generate-og.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^5.6.0"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "@tailwindcss/vite": "^4.1.0",
+    "satori": "^0.12.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

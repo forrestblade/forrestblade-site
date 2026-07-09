@@ -1,0 +1,49 @@
+---
+import { EVENT_SPEC } from "../lib/eventSpec";
+
+interface Props {
+  showGa4?: boolean;
+}
+const { showGa4 = true } = Astro.props;
+---
+
+<div class="overflow-x-auto">
+  <table class="w-full border-collapse text-left text-sm">
+    <thead>
+      <tr class="border-b border-line">
+        <th class="py-3 pr-4 font-mono text-xs font-semibold uppercase tracking-wide"
+          >Event</th
+        >
+        <th class="py-3 pr-4 font-mono text-xs font-semibold uppercase tracking-wide"
+          >Trigger</th
+        >
+        <th class="py-3 pr-4 font-mono text-xs font-semibold uppercase tracking-wide"
+          >Params</th
+        >
+        {
+          showGa4 && (
+            <th class="py-3 font-mono text-xs font-semibold uppercase tracking-wide">
+              GA4 event
+            </th>
+          )
+        }
+      </tr>
+    </thead>
+    <tbody>
+      {
+        EVENT_SPEC.map((row) => (
+          <tr class="border-b border-line align-top">
+            <td class="py-3 pr-4">
+              <code class="font-mono text-[0.82rem] text-accent">{row.event}</code>
+            </td>
+            <td class="py-3 pr-4 text-muted">{row.trigger}</td>
+            <td class="py-3 pr-4">
+              <code class="font-mono text-[0.82rem]">{row.params}</code>
+            </td>
+            {showGa4 && <td class="py-3 text-muted">{row.ga4}</td>}
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

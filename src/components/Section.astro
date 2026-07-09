@@ -1,0 +1,13 @@
+---
+interface Props {
+  id?: string;
+  class?: string;
+  width?: "default" | "narrow";
+}
+const { id, class: cls = "", width = "default" } = Astro.props;
+const max = width === "narrow" ? "max-w-[820px]" : "max-w-[1200px]";
+---
+
+<section id={id} class:list={["mx-auto px-5 py-16 md:px-8 md:py-24", max, cls]}>
+  <slot />
+</section>

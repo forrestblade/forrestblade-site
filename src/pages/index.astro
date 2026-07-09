@@ -1,0 +1,205 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import CtaButton from "../components/CtaButton.astro";
+import ConsoleMotif from "../components/ConsoleMotif.astro";
+import { SITE, CTA_LABEL } from "../lib/site";
+
+const title = "Forrest Blade | Marketing sites that measure themselves";
+const description =
+  "I build five-page marketing sites in two weeks and wire up the tracking myself, so your forms, GA4, and CRM report the same numbers. You get a plan that says what fires and where.";
+
+const failures = [
+  {
+    key: "forms_fire_nothing",
+    title: "The form works. The tracking does not.",
+    body: "Someone fills out your contact form and it lands in an inbox. Fine. But nothing fired to GA4, so in your reports that lead never happened. You cannot see which campaign paid for it, and when someone asks where leads come from, you are guessing.",
+  },
+  {
+    key: "duplicate_tags",
+    title: "Two tags, two sets of numbers.",
+    body: "A past rebuild left the old analytics snippet on the page next to the new one. Now every visit counts twice and the two dashboards never match. So you stop trusting both, and the reporting quietly goes unused.",
+  },
+  {
+    key: "unattributable_spend",
+    title: "Ad money that lands in 'direct'.",
+    body: "Your ads point at pages that drop the UTM tags. The click came from a paid campaign, but the CRM files it under direct. Your best channel and your worst channel look the same in the report, so budget gets set by gut.",
+  },
+];
+
+const steps = [
+  {
+    n: "01",
+    key: "audit",
+    title: "Audit",
+    body: "First I look at what you already have and where the tracking leaks. You get the plan before I write any code, in plain words, not a spreadsheet with forty tabs.",
+  },
+  {
+    n: "02",
+    key: "build",
+    title: "Build",
+    body: "I design and build the five pages and wire the tracking as I go: GA4 through GTM, consent denied until a visitor opts in, forms posting to your CRM, the SEO basics. Measurement is part of the build, not a task at the end.",
+  },
+  {
+    n: "03",
+    key: "handoff",
+    title: "Handoff",
+    body: "You get the site, the code, the accounts, and the tracking plan, all in your name. If we never talk again, nothing breaks and nothing is tied to me.",
+  },
+];
+---
+
+<BaseLayout title={title} description={description} ogImage="/og/home.png">
+  <!-- Hero -->
+  <Section id="hero" class="pt-12 md:pt-16">
+    <div class="grid items-start gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+      <div>
+        <Eyebrow event="section_view" value="the_offer" />
+        <h1 class="mt-4 text-[length:var(--text-hero)] font-semibold leading-[1.04]">
+          Marketing sites that measure themselves.
+        </h1>
+        <p class="mt-6 max-w-xl text-lg text-ink/85">
+          I build five-page marketing sites in two weeks, then wire the tracking
+          myself so your forms, GA4, and CRM report the same numbers. You get a
+          plan that spells out every event, so anyone can pick it up later.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <CtaButton ctaId="hero_audit" ctaLocation="hero" />
+          <a
+            href="/services"
+            class="text-sm font-medium text-accent underline-offset-4 hover:underline"
+            data-cta-id="hero_services"
+            data-cta-location="hero"
+          >
+            See what is included
+          </a>
+        </div>
+        <p class="mt-8 max-w-xl border-l-2 border-line pl-4 text-sm text-muted">
+          {SITE.years} years in martech and frontend, in-house at large companies
+          in hospitality and manufacturing. I have been the client on these
+          projects too, so I know how they go sideways.
+        </p>
+      </div>
+
+      <div class="lg:pt-10">
+        <ConsoleMotif />
+      </div>
+    </div>
+  </Section>
+
+  <!-- Pain: pretty sites with broken attribution -->
+  <Section id="pain" class="py-12 md:py-20">
+    <Eyebrow event="section_view" value="broken_attribution" />
+    <h2 class="mt-4 max-w-3xl text-3xl md:text-4xl">
+      Most marketing sites look fine and measure nothing.
+    </h2>
+    <p class="mt-5 max-w-2xl text-muted">
+      A site can win the design review and still not tell you which page brought
+      in a lead. Here are three ways that happens. I find at least one of them on
+      almost every site I audit, and none of them show up in a mockup.
+    </p>
+
+    <div class="mt-12 grid gap-6 md:grid-cols-3">
+      {
+        failures.map((f) => (
+          <article class="rounded-lg border border-line bg-white/40 p-6">
+            <p class="font-mono text-xs text-accent">{f.key}</p>
+            <h3 class="mt-3 text-lg font-semibold">{f.title}</h3>
+            <p class="mt-3 text-sm text-muted">{f.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- Package summary -->
+  <Section id="offer" class="py-12 md:py-20">
+    <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div>
+        <Eyebrow event="section_view" value="package" />
+        <h2 class="mt-4 text-3xl md:text-4xl">One package. Five pages. Two weeks.</h2>
+        <p class="mt-5 max-w-md text-muted">
+          No hourly billing and no phase-two surprise. You know the pages, the
+          price, and the delivery date before we start. At the end you get the
+          documentation to run it without me.
+        </p>
+        <div class="mt-8">
+          <CtaButton
+            ctaId="offer_services"
+            ctaLocation="offer"
+            href="/services"
+            label="See the full package"
+            variant="secondary"
+          />
+        </div>
+      </div>
+
+      <ul class="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
+        {
+          [
+            ["Design and build", "Five pages, hand-built for your business. No page builder to untangle later."],
+            ["GA4 through GTM", "One container runs everything. No stray snippets left on the page."],
+            ["Consent Mode v2", "Nothing loads until a visitor opts in. Their choice sticks for a year."],
+            ["CRM-connected forms", "Checked on the server, spam-filtered, written into your CRM with the message."],
+            ["SEO basics", "Titles, descriptions, canonicals, sitemap, structured data. No ranking promises."],
+            ["Tracking plan handoff", "A short doc listing every event and what it means. It is yours."],
+          ].map(([h, b]) => (
+            <li class="bg-paper p-5">
+              <p class="font-medium">{h}</p>
+              <p class="mt-1.5 text-sm text-muted">{b}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Section>
+
+  <!-- How it works: real sequence, numbering is appropriate -->
+  <Section id="how" class="py-12 md:py-20">
+    <Eyebrow event="section_view" value="how_it_works" />
+    <h2 class="mt-4 max-w-2xl text-3xl md:text-4xl">
+      Three steps, always in this order.
+    </h2>
+
+    <ol class="mt-12 grid gap-8 md:grid-cols-3">
+      {
+        steps.map((s) => (
+          <li class="border-t-2 border-accent pt-5">
+            <div class="flex items-baseline gap-3">
+              <span class="font-mono text-sm text-accent">{s.n}</span>
+              <h3 class="text-xl font-semibold">{s.title}</h3>
+            </div>
+            <p class="mt-3 text-sm text-muted">{s.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <!-- About teaser -->
+  <Section id="about-teaser" class="py-12 md:py-20">
+    <div class="rounded-lg border border-line bg-console px-6 py-10 md:px-12 md:py-14">
+      <p class="font-mono text-xs text-signal">section_view: who_i_am</p>
+      <h2 class="mt-4 max-w-3xl text-2xl text-white md:text-3xl">
+        I do the design and the plumbing. Usually those are two different people.
+      </h2>
+      <p class="mt-5 max-w-2xl text-sm text-white/70">
+        On most projects the designer and the analytics person never really talk,
+        and the tracking falls through the crack between them. I handle both
+        ends, so it does not.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a
+          href="/about"
+          class="inline-flex rounded-md border border-white/25 px-4 py-2 text-sm font-medium text-white hover:border-signal hover:text-signal"
+          data-cta-id="about_read"
+          data-cta-location="about_teaser"
+        >
+          More about how I work
+        </a>
+        <CtaButton ctaId="about_teaser_audit" ctaLocation="about_teaser" label={CTA_LABEL} />
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

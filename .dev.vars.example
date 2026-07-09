@@ -1,0 +1,15 @@
+# Cloudflare Pages Functions secrets (server-side only).
+# Copy to .dev.vars for local `wrangler pages dev`, and set the same keys
+# in the Cloudflare Pages dashboard under Settings > Environment variables.
+# None of these are exposed to the browser.
+
+# Cloudflare Turnstile (audit form spam protection).
+# Secret key from the Turnstile dashboard. The site key is public, see below.
+TURNSTILE_SECRET_KEY="1x0000000000000000000000000000000AA"
+
+# HubSpot private app token with crm.objects.contacts read/write
+# and crm.objects.notes write scopes.
+HUBSPOT_TOKEN="pat-na1-00000000-0000-0000-0000-000000000000"
+
+# Resend API key for the lead notification email.
+RESEND_API_KEY="re_00000000_0000000000000000000000"

@@ -1,0 +1,104 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import CtaButton from "../components/CtaButton.astro";
+import { SITE } from "../lib/site";
+
+const title = "About | Forrest Blade";
+const description =
+  "I sit in the gap between designers who cannot touch the stack and martech consultants who cannot build. Corporate background in enterprise hospitality and manufacturing.";
+
+const tools = [
+  "GA4",
+  "Google Tag Manager",
+  "HubSpot",
+  "Adobe Analytics",
+  "Segment",
+  "BigQuery",
+];
+---
+
+<BaseLayout title={title} description={description} ogImage="/og/about.png">
+  <Section width="narrow" class="pt-14 md:pt-20">
+    <Eyebrow event="section_view" value="about" />
+    <div class="mt-4 flex flex-col gap-7 sm:flex-row sm:items-center">
+      <img
+        src="/images/forrest.webp"
+        alt="Forrest Blade"
+        width="144"
+        height="144"
+        loading="eager"
+        decoding="async"
+        class="h-32 w-32 shrink-0 rounded-full border-2 border-accent object-cover shadow-sm ring-4 ring-white sm:h-36 sm:w-36"
+      />
+      <h1 class="text-4xl font-semibold md:text-5xl">
+        A designer who can build, and a martech person who can ship.
+      </h1>
+    </div>
+
+    <div class="prose mt-8">
+      <p>
+        Most website projects have a gap. On one side, designers who make
+        beautiful work but cannot touch the analytics stack. On the other,
+        martech consultants who can plan the tracking but cannot build the site
+        it lives on. Work falls into that gap, and what falls hardest is
+        measurement.
+      </p>
+      <p>
+        I do both sides. I design and build the frontend and wire up the tags,
+        consent, and CRM plumbing myself. Nothing gets handed across a boundary
+        where it can break, because there is no boundary. That is why this site
+        can measure itself and show you the events as they fire.
+      </p>
+
+      <h2>Where I come from</h2>
+      <p>
+        {SITE.years} years in martech and frontend engineering, in corporate
+        roles across enterprise hospitality and manufacturing. Large
+        organizations where a tag mistake shows up in a boardroom report, and
+        where I sat on the buying side of these projects. I have been the client
+        who inherited a site that could not answer a simple question. That is
+        what I build against now.
+      </p>
+
+      <h2>How I work</h2>
+      <p>
+        Tracking plan first. Fixed scope. Plain language. I would rather ship
+        five pages that report the truth than fifteen that flatter a dashboard.
+        You own everything at the end.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2">
+      <div class="rounded-lg border border-line bg-white/40 p-6">
+        <p class="font-mono text-xs text-accent">tools</p>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {
+            tools.map((t) => (
+              <li class="rounded border border-line px-2.5 py-1 font-mono text-xs">
+                {t}
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-3 text-sm text-muted">
+          And honestly, whatever your stack already uses. The tools are means,
+          not the point.
+        </p>
+      </div>
+      <div class="rounded-lg border border-line bg-white/40 p-6">
+        <p class="font-mono text-xs text-accent">location</p>
+        <p class="mt-3 text-lg font-semibold">{SITE.city}</p>
+        <p class="mt-1 text-sm text-muted">Works remote, across US time zones.</p>
+        <p class="mt-4 font-mono text-xs text-muted">
+          <a class="hover:text-accent" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10">
+      <CtaButton ctaId="about_audit" ctaLocation="about" />
+    </div>
+  </Section>
+</BaseLayout>

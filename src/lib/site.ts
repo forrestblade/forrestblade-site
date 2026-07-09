@@ -1,0 +1,31 @@
+/**
+ * Central site configuration and copy constants.
+ * Substituted placeholders from the brief live here so copy stays consistent.
+ */
+
+export const SITE = {
+  name: "Forrest Blade",
+  domain: "forrestblade.com",
+  origin: "https://forrestblade.com",
+  role: "Marketing sites that measure themselves",
+  email: "mail@forrestblade.com",
+  city: "McKinney, TX",
+  region: "TX",
+  locality: "McKinney",
+  years: 8,
+  // Single tag pipe. Real container is supplied via PUBLIC_GTM_ID at build time.
+  gtmId: import.meta.env.PUBLIC_GTM_ID || "GTM-N67SX2N9",
+  turnstileSiteKey:
+    import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA",
+  price: "$1000",
+} as const;
+
+export const NAV = [
+  { href: "/services", label: "Services" },
+  { href: "/about", label: "About" },
+  { href: "/how-this-site-is-measured", label: "How this site is measured" },
+] as const;
+
+// Primary CTA text, used everywhere.
+export const CTA_LABEL = "Get a free 5-minute tracking audit";
+export const CTA_HREF = "/audit";

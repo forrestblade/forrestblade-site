@@ -1,0 +1,71 @@
+---
+import { SITE, NAV, CTA_LABEL, CTA_HREF } from "../lib/site";
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) => path === href || path.startsWith(href + "/");
+---
+
+<header class="border-b border-line">
+  <nav
+    class="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-4 md:px-8"
+    aria-label="Primary"
+  >
+    <a href="/" class="group flex items-center gap-2.5" aria-label="Forrest Blade, home">
+      <span
+        class="grid h-7 w-7 place-items-center rounded bg-console font-mono text-[0.7rem] font-semibold text-signal"
+        aria-hidden="true">fb</span
+      >
+      <span class="font-semibold tracking-tight">{SITE.name}</span>
+    </a>
+
+    <button
+      type="button"
+      id="nav-toggle"
+      class="inline-flex items-center gap-2 rounded border border-line px-3 py-2 font-mono text-xs sm:hidden"
+      aria-expanded="false"
+      aria-controls="nav-menu"
+    >
+      Menu
+    </button>
+
+    <ul
+      id="nav-menu"
+      class="hidden w-full flex-col gap-1 py-2 sm:flex sm:w-auto sm:flex-row sm:items-center sm:gap-6 sm:py-0"
+    >
+      {
+        NAV.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={[
+                "block rounded px-1 py-2 text-sm hover:text-accent sm:py-0",
+                isActive(item.href) ? "text-accent" : "text-muted",
+              ]}
+              aria-current={isActive(item.href) ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+      <li class="pt-2 sm:pt-0">
+        <a
+          href={CTA_HREF}
+          class="inline-flex rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-ink"
+          data-cta-id="nav_audit"
+          data-cta-location="nav"
+        >
+          {CTA_LABEL}
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById("nav-toggle");
+  const menu = document.getElementById("nav-menu");
+  toggle?.addEventListener("click", () => {
+    const open = menu?.classList.toggle("hidden") === false;
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+</script>
