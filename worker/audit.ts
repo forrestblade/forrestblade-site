@@ -1,5 +1,5 @@
 /**
- * POST /api/audit  (Cloudflare Pages Function)
+ * Audit form handler for POST /api/audit.
  *
  * Flow:
  *   1. Validate fields server-side.
@@ -13,15 +13,10 @@
  * check or invalid input sends the visitor back to the form.
  */
 
-interface Env {
+export interface AuditEnv {
   TURNSTILE_SECRET_KEY: string;
   HUBSPOT_TOKEN: string;
   RESEND_API_KEY: string;
-}
-
-interface Context {
-  request: Request;
-  env: Env;
 }
 
 const NOTIFY_TO = "mail@forrestblade.com";
@@ -94,7 +89,6 @@ async function upsertHubspot(
 
   let contactId: string | null = null;
 
-  // Attempt create. On a 409 conflict the contact already exists.
   const createRes = await fetch(
     "https://api.hubapi.com/crm/v3/objects/contacts",
     { method: "POST", headers, body: JSON.stringify({ properties }) },
@@ -120,7 +114,6 @@ async function upsertHubspot(
 
   if (!contactId || !data.message.trim()) return;
 
-  // Attach the message as a note associated to the contact.
   // Association type 202 = note -> contact.
   const noteBody = {
     properties: {
@@ -131,10 +124,7 @@ async function upsertHubspot(
       {
         to: { id: contactId },
         types: [
-          {
-            associationCategory: "HUBSPOT_DEFINED",
-            associationTypeId: 202,
-          },
+          { associationCategory: "HUBSPOT_DEFINED", associationTypeId: 202 },
         ],
       },
     ],
@@ -192,8 +182,14 @@ async function sendNotification(
   }
 }
 
-export async function onRequestPost(context: Context): Promise<Response> {
-  const { request, env } = context;
+/** Route handler for /api/audit. GET bounces to the form; POST processes it. */
+export async function handleAudit(
+  request: Request,
+  env: AuditEnv,
+): Promise<Response> {
+  if (request.method !== "POST") {
+    return redirect(request, "/audit");
+  }
 
   let form: FormData;
   try {
@@ -209,7 +205,6 @@ export async function onRequestPost(context: Context): Promise<Response> {
   const message = String(form.get("message") || "").trim();
   const token = String(form.get("cf-turnstile-response") || "");
 
-  // Server-side validation. The client checks are a courtesy; this is the gate.
   if (!name || !isEmail(email) || !company || !website) {
     return redirect(request, "/audit?error=validation");
   }
@@ -236,9 +231,4 @@ export async function onRequestPost(context: Context): Promise<Response> {
   }
 
   return redirect(request, "/thanks");
-}
-
-// Reject non-POST methods cleanly.
-export async function onRequestGet(context: Context): Promise<Response> {
-  return redirect(context.request, "/audit");
 }
