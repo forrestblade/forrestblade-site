@@ -18,8 +18,9 @@ export const SITE = {
   // GA4 measurement ID, loaded directly (Consent Mode gated) so analytics works
   // without requiring a GA4 tag to be configured inside GTM first.
   ga4Id: import.meta.env.PUBLIC_GA4_ID || "G-YQRCT6LB0E",
+  // Public Turnstile site key (safe to commit; it is rendered in the browser).
   turnstileSiteKey:
-    import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "1x00000000000000000000AA",
+    import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAADyyePsm5r7WUbWO",
   price: "$1000",
 } as const;
 
