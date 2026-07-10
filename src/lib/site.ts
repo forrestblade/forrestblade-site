@@ -13,15 +13,15 @@ export const SITE = {
   region: "TX",
   locality: "McKinney",
   years: 8,
-  // Single tag pipe. Real container is supplied via PUBLIC_GTM_ID at build time.
-  gtmId: import.meta.env.PUBLIC_GTM_ID || "GTM-N67SX2N9",
-  // GA4 measurement ID, loaded directly (Consent Mode gated) so analytics works
-  // without requiring a GA4 tag to be configured inside GTM first.
-  ga4Id: import.meta.env.PUBLIC_GA4_ID || "G-YQRCT6LB0E",
-  // Public Turnstile site key (safe to commit; it is rendered in the browser).
-  turnstileSiteKey:
-    import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAADyyePsm5r7WUbWO",
-  price: "$1000",
+  // Single tag pipe. Supplied via PUBLIC_GTM_ID at build time. Deliberately
+  // no hardcoded fallback: a fork or preview build without the env var must
+  // never send data to the production container. GA4 and Clarity are
+  // configured inside GTM, not in this codebase.
+  gtmId: import.meta.env.PUBLIC_GTM_ID || "",
+  // Public Turnstile site key (safe to expose; it is rendered in the browser).
+  // No fallback for the same reason as gtmId.
+  turnstileSiteKey: import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "",
+  price: "$1,000",
   priceNumeric: "1000",
   // Local SEO. Based in McKinney; works remotely across the DFW metro + North TX.
   geo: { lat: 33.1976, lng: -96.6153 },

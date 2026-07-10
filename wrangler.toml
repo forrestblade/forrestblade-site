@@ -1,3 +1,46 @@
 name = "forrestblade-site"
 compatibility_date = "2025-01-01"
 pages_build_output_dir = "./dist"
+
+# ---------------------------------------------------------------------------
+# Plain-text environment variables.
+#
+# Because this project ships a wrangler.toml, Cloudflare Pages treats this
+# file as the source of truth: plain-text vars can ONLY be set here (the
+# dashboard will refuse), while SECRETS (TURNSTILE_SECRET_KEY, HUBSPOT_TOKEN,
+# RESEND_API_KEY) are still set in the dashboard under Settings > Variables
+# and secrets, or via:  npx wrangler pages secret put <NAME>
+#
+# Top level = the Production environment. [env.preview] overrides below.
+# Both values are public (they render in the browser), so committing them
+# here is safe.
+# ---------------------------------------------------------------------------
+[vars]
+PUBLIC_GTM_ID = "GTM-N67SX2N9"
+PUBLIC_TURNSTILE_SITE_KEY = "0x4AAAAAADyyePsm5r7WUbWO"
+
+# Preview deploys (*.pages.dev branch builds):
+# - GTM off, so preview traffic can never pollute production analytics.
+# - Turnstile uses Cloudflare's "always passes" TEST key, because the real
+#   site key is domain-locked to forrestblade.com. Pair it with the test
+#   secret (1x0000000000000000000000000000000AA) as the preview-environment
+#   TURNSTILE_SECRET_KEY secret in the dashboard.
+[env.preview.vars]
+PUBLIC_GTM_ID = ""
+PUBLIC_TURNSTILE_SITE_KEY = "1x00000000000000000000AA"
+
+# Dead-letter store for the audit form. If BOTH HubSpot and Resend fail on a
+# submission, the lead payload is written here so it is never lost (see
+# functions/api/audit.ts). To enable:
+#
+#   1. npx wrangler kv namespace create LEADS
+#   2. Uncomment the block below and paste the namespace id.
+#   3. If the project deploys via the Cloudflare dashboard, also add the
+#      binding under Settings > Functions > KV namespace bindings.
+#
+# The function degrades gracefully without the binding: a total delivery
+# failure then sends the visitor back to the form with the direct email.
+#
+# [[kv_namespaces]]
+# binding = "LEADS"
+# id = "<paste-namespace-id-here>"

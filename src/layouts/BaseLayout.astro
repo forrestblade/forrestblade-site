@@ -24,8 +24,8 @@ const {
 const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const canonical = new URL(pathname, SITE.origin).href;
 const ogUrl = new URL(ogImage, SITE.origin).href;
+const ogAlt = `${SITE.name} — ${title}`;
 const gtmId = SITE.gtmId;
-const gaId = SITE.ga4Id;
 
 // Breadcrumbs for non-home pages (helps search engines understand structure).
 const crumbLabels: Record<string, string> = {
@@ -202,10 +202,12 @@ const extraJsonLd = jsonLd
     <meta property="og:image" content={ogUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogUrl} />
+    <meta name="twitter:image:alt" content={ogAlt} />
 
     <!-- Self-hosted fonts, preload the two critical faces -->
     <link
@@ -225,12 +227,15 @@ const extraJsonLd = jsonLd
 
     <!--
       Consent + tags bootstrap. Order is deliberate and non-negotiable:
-      1. Consent Mode v2 defaults set to denied.
+      1. Consent Mode v2 defaults set to denied (ad signals stay denied forever;
+         this site runs no ad pixels, so Accept only grants analytics_storage).
       2. Returning-visitor consent restored from the first-party cookie.
-      3. Console mirror installed around dataLayer.push.
-      4. GTM (the single tag pipe) loaded last.
+      3. Console mirror installed.
+      4. GTM (the single tag pipe) injected ONLY after analytics consent
+         (basic consent mode). Until then no Google script loads and nothing
+         is sent, not even cookieless pings.
     -->
-    <script is:inline define:vars={{ gtmId, gaId }}>
+    <script is:inline define:vars={{ gtmId }}>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         window.dataLayer.push(arguments);
@@ -249,16 +254,10 @@ const extraJsonLd = jsonLd
         analytics_storage: "denied",
         functionality_storage: "granted",
         security_storage: "granted",
-        wait_for_update: 500,
       });
 
       if (granted) {
-        gtag("consent", "update", {
-          ad_storage: "granted",
-          ad_user_data: "granted",
-          ad_personalization: "granted",
-          analytics_storage: "granted",
-        });
+        gtag("consent", "update", { analytics_storage: "granted" });
       }
 
       try {
@@ -270,6 +269,7 @@ const extraJsonLd = jsonLd
       var SPEC = {
         consent_update: 1,
         cta_click: 1,
+        section_view: 1,
         scroll_depth: 1,
         form_start: 1,
         form_submit: 1,
@@ -292,7 +292,14 @@ const extraJsonLd = jsonLd
         } catch (e) {}
       };
 
-      if (gtmId) {
+      // Basic consent mode: GTM is injected only once analytics consent is
+      // granted, either restored from the cookie (here) or via the banner
+      // (consent.ts calls window.__fbLoadGtm on Accept). Decline means
+      // Google's scripts never load at all.
+      var gtmLoaded = false;
+      window.__fbLoadGtm = function () {
+        if (gtmLoaded || !gtmId) return;
+        gtmLoaded = true;
         (function (w, d, s, l, i) {
           w[l] = w[l] || [];
           w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
@@ -303,26 +310,19 @@ const extraJsonLd = jsonLd
           j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
           f.parentNode.insertBefore(j, f);
         })(window, document, "script", "dataLayer", gtmId);
-      }
-
-      // GA4 loaded directly and gated by the Consent Mode defaults set above.
-      if (gaId) {
-        var gaScript = document.createElement("script");
-        gaScript.async = true;
-        gaScript.src = "https://www.googletagmanager.com/gtag/js?id=" + gaId;
-        document.head.appendChild(gaScript);
-        gtag("js", new Date());
-        gtag("config", gaId);
-      }
+      };
+      if (granted) window.__fbLoadGtm();
     </script>
 
     <script
+      is:inline
       type="application/ld+json"
       set:html={JSON.stringify(baseGraph)}
     />
     {
       extraJsonLd.map((node) => (
         <script
+          is:inline
           type="application/ld+json"
           set:html={JSON.stringify({ "@context": "https://schema.org", ...node })}
         />
@@ -331,16 +331,8 @@ const extraJsonLd = jsonLd
   </head>
 
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript
-      ><iframe
-        src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
-        height="0"
-        width="0"
-        style="display:none;visibility:hidden"
-        title="Google Tag Manager"></iframe></noscript
-    >
-
+    <!-- No GTM noscript iframe on purpose: consent cannot be given without
+         JS, and under basic consent mode nothing may load before consent. -->
     <a class="skip-link" href="#main">Skip to content</a>
 
     <Nav />

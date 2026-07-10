@@ -1,5 +1,5 @@
 ---
-import { SITE, NAV, CTA_LABEL, CTA_HREF } from "../lib/site";
+import { SITE, NAV, CTA_HREF } from "../lib/site";
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isActive = (href: string) => path === href || path.startsWith(href + "/");
 ---
@@ -9,12 +9,12 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
   class="sticky top-0 z-40 border-b border-transparent transition-colors duration-300"
 >
   <nav
-    class="mx-auto flex max-w-[var(--shell)] items-center justify-between gap-4 px-5 py-3.5 md:px-8"
+    class="mx-auto flex max-w-[var(--shell)] flex-wrap items-center gap-x-6 px-5 py-3.5 md:px-8"
     aria-label="Primary"
   >
     <a
       href="/"
-      class="group flex items-center gap-2.5"
+      class="group mr-auto flex items-center gap-2.5"
       aria-label="Forrest Blade, home"
     >
       <svg
@@ -31,19 +31,12 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
       <span class="font-semibold tracking-tight">{SITE.name}</span>
     </a>
 
-    <button
-      type="button"
-      id="nav-toggle"
-      class="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-2 font-mono text-xs sm:hidden"
-      aria-expanded="false"
-      aria-controls="nav-menu"
-    >
-      Menu
-    </button>
-
+    <!-- Links: collapsible panel on mobile (full-width row below the bar),
+         inline list on sm+. The CTA lives OUTSIDE this panel so the primary
+         action is always visible, especially on mobile. -->
     <ul
       id="nav-menu"
-      class="hidden w-full flex-col gap-1 py-2 sm:flex sm:w-auto sm:flex-row sm:items-center sm:gap-7 sm:py-0"
+      class="order-last hidden w-full basis-full flex-col gap-1 border-t border-line pb-2 pt-3 sm:order-none sm:flex sm:w-auto sm:basis-auto sm:flex-row sm:items-center sm:gap-7 sm:border-0 sm:p-0"
     >
       {
         NAV.map((item, i) => (
@@ -64,18 +57,29 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
           </li>
         ))
       }
-      <li class="pt-2 sm:pt-0">
-        <a
-          href={CTA_HREF}
-          class="btn btn-primary cta-live-pulse text-sm"
-          data-cta-id="nav_audit"
-          data-cta-location="nav"
-        >
-          <span class="btn-dot" aria-hidden="true"></span>
-          {CTA_LABEL}
-        </a>
-      </li>
     </ul>
+
+    <div class="flex items-center gap-2.5">
+      <a
+        href={CTA_HREF}
+        class="btn btn-primary text-sm"
+        data-cta-id="nav_audit"
+        data-cta-location="nav"
+      >
+        <span class="btn-dot" aria-hidden="true"></span>
+        <span class="sm:hidden">Free check</span>
+        <span class="hidden sm:inline">Free website check</span>
+      </a>
+      <button
+        type="button"
+        id="nav-toggle"
+        class="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-2 font-mono text-xs sm:hidden"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        Menu
+      </button>
+    </div>
   </nav>
 </header>
 
@@ -84,20 +88,37 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
   const menu = document.getElementById("nav-menu");
   const header = document.getElementById("site-header");
 
-  toggle?.addEventListener("click", () => {
-    const open = menu?.classList.toggle("hidden") === false;
-    toggle.setAttribute("aria-expanded", String(open));
-  });
+  const isOpen = () => menu?.classList.contains("hidden") === false;
 
-  // Scroll state: solidify the header once the page moves.
-  const onScroll = () => {
+  // Scroll state: solidify the header once the page moves, or while the
+  // mobile menu is open (so the dropdown never floats over page content
+  // on a transparent bar).
+  const applyChrome = () => {
     if (!header) return;
-    if (window.scrollY > 8) {
+    if (window.scrollY > 8 || isOpen()) {
       header.classList.add("border-line", "bg-paper/80", "backdrop-blur-md");
     } else {
       header.classList.remove("border-line", "bg-paper/80", "backdrop-blur-md");
     }
   };
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    menu?.classList.toggle("hidden", !open);
+    toggle?.setAttribute("aria-expanded", String(open));
+    if (toggle) toggle.textContent = open ? "Close" : "Menu";
+    applyChrome();
+  };
+
+  toggle?.addEventListener("click", () => setOpen(!isOpen()));
+
+  // Escape closes the mobile menu and returns focus to the toggle.
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isOpen()) {
+      setOpen(false);
+      toggle?.focus();
+    }
+  });
+
+  applyChrome();
+  window.addEventListener("scroll", applyChrome, { passive: true });
 </script>

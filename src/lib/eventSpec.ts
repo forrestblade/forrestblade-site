@@ -22,6 +22,12 @@ export const EVENT_SPEC: SpecRow[] = [
     ga4: "cta_click (custom)",
   },
   {
+    event: "section_view",
+    trigger: "A labelled section scrolls into view (once each)",
+    params: "section_id",
+    ga4: "section_view (custom)",
+  },
+  {
     event: "scroll_depth",
     trigger: "50 and 90 percent of page height",
     params: "percent, page_path",
@@ -54,9 +60,9 @@ export const TOOLS_IN_GTM = [
 ];
 
 export const NOT_COLLECTED = [
-  "No data of any kind before you accept. Consent Mode v2 defaults to denied.",
-  "No cross-site advertising cookies. This site runs no ad pixels.",
-  "No form field contents in analytics. Your audit details go only to HubSpot and my email.",
+  "No data of any kind before you accept. Google's scripts are not even loaded until then; decline and they never load at all.",
+  "No cross-site advertising cookies. This site runs no ad pixels, and accepting only ever grants analytics, never advertising signals.",
+  "No form field contents in analytics. Your audit details, plus the page and source that brought you here, go only to HubSpot and my email.",
   "No session recordings or heatmaps until you accept. Clarity is gated on consent.",
   "No fingerprinting, no data brokers, no selling anything to anyone.",
 ];

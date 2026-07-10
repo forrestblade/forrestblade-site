@@ -7,6 +7,7 @@ const MAX_LINES = 6;
 const SPEC_EVENTS = new Set([
   "consent_update",
   "cta_click",
+  "section_view",
   "scroll_depth",
   "form_start",
   "form_submit",
@@ -113,8 +114,7 @@ export function initConsole(): void {
   );
 
   // Replay any events that fired before this script mounted.
-  const buffer = (window as unknown as { __fbEvents?: Record<string, unknown>[] })
-    .__fbEvents;
+  const buffer = window.__fbEvents;
   if (Array.isArray(buffer)) {
     for (const item of buffer.slice(-MAX_LINES)) {
       if (SPEC_EVENTS.has(String(item.event))) append(item, false);

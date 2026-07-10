@@ -28,11 +28,79 @@ export function trackFormSubmit(formId: string): void {
 }
 
 /**
- * Site-wide automatic tracking: scroll depth (50/90) and outbound clicks.
- * Wired once from BaseLayout. Kept tiny to protect the JS budget.
+ * First-touch attribution, captured once per session on whatever page the
+ * visitor lands on. First-party only (sessionStorage), read back by the audit
+ * form so the lead's source travels with it to HubSpot and the notification
+ * email. Disclosed on /how-this-site-is-measured and next to the form.
+ */
+const ATTRIB_KEY = "fb_attrib";
+
+export function captureAttribution(): void {
+  try {
+    if (sessionStorage.getItem(ATTRIB_KEY)) return;
+    const params = new URLSearchParams(window.location.search);
+    const data: Record<string, string> = {
+      landing_page: window.location.pathname + window.location.search,
+      referrer: document.referrer || "",
+      utm_source: params.get("utm_source") || "",
+      utm_medium: params.get("utm_medium") || "",
+      utm_campaign: params.get("utm_campaign") || "",
+      utm_term: params.get("utm_term") || "",
+      utm_content: params.get("utm_content") || "",
+      gclid: params.get("gclid") || "",
+    };
+    sessionStorage.setItem(ATTRIB_KEY, JSON.stringify(data));
+  } catch {
+    /* storage blocked: the lead still works, just without source data */
+  }
+}
+
+export function readAttribution(): Record<string, string> | null {
+  try {
+    const raw = sessionStorage.getItem(ATTRIB_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Record<string, string>;
+    return parsed && typeof parsed === "object" ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * section_view: fires once per labelled section per page load, when the
+ * section's eyebrow scrolls into view. The eyebrows render the event name on
+ * screen, so this keeps the motif honest: what you see is what fires.
+ */
+function initSectionViews(): void {
+  const els = document.querySelectorAll<HTMLElement>("[data-section-view]");
+  if (!els.length || !("IntersectionObserver" in window)) return;
+  const seen = new Set<string>();
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        io.unobserve(entry.target);
+        const id = entry.target.getAttribute("data-section-view") || "";
+        if (!id || seen.has(id)) continue;
+        seen.add(id);
+        track({ event: "section_view", section_id: id });
+      }
+    },
+    { threshold: 0.5 },
+  );
+  els.forEach((el) => io.observe(el));
+}
+
+/**
+ * Site-wide automatic tracking: attribution capture, section views, scroll
+ * depth (50/90), and outbound clicks. Wired once from BaseLayout. Kept tiny
+ * to protect the JS budget.
  */
 export function initAutoTracking(): void {
   if (typeof window === "undefined") return;
+
+  captureAttribution();
+  initSectionViews();
 
   // Scroll depth at 50 and 90 percent of scrollable page height.
   const fired = new Set<number>();

@@ -12,6 +12,19 @@ const description =
 const field =
   "mt-1.5 w-full rounded-xl border border-muted/70 bg-white/70 px-4 py-3 text-ink placeholder:text-muted transition-colors focus-visible:border-accent";
 
+// First-touch attribution, captured by analytics.ts on landing and submitted
+// with the lead so its source travels to HubSpot and the notification email.
+const attribFields = [
+  "landing_page",
+  "referrer",
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_term",
+  "utm_content",
+  "gclid",
+] as const;
+
 const promises = [
   "A plain-English read on what's working and what isn't",
   "Whether people can find you and get in touch",
@@ -117,6 +130,11 @@ const promises = [
             <textarea id="message" name="message" rows="4" class={field}></textarea>
           </div>
 
+          <!-- First-touch source (landing page, referrer, UTM). Filled by the
+               script below; disclosed in the microcopy and on
+               /how-this-site-is-measured. -->
+          {attribFields.map((f) => <input type="hidden" name={f} value="" />)}
+
           <!-- Cloudflare Turnstile. Loaded only on this page. -->
           <div
             class="cf-turnstile"
@@ -141,8 +159,8 @@ const promises = [
           </button>
 
           <p class="text-xs text-muted">
-            I use your details only to reply and to add you to my contacts.
-            Nothing else. See
+            I use your details only to reply and to add you to my contacts,
+            along with a note of which page brought you here. Nothing else. See
             <a class="link-underline" href="/how-this-site-is-measured"
               >exactly what this site does</a
             >.
@@ -159,15 +177,38 @@ const promises = [
     is:inline></script>
 
   <script>
-    import { trackFormStart } from "../lib/analytics";
+    import { trackFormStart, readAttribution } from "../lib/analytics";
+    import { SITE } from "../lib/site";
     const form = document.getElementById("audit-form");
     const errEl = document.getElementById("form-error");
 
+    // A fresh look at the form always clears any stale pending-submit flag,
+    // so /thanks only ever fires the key event for a real submission.
+    const PENDING = "fb_pending_submit";
+    try {
+      sessionStorage.removeItem(PENDING);
+    } catch {
+      /* storage blocked */
+    }
+
+    // Fill the hidden first-touch attribution fields captured on landing.
+    const attrib = readAttribution();
+    if (attrib && form) {
+      for (const [key, value] of Object.entries(attrib)) {
+        const input = form.querySelector<HTMLInputElement>(
+          `input[type="hidden"][name="${key}"]`,
+        );
+        if (input && value) input.value = value;
+      }
+    }
+
     // Surface a server-side rejection passed back via ?error=...
     const messages: Record<string, string> = {
-      validation: "Please fill in your name, a valid email, and your business name.",
-      captcha: "The spam check did not pass. Please try again.",
+      validation:
+        "Please fill in your name, a valid email, and your business name.",
+      captcha: `The spam check did not pass. Please try again, or email me directly at ${SITE.email}.`,
       input: "Something went wrong reading the form. Please try again.",
+      send: `Something went wrong sending your request. Please email me directly at ${SITE.email} and I'll take it from there.`,
     };
     const reason = new URLSearchParams(location.search).get("error");
     if (reason && errEl && messages[reason]) {
@@ -188,17 +229,22 @@ const promises = [
 
     // Client-side guard only. The server is the source of truth and revalidates.
     form?.addEventListener("submit", (e) => {
-      const err = document.getElementById("form-error");
       const token = (form as HTMLFormElement).querySelector<HTMLInputElement>(
         'input[name="cf-turnstile-response"]',
       );
       if (!token || !token.value) {
         e.preventDefault();
-        if (err) {
-          err.hidden = false;
-          err.textContent =
-            "Please complete the spam check above, then submit again.";
+        if (errEl) {
+          errEl.hidden = false;
+          errEl.textContent = `Please complete the spam check above, then submit again. If it will not load, email me at ${SITE.email}.`;
         }
+        return;
+      }
+      // Mark a real submission so /thanks fires form_submit exactly once.
+      try {
+        sessionStorage.setItem(PENDING, "1");
+      } catch {
+        /* storage blocked */
       }
     });
   </script>

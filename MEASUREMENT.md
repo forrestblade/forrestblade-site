@@ -25,16 +25,20 @@ a single page was built. The pages were then built to fire them honestly.
 
 ## 2. Consent approach
 
-- Consent Mode v2 defaults to `denied` for all storage types. This is set in the
-  page head BEFORE Google Tag Manager loads. Nothing is sent before a choice.
+- **Basic consent mode.** Consent Mode v2 defaults to `denied` for all storage
+  types, and Google Tag Manager is not loaded at all until the visitor accepts.
+  Nothing is sent before a choice, not even cookieless pings. Decline and
+  Google's scripts never load.
 - A small, dismissible banner offers `Accept` and `Decline`. Both are real. No
   pre-ticked boxes, no wall, no dark patterns.
-- On `Accept`, consent updates to `granted`, a `consent_update` event fires, and
-  measurement tags begin to fire. On `Decline`, everything stays off and the
-  site works identically.
+- On `Accept`, consent updates `analytics_storage` to `granted` (and only
+  `analytics_storage`: the advertising signals `ad_storage`, `ad_user_data`,
+  and `ad_personalization` stay denied permanently, because this site runs no
+  ad pixels), GTM loads, and a `consent_update` event fires. On `Decline`,
+  everything stays off and the site works identically.
 - The choice is stored in a first-party cookie (`fb_consent`) for 12 months.
-- Every measurement tag in GTM additionally requires `analytics_storage`, so
-  tags cannot fire until consent is granted, even by accident.
+- Every measurement tag in GTM additionally requires `analytics_storage`, as
+  defense in depth on top of the deferred load.
 
 The home page prints this honestly in a live console panel: events read
 `queued: consent pending` before consent and `pushed` after.
@@ -45,10 +49,10 @@ The home page prints this honestly in a live console panel: events read
 
 | Tool                  | Role                                                        | Loads |
 | --------------------- | ----------------------------------------------------------- | ----- |
-| Google Tag Manager    | The single tag pipe. Everything runs through it.            | Always (no cookies until consent) |
+| Google Tag Manager    | The single tag pipe. Everything runs through it.            | After consent (basic consent mode) |
 | Google Analytics 4    | Traffic and events. Configured inside GTM.                  | After consent |
 | Microsoft Clarity     | Heatmaps and session replay.                                | After consent |
-| HubSpot               | CRM. Receives only what the audit form submits.             | On form submit only |
+| HubSpot               | CRM. Receives what the audit form submits, including a note of the lead's first-touch source. | On form submit only |
 
 There are no analytics snippets hardcoded in the site. GTM is the only pipe.
 
@@ -60,6 +64,7 @@ There are no analytics snippets hardcoded in the site. GTM is the only pipe.
 | ---------------- | ------------------------------------ | ------------------------ | --------------- |
 | `consent_update` | Banner accept or decline             | `consent_state`          | `consent_update`|
 | `cta_click`      | Any primary or secondary CTA         | `cta_id`, `cta_location` | `cta_click`     |
+| `section_view`   | Labelled section scrolls into view   | `section_id`             | `section_view`  |
 | `scroll_depth`   | 50 and 90 percent of page height     | `percent`, `page_path`   | `scroll`        |
 | `form_start`     | First interaction with audit form    | `form_id`                | `form_start`    |
 | `form_submit`    | /thanks page load after submit       | `form_id`                | `generate_lead` |
@@ -76,6 +81,7 @@ is not a success until the server confirms it.
 | `consent_state`| string | `granted` / `denied`            | The visitor's choice               |
 | `cta_id`       | string | `hero_audit`                    | Stable id per CTA                  |
 | `cta_location` | string | `hero`                          | Where the CTA lives                |
+| `section_id`   | string | `the_offer`                     | Which labelled section was seen (fires once each per page load) |
 | `percent`      | number | `50` / `90`                     | Scroll threshold reached           |
 | `page_path`    | string | `/services`                     | Path at time of scroll             |
 | `form_id`      | string | `audit`                         | Which form                         |
@@ -98,10 +104,13 @@ form starts that led to it.
 
 ## 6. What is NOT collected
 
-- No data of any kind before you accept. Consent defaults to denied.
-- No cross-site advertising cookies. This site runs no ad pixels.
-- No form field contents in analytics. Audit details go only to HubSpot and to
-  the notification email.
+- No data of any kind before you accept. Google's scripts are not even loaded
+  until then; decline and they never load at all.
+- No cross-site advertising cookies. This site runs no ad pixels, and Accept
+  only ever grants analytics, never advertising signals.
+- No form field contents in analytics. Audit details, plus the page and source
+  that brought the visitor (landing page, referrer, UTM), go only to HubSpot
+  and to the notification email.
 - No session recordings or heatmaps until consent. Clarity is gated on consent.
 - No fingerprinting, no data brokers, nothing sold to anyone.
 
@@ -117,8 +126,16 @@ client's ownership from day one. There is no lock-in and no proprietary layer.
 
 ## 8. How to validate
 
-1. Load the site in GTM Preview. Confirm no tags fire before consent.
-2. Accept the banner. Confirm `consent_update` fires and GA4 begins.
-3. Walk the funnel: click a CTA, scroll to 50 and 90 percent, start and submit
-   the form. Confirm each event and its params in Preview and in GA4 DebugView.
-4. Confirm `generate_lead` fires once on `/thanks` and is marked as a key event.
+1. Load the site with the Network tab open. Confirm NO request to
+   `googletagmanager.com` (or any Google host) before consent: GTM is not
+   injected until Accept.
+2. Accept the banner. Confirm GTM loads, `consent_update` fires, and GA4
+   begins. Confirm `analytics_storage` is granted while all `ad_*` signals
+   remain denied.
+3. Walk the funnel: click a CTA, scroll a labelled section into view
+   (`section_view`), scroll to 50 and 90 percent, start and submit the form.
+   Confirm each event and its params in GTM Preview and in GA4 DebugView.
+4. Confirm `generate_lead` fires once on `/thanks` after a real submission,
+   does NOT fire on a direct visit to `/thanks`, and is marked as a key event.
+5. Reload after declining. Confirm Google's scripts never load and the site
+   works identically.

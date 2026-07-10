@@ -153,7 +153,7 @@ body::after {
 /* Accessible, high-contrast focus ring in the accent viridian. */
 /* Two-tone focus ring: the accent outline is visible on light backgrounds, the
    signal halo is visible on the dark sections, so focus is always perceivable. */
-:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
   box-shadow: 0 0 0 4px var(--color-signal);
@@ -196,29 +196,10 @@ body::after {
   height: 0.42rem;
   border-radius: 50%;
   background: var(--color-signal);
-  box-shadow: 0 0 0 0 rgba(137, 182, 107, 0.55);
-  animation: pulse 2.6s ease-out infinite;
 }
 .eyebrow b {
   color: var(--color-accent);
   font-weight: 600;
-}
-@media (prefers-reduced-motion: reduce) {
-  .eyebrow::before {
-    animation: none;
-  }
-}
-
-@keyframes pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(137, 182, 107, 0.5);
-  }
-  70% {
-    box-shadow: 0 0 0 6px rgba(137, 182, 107, 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(137, 182, 107, 0);
-  }
 }
 
 /* Big index numbers used in editorial section headers. */
@@ -283,32 +264,6 @@ body::after {
 }
 .btn:hover .btn-dot {
   transform: scale(1.6);
-}
-
-/* Slow "LIVE" pulse for the nav CTA only: a soft green ring gently breathes
-   outward, like a live-broadcast indicator. Box-shadow + independent `scale`
-   so it never fights the button's hover translateY. */
-.cta-live-pulse {
-  animation: live-pulse 2.8s ease-in-out infinite;
-}
-@keyframes live-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgba(137, 182, 107, 0.6);
-    scale: 1;
-  }
-  60% {
-    box-shadow: 0 0 0 11px rgba(137, 182, 107, 0);
-    scale: 1.02;
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgba(137, 182, 107, 0);
-    scale: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cta-live-pulse {
-    animation: none;
-  }
 }
 
 /* Animated link underline. */
@@ -494,6 +449,8 @@ body::after {
   border-radius: 3px;
 }
 
+/* Reduced motion is a user request, not a suggestion: everything stops,
+   including the decorative marquee. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -502,12 +459,5 @@ body::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-  }
-  /* The ticker is decorative and gentle; keep it scrolling even when the OS
-     requests reduced motion. Higher specificity than `*` so it wins the
-     !important tie. */
-  .marquee__track {
-    animation-duration: 32s !important;
-    animation-iteration-count: infinite !important;
   }
 }

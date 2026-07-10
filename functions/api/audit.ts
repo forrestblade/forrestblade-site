@@ -2,21 +2,37 @@
  * POST /api/audit  (Cloudflare Pages Function)
  *
  * Flow:
- *   1. Validate fields server-side.
+ *   1. Validate and length-cap fields server-side.
  *   2. Verify the Cloudflare Turnstile token.
- *   3. Upsert a HubSpot contact and attach the message as a note.
+ *   3. Upsert a HubSpot contact (native upsert-by-email) and attach the
+ *      message + first-touch source as a note.
  *   4. Send a notification email via Resend.
  *   5. Redirect 303 to /thanks.
  *
- * Reliability rule: HubSpot or Resend failures are logged but never surfaced
- * as a 500. A lead is never lost to a downstream outage. Only a failed spam
- * check or invalid input sends the visitor back to the form.
+ * Reliability rule: a lead is never silently lost.
+ *   - A single downstream failure (HubSpot OR Resend) is logged and the
+ *     visitor still succeeds, because the lead reached at least one place.
+ *   - If BOTH fail, the payload is written to the LEADS KV namespace as a
+ *     dead letter. If that is not possible either, the visitor is sent back
+ *     to the form with an honest error and the direct email address, instead
+ *     of a false "Request received".
  */
+
+interface KVNamespaceLite {
+  put(
+    key: string,
+    value: string,
+    options?: { expirationTtl?: number },
+  ): Promise<void>;
+}
 
 interface Env {
   TURNSTILE_SECRET_KEY: string;
   HUBSPOT_TOKEN: string;
   RESEND_API_KEY: string;
+  // Optional dead-letter store. Bind a KV namespace named LEADS (see
+  // wrangler.toml). The function degrades gracefully without it.
+  LEADS?: KVNamespaceLite;
 }
 
 interface Context {
@@ -26,6 +42,38 @@ interface Context {
 
 const NOTIFY_TO = "mail@forrestblade.com";
 const NOTIFY_FROM = "Forrest Blade <notifications@forrestblade.com>";
+const FETCH_TIMEOUT_MS = 10_000;
+
+/** First-touch attribution fields the form may carry. All optional. */
+const ATTRIB_FIELDS = [
+  "landing_page",
+  "referrer",
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_term",
+  "utm_content",
+  "gclid",
+] as const;
+
+interface LeadPayload {
+  email: string;
+  name: string;
+  company: string;
+  website: string;
+  message: string;
+  attribution: Record<string, string>;
+}
+
+/** fetch with a hard timeout so a hung upstream cannot stall the function. */
+function fetchT(url: string, init: RequestInit = {}): Promise<Response> {
+  return fetch(url, { ...init, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) });
+}
+
+/** Trim and cap a form value. The caps are generous; they exist to stop abuse. */
+function cap(value: unknown, max: number): string {
+  return String(value ?? "").trim().slice(0, max);
+}
 
 function redirect(request: Request, path: string): Response {
   const url = new URL(path, request.url);
@@ -47,6 +95,26 @@ function normalizeUrl(v: string): string | null {
   }
 }
 
+/** Human-readable source block for the note and the email. */
+function attributionLines(attribution: Record<string, string>): string[] {
+  const labels: Record<string, string> = {
+    landing_page: "Landing page",
+    referrer: "Referrer",
+    utm_source: "utm_source",
+    utm_medium: "utm_medium",
+    utm_campaign: "utm_campaign",
+    utm_term: "utm_term",
+    utm_content: "utm_content",
+    gclid: "gclid",
+  };
+  const lines: string[] = [];
+  for (const key of ATTRIB_FIELDS) {
+    const value = attribution[key];
+    if (value) lines.push(`${labels[key]}: ${value}`);
+  }
+  return lines.length ? ["Source:", ...lines] : ["Source: (direct or unknown)"];
+}
+
 async function verifyTurnstile(
   token: string,
   secret: string,
@@ -55,7 +123,7 @@ async function verifyTurnstile(
   try {
     const body = new URLSearchParams({ secret, response: token });
     if (ip) body.set("remoteip", ip);
-    const res = await fetch(
+    const res = await fetchT(
       "https://challenges.cloudflare.com/turnstile/v0/siteverify",
       { method: "POST", body },
     );
@@ -67,18 +135,13 @@ async function verifyTurnstile(
   }
 }
 
-/** Create or update a HubSpot contact, then attach the message as a note. */
-async function upsertHubspot(
-  token: string,
-  data: {
-    email: string;
-    name: string;
-    company: string;
-    website: string;
-    message: string;
-  },
-): Promise<void> {
-  const [firstname, ...rest] = data.name.trim().split(/\s+/);
+/**
+ * Create-or-update the HubSpot contact via the native upsert-by-email
+ * endpoint (no brittle parsing of 409 error messages), then attach the
+ * message and first-touch source as a note.
+ */
+async function upsertHubspot(token: string, data: LeadPayload): Promise<void> {
+  const [firstname, ...rest] = data.name.split(/\s+/);
   const lastname = rest.join(" ");
   const properties = {
     email: data.email,
@@ -92,54 +155,53 @@ async function upsertHubspot(
     "Content-Type": "application/json",
   };
 
-  let contactId: string | null = null;
-
-  // Attempt create. On a 409 conflict the contact already exists.
-  const createRes = await fetch(
-    "https://api.hubapi.com/crm/v3/objects/contacts",
-    { method: "POST", headers, body: JSON.stringify({ properties }) },
+  const upsertRes = await fetchT(
+    "https://api.hubapi.com/crm/v3/objects/contacts/batch/upsert",
+    {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        inputs: [{ idProperty: "email", id: data.email, properties }],
+      }),
+    },
   );
-
-  if (createRes.ok) {
-    const created = (await createRes.json()) as { id: string };
-    contactId = created.id;
-  } else if (createRes.status === 409) {
-    const conflict = (await createRes.json()) as { message?: string };
-    const match = conflict.message?.match(/Existing ID:\s*(\d+)/);
-    contactId = match ? match[1] : null;
-    if (contactId) {
-      await fetch(
-        `https://api.hubapi.com/crm/v3/objects/contacts/${contactId}`,
-        { method: "PATCH", headers, body: JSON.stringify({ properties }) },
-      );
-    }
-  } else {
-    const text = await createRes.text();
-    throw new Error(`HubSpot contact upsert failed ${createRes.status}: ${text}`);
+  if (!upsertRes.ok) {
+    const text = await upsertRes.text();
+    throw new Error(`HubSpot upsert failed ${upsertRes.status}: ${text}`);
+  }
+  const upserted = (await upsertRes.json()) as {
+    results?: Array<{ id?: string }>;
+  };
+  const contactId = upserted.results?.[0]?.id;
+  if (!contactId) {
+    throw new Error("HubSpot upsert returned no contact id");
   }
 
-  if (!contactId || !data.message.trim()) return;
-
-  // Attach the message as a note associated to the contact.
+  // Attach the message + source as a note associated to the contact.
   // Association type 202 = note -> contact.
+  const noteText = [
+    "Audit request",
+    "",
+    ...attributionLines(data.attribution),
+    "",
+    "Message:",
+    data.message || "(none)",
+  ].join("\n");
   const noteBody = {
     properties: {
-      hs_note_body: `Audit request message:\n\n${data.message}`,
+      hs_note_body: noteText,
       hs_timestamp: Date.now(),
     },
     associations: [
       {
         to: { id: contactId },
         types: [
-          {
-            associationCategory: "HUBSPOT_DEFINED",
-            associationTypeId: 202,
-          },
+          { associationCategory: "HUBSPOT_DEFINED", associationTypeId: 202 },
         ],
       },
     ],
   };
-  const noteRes = await fetch("https://api.hubapi.com/crm/v3/objects/notes", {
+  const noteRes = await fetchT("https://api.hubapi.com/crm/v3/objects/notes", {
     method: "POST",
     headers,
     body: JSON.stringify(noteBody),
@@ -152,13 +214,7 @@ async function upsertHubspot(
 
 async function sendNotification(
   apiKey: string,
-  data: {
-    email: string;
-    name: string;
-    company: string;
-    website: string;
-    message: string;
-  },
+  data: LeadPayload,
 ): Promise<void> {
   const text = [
     "New website check request",
@@ -168,11 +224,13 @@ async function sendNotification(
     `Business: ${data.company}`,
     `Website:  ${data.website || "(none yet)"}`,
     "",
+    ...attributionLines(data.attribution),
+    "",
     "Message:",
     data.message || "(none)",
   ].join("\n");
 
-  const res = await fetch("https://api.resend.com/emails", {
+  const res = await fetchT("https://api.resend.com/emails", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,
@@ -192,6 +250,26 @@ async function sendNotification(
   }
 }
 
+/** Dead-letter store: write the lead to KV so it can be recovered by hand. */
+async function storeDeadLetter(
+  env: Env,
+  payload: LeadPayload,
+): Promise<boolean> {
+  if (!env.LEADS) {
+    console.error("dead-letter skipped: no LEADS KV binding configured");
+    return false;
+  }
+  try {
+    const key = `lead:${new Date().toISOString()}:${crypto.randomUUID()}`;
+    await env.LEADS.put(key, JSON.stringify(payload));
+    console.error(`lead stored as dead letter: ${key}`);
+    return true;
+  } catch (err) {
+    console.error("dead-letter store failed", err);
+    return false;
+  }
+}
+
 export async function onRequestPost(context: Context): Promise<Response> {
   const { request, env } = context;
 
@@ -202,13 +280,19 @@ export async function onRequestPost(context: Context): Promise<Response> {
     return redirect(request, "/audit?error=input");
   }
 
-  const name = String(form.get("name") || "").trim();
-  const email = String(form.get("email") || "").trim();
-  const company = String(form.get("company") || "").trim();
+  const name = cap(form.get("name"), 200);
+  const email = cap(form.get("email"), 320);
+  const company = cap(form.get("company"), 200);
   // Website is optional: someone who wants a brand-new site has nothing to give.
-  const website = normalizeUrl(String(form.get("website") || "")) || "";
-  const message = String(form.get("message") || "").trim();
-  const token = String(form.get("cf-turnstile-response") || "");
+  const website = normalizeUrl(cap(form.get("website"), 500)) || "";
+  const message = cap(form.get("message"), 5000);
+  const token = cap(form.get("cf-turnstile-response"), 5000);
+
+  const attribution: Record<string, string> = {};
+  for (const key of ATTRIB_FIELDS) {
+    const value = cap(form.get(key), 500);
+    if (value) attribution[key] = value;
+  }
 
   // Server-side validation. The client checks are a courtesy; this is the gate.
   if (!name || !isEmail(email) || !company) {
@@ -221,19 +305,40 @@ export async function onRequestPost(context: Context): Promise<Response> {
     return redirect(request, "/audit?error=captcha");
   }
 
-  const payload = { email, name, company, website, message };
+  const payload: LeadPayload = {
+    email,
+    name,
+    company,
+    website,
+    message,
+    attribution,
+  };
 
-  // From here on, never fail the user. Log and continue.
+  // Deliver to CRM and email. One failure is logged and tolerated; the lead
+  // reached the other channel. Both failing triggers the dead-letter path.
+  let hubspotOk = true;
+  let resendOk = true;
+
   try {
     await upsertHubspot(env.HUBSPOT_TOKEN, payload);
   } catch (err) {
+    hubspotOk = false;
     console.error("hubspot upsert error", err);
   }
 
   try {
     await sendNotification(env.RESEND_API_KEY, payload);
   } catch (err) {
+    resendOk = false;
     console.error("resend notify error", err);
+  }
+
+  if (!hubspotOk && !resendOk) {
+    const stored = await storeDeadLetter(env, payload);
+    if (!stored) {
+      // Nothing captured the lead. Telling the visitor is the only honest move.
+      return redirect(request, "/audit?error=send");
+    }
   }
 
   return redirect(request, "/thanks");

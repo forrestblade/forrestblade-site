@@ -6,7 +6,7 @@ import { SITE } from "../lib/site";
 
 const title = "Request received | Forrest Blade";
 const description =
-  "Your tracking audit request is in. I reply within one business day.";
+  "Your website check request is in. I reply within one business day.";
 ---
 
 <BaseLayout title={title} description={description} noindex={true}>
@@ -40,13 +40,19 @@ const description =
     </Reveal>
   </Section>
 
-  <!-- Fires form_submit exactly once on the thanks page load after a submit. -->
+  <!-- Fires form_submit only when the audit form actually set the pending
+       flag on submit. A direct visit to /thanks never fires the key event,
+       and a second genuine submission in the same session fires again. -->
   <script>
     import { trackFormSubmit } from "../lib/analytics";
-    const KEY = "fb_form_submit_done";
-    if (!sessionStorage.getItem(KEY)) {
-      sessionStorage.setItem(KEY, "1");
-      trackFormSubmit("audit");
+    const PENDING = "fb_pending_submit";
+    try {
+      if (sessionStorage.getItem(PENDING)) {
+        sessionStorage.removeItem(PENDING);
+        trackFormSubmit("audit");
+      }
+    } catch {
+      /* storage blocked: skip rather than risk a false key event */
     }
   </script>
 </BaseLayout>

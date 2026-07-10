@@ -15,11 +15,11 @@ const description =
 const tools = [
   {
     name: "Google Tag Manager",
-    role: "The single tag pipe. Every tag on this site loads through GTM and nothing else. One place to see and control what runs.",
+    role: "The single tag pipe. It is not even loaded until you accept the banner; after that, every tag on this site runs through GTM and nothing else.",
   },
   {
     name: "Google Analytics 4",
-    role: "Traffic and events, configured through GTM. Only loads after you accept, under Consent Mode v2.",
+    role: "Traffic and events, configured inside GTM, never hardcoded in the site. Only loads after you accept, under Consent Mode v2.",
   },
   {
     name: "Microsoft Clarity",
@@ -27,7 +27,7 @@ const tools = [
   },
   {
     name: "HubSpot",
-    role: "The CRM. Only receives what you type into the audit form, and only when you submit it. Not used for passive tracking.",
+    role: "The CRM. Only receives what you type into the audit form, plus a note of the page and source that brought you, and only when you submit. Not used for passive tracking.",
   },
 ];
 ---
@@ -79,17 +79,21 @@ const tools = [
       </h2>
       <div class="prose mt-4">
         <p>
-          Before you choose anything, nothing is sent. Consent Mode v2 loads
-          with every storage type set to denied, so Google's tags hold back and
-          no analytics or advertising cookies are set. That happens before
-          Google Tag Manager even finishes loading.
+          Before you choose anything, nothing is sent, because nothing is
+          loaded. Consent Mode v2 defaults every storage type to denied, and
+          Google Tag Manager itself is not injected until you accept. Decline
+          and Google's scripts never load at all, not even for anonymous
+          pings.
         </p>
         <p>
           You get a small banner, not a wall you have to fight through. Two
-          buttons, Accept and Decline, both real. If you accept, I update
-          consent to granted and analytics starts. If you decline, it stays off
-          and the site works exactly the same. Your choice is stored in a
-          first-party cookie for twelve months so you are not asked again.
+          buttons, Accept and Decline, both real. If you accept, consent
+          updates to granted, GTM loads, and analytics starts. Accepting only
+          ever grants analytics: the advertising signals stay denied
+          permanently, because this site runs no ad pixels. If you decline, it
+          all stays off and the site works exactly the same. Your choice is
+          stored in a first-party cookie for twelve months so you are not
+          asked again.
         </p>
         <p>
           The console panel on the home page shows this honestly. Before you

@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /thanks
 Disallow: /api/
 
 Sitemap: https://forrestblade.com/sitemap-index.xml

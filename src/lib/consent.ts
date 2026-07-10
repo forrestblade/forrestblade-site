@@ -20,23 +20,30 @@ function persist(state: ConsentState): void {
   document.cookie = `${COOKIE}=${state}; Max-Age=${ONE_YEAR}; Path=/; SameSite=Lax${secure}`;
 }
 
-/** Map a decision to the six Consent Mode v2 signals. */
+/**
+ * Map a decision to Consent Mode v2 signals. Accept grants analytics_storage
+ * ONLY. Advertising signals (ad_storage, ad_user_data, ad_personalization)
+ * stay denied permanently: this site runs no ad pixels, and the banner
+ * promises analytics, so that is all Accept may grant.
+ */
 function consentSignals(state: ConsentState) {
-  const value = state === "granted" ? "granted" : "denied";
   return {
-    ad_storage: value,
-    ad_user_data: value,
-    ad_personalization: value,
-    analytics_storage: value,
+    analytics_storage: state === "granted" ? "granted" : "denied",
   };
 }
 
-/** Apply a choice: update Consent Mode, persist, mirror state, emit event. */
+/** Apply a choice: update Consent Mode, persist, load GTM, emit event. */
 export function applyConsent(state: ConsentState): void {
   persist(state);
   window.__fbConsent = state;
   if (typeof window.gtag === "function") {
     window.gtag("consent", "update", consentSignals(state));
+  }
+  // Basic consent mode: GTM is only injected once consent is granted. The
+  // consent_update push below is queued in the dataLayer and processed the
+  // moment the container loads.
+  if (state === "granted") {
+    window.__fbLoadGtm?.();
   }
   // Push the spec event AFTER consent has updated so downstream tags respect it.
   track({ event: "consent_update", consent_state: state });

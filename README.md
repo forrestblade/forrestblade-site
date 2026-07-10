@@ -9,7 +9,8 @@ here is part of the offer, not overhead.
 
 - Framework: Astro 5 (static output), Tailwind CSS 4
 - Hosting: Cloudflare Pages + one Pages Function for the form
-- Martech: GTM as the single tag pipe, GA4 + Consent Mode v2, Microsoft Clarity
+- Martech: GTM as the single tag pipe, loaded only after consent (basic
+  consent mode), GA4 + Consent Mode v2, Microsoft Clarity
 - Forms: HTML form to `/api/audit`, Turnstile spam check, HubSpot upsert, Resend
   notification
 - Fonts: Switzer (variable) and IBM Plex Mono, self-hosted woff2, no CDN
@@ -59,6 +60,10 @@ regenerates the Open Graph images (`npm run og`).
 | `PUBLIC_GTM_ID`             | `GTM-N67SX2N9`    | GTM container. The single tag pipe.            |
 | `PUBLIC_TURNSTILE_SITE_KEY` | `0x4AAAAAAA...`   | Turnstile public site key, rendered on /audit. |
 
+There are deliberately no fallback IDs in the source. Leave a variable unset
+and that feature is off, so a fork or preview build can never send data to the
+production GTM container.
+
 ### Secret (server only) - set in `.dev.vars` locally and as encrypted variables in Cloudflare Pages
 
 | Name                    | Purpose                                                          |
@@ -93,6 +98,7 @@ Create one Data Layer Variable per parameter, named `DLV - <param>`:
 | `DLV - consent_state`| `consent_state`          |
 | `DLV - cta_id`       | `cta_id`                 |
 | `DLV - cta_location` | `cta_location`           |
+| `DLV - section_id`   | `section_id`             |
 | `DLV - percent`      | `percent`                |
 | `DLV - page_path`    | `page_path`              |
 | `DLV - form_id`      | `form_id`                |
@@ -104,6 +110,7 @@ Create one Data Layer Variable per parameter, named `DLV - <param>`:
 | ------------------------ | ------------ | ------------------- |
 | `CE - consent_update`    | Custom Event | `consent_update`    |
 | `CE - cta_click`         | Custom Event | `cta_click`         |
+| `CE - section_view`      | Custom Event | `section_view`      |
 | `CE - scroll_depth`      | Custom Event | `scroll_depth`      |
 | `CE - form_start`        | Custom Event | `form_start`        |
 | `CE - form_submit`       | Custom Event | `form_submit`       |
@@ -114,12 +121,15 @@ For the GA4 configuration and Clarity tags, use the built-in
 
 ### 3.3 Consent gating (do this on every measurement tag)
 
-The site sets Consent Mode v2 defaults to `denied` before GTM loads, and calls
-`gtag('consent','update', ...)` when the visitor accepts. In each tag below,
-open Tag > Advanced Settings > Consent Settings and set
-`Require additional consent for this tag to fire` = `analytics_storage`. That
-holds the tag until the visitor accepts, and fires it automatically the moment
-they do. Nothing loads before consent.
+The site runs basic consent mode: Consent Mode v2 defaults to `denied` and GTM
+itself is only injected after the visitor accepts (`window.__fbLoadGtm`, see
+`BaseLayout.astro` and `consent.ts`). Accept grants `analytics_storage` ONLY;
+all `ad_*` signals stay denied permanently because the site runs no ad pixels.
+
+As defense in depth, still gate every tag: open Tag > Advanced Settings >
+Consent Settings and set `Require additional consent for this tag to fire` =
+`analytics_storage`. Even if the container is ever loaded early by mistake,
+no tag can fire before consent.
 
 ### 3.4 Tags
 
@@ -133,6 +143,11 @@ they do. Nothing loads before consent.
    - Event name: `cta_click`
    - Parameters: `cta_id` = `{{DLV - cta_id}}`, `cta_location` = `{{DLV - cta_location}}`
    - Trigger: `CE - cta_click`
+
+2b. `GA4 - section_view`
+   - Event name: `section_view`
+   - Parameters: `section_id` = `{{DLV - section_id}}`
+   - Trigger: `CE - section_view`
 
 3. `GA4 - scroll_depth`
    - Event name: `scroll`
@@ -177,6 +192,7 @@ respects consent.
 | ---------------- | ---------------------- | --------------- | ----------------------- | ------------------------ |
 | `consent_update` | `CE - consent_update`  | `consent_update`| `consent_state`         | Optional, for validation |
 | `cta_click`      | `CE - cta_click`       | `cta_click`     | `cta_id`, `cta_location`|                          |
+| `section_view`   | `CE - section_view`    | `section_view`  | `section_id`            | Once per section per page |
 | `scroll_depth`   | `CE - scroll_depth`    | `scroll`        | `percent`, `page_path`  | Our own 50/90 thresholds |
 | `form_start`     | `CE - form_start`      | `form_start`    | `form_id`               |                          |
 | `form_submit`    | `CE - form_submit`     | `generate_lead` | `form_id`               | KEY EVENT                |
@@ -188,15 +204,24 @@ respects consent.
 
 `functions/api/audit.ts` is a Cloudflare Pages Function. On POST it:
 
-1. Validates name, email, company, website server-side.
+1. Validates and length-caps name, email, company, website server-side.
 2. Verifies the Turnstile token (`TURNSTILE_SECRET_KEY`).
-3. Upserts a HubSpot contact (`HUBSPOT_TOKEN`) and attaches the message as a note.
-4. Sends a notification email to mail@forrestblade.com via Resend (`RESEND_API_KEY`).
-5. Redirects `303` to `/thanks`, which fires `form_submit` -> `generate_lead`.
+3. Upserts a HubSpot contact (`HUBSPOT_TOKEN`) via the native
+   upsert-by-email endpoint and attaches the message plus the lead's
+   first-touch source (landing page, referrer, UTM, gclid, captured
+   first-party by `analytics.ts` and carried in hidden form fields) as a note.
+4. Sends a notification email to mail@forrestblade.com via Resend
+   (`RESEND_API_KEY`), with the same source block.
+5. Redirects `303` to `/thanks`, which fires `form_submit` -> `generate_lead`
+   only when the form set a pending flag (a direct `/thanks` visit fires
+   nothing).
 
-If HubSpot or Resend fail, the error is logged and the user still succeeds. A
-lead is never lost to a downstream 500. Only a failed spam check or invalid
-input sends the visitor back to `/audit?error=...`.
+All upstream calls have a 10s timeout. If HubSpot OR Resend fails, the error
+is logged and the user still succeeds, because the lead reached the other
+channel. If BOTH fail, the payload is written to the `LEADS` KV namespace as a
+dead letter (see `wrangler.toml`); if that is not possible either, the visitor
+is sent back to `/audit?error=send` with the direct email address, never a
+false success.
 
 ### Third-party setup
 
@@ -253,11 +278,15 @@ whichever DNS is authoritative (Cloudflare if you moved nameservers).
 ## 8. Budgets and guardrails
 
 - First-party JS is a few KB total (console motif, consent, analytics helper,
-  nav, form). GTM is the only third-party script site-wide; Turnstile loads on
-  `/audit` only.
-- Consent Mode v2 defaults to `denied` and is set before GTM loads. This
-  ordering is non-negotiable; if the console motif ever conflicts with consent,
-  consent wins.
+  nav, form). GTM is the only third-party script site-wide and loads only
+  after consent; Turnstile loads on `/audit` only.
+- Basic consent mode: Consent Mode v2 defaults to `denied` and GTM is not
+  injected until the visitor accepts. This ordering is non-negotiable; if the
+  console motif ever conflicts with consent, consent wins.
+- Security and caching headers ship from `public/_headers` (CSP, HSTS,
+  nosniff, frame-ancestors, immutable caching for `/_astro/` and `/fonts/`).
+  The CSP already allowlists GTM, GA4, Clarity, Turnstile, and Tag Assistant;
+  extend it before adding any new third-party tool.
 - Fonts are self-hosted woff2 with `font-display: swap`, two faces preloaded.
 - Targets: Lighthouse 100 on Home in production, LCP < 1.5s on 4G, CLS < 0.05.
 
@@ -267,6 +296,7 @@ whichever DNS is authoritative (Cloudflare if you moved nameservers).
 
 ```
 functions/api/audit.ts        Cloudflare Pages Function (form endpoint)
+public/_headers               security + caching headers (Cloudflare Pages)
 public/fonts/                 self-hosted woff2
 public/og/                    generated Open Graph PNGs (build output)
 public/robots.txt, favicon.svg
