@@ -75,6 +75,19 @@ const baseGraph = {
         "HubSpot",
         "Marketing attribution",
         "Frontend engineering",
+        "Meta Pixel (Facebook & Instagram)",
+        "Facebook Conversions API",
+        "Pinterest Tag",
+        "TikTok Pixel",
+        "LinkedIn Insight Tag",
+        "Google Ads conversion tracking",
+        "Adobe Target",
+        "Adobe Analytics",
+        "Microsoft Clarity",
+        "Looker Studio",
+        "A/B testing",
+        "Retargeting and remarketing",
+        "Server-side tagging",
       ],
       address: {
         "@type": "PostalAddress",
@@ -105,6 +118,15 @@ const baseGraph = {
         "Google Tag Manager",
         "Search engine optimization",
         "Conversion tracking",
+        "Meta Pixel (Facebook & Instagram)",
+        "Pinterest Tag",
+        "TikTok Pixel",
+        "LinkedIn Insight Tag",
+        "Google Ads conversion tracking",
+        "Adobe Target",
+        "Adobe Analytics",
+        "Retargeting and remarketing",
+        "A/B testing and personalization",
       ],
       serviceType: [
         "Web design",
@@ -112,6 +134,15 @@ const baseGraph = {
         "Marketing website design",
         "Website analytics setup",
         "Local SEO setup",
+        "Conversion tracking setup",
+        "Facebook Pixel setup",
+        "Instagram ad tracking setup",
+        "Pinterest Tag setup",
+        "TikTok Pixel setup",
+        "LinkedIn Insight Tag setup",
+        "Google Ads conversion tracking setup",
+        "Adobe Target A/B testing setup",
+        "Retargeting and remarketing setup",
       ],
       address: {
         "@type": "PostalAddress",
@@ -286,6 +317,9 @@ const extraJsonLd = jsonLd
         if (!item || typeof item !== "object") return;
         var name = item.event;
         if (!name || !SPEC[name]) return;
+        // Session-relative timestamp for the ledger (underscore keys are
+        // display metadata, filtered out of the params column).
+        item.__ts = Date.now();
         window.__fbEvents.push(item);
         if (window.__fbEvents.length > 6) window.__fbEvents.shift();
         try {

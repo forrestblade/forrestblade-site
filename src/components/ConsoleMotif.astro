@@ -1,9 +1,13 @@
 ---
-// Signature element. A dark console panel that prints the visitor's OWN
-// dataLayer events in real time. Before consent, events show a
-// "queued: consent pending" suffix and nothing is sent anywhere. After consent
-// they show "pushed". This makes the consent implementation visible and honest.
-// Vanilla JS, capped at the last 6 events, reduced-motion aware.
+// Signature element: dataLayer.stream, the measurement ledger.
+//
+// A dark instrument panel that prints the visitor's OWN dataLayer events
+// as structured rows: session-relative time, event, params, and a live
+// status chip (HELD / SENT / LOCAL). New rows drop onto the top of the
+// stack with the house gravity; when consent is granted every HELD chip
+// flips to SENT in sequence, making the consent implementation visible
+// and honest. Vanilla JS, capped at the last 7 events, reduced-motion
+// aware. Rendering lives in ../lib/console.ts.
 ---
 
 <figure
@@ -12,32 +16,42 @@
   role="group"
 >
   <figcaption class="console-bar">
-    <span class="console-traffic" aria-hidden="true">
-      <span></span><span></span><span></span>
-    </span>
+    <span class="console-led" aria-hidden="true"></span>
     <span class="console-title">dataLayer.stream</span>
     <span id="console-state" class="console-badge">consent: denied</span>
   </figcaption>
 
   <p class="sr-only">
     This panel demonstrates the site's own analytics. It lists the dataLayer
-    events fired during your visit. Nothing is sent until you accept the consent
-    banner.
+    events fired during your visit with their live status. Nothing is sent
+    until you accept the consent banner; held events flip to sent the moment
+    you do.
   </p>
+
+  <div class="console-now" aria-hidden="true">
+    <span class="console-cursor"></span>
+    listening — your next event prints here
+  </div>
+
+  <div class="console-cols" aria-hidden="true">
+    <span>t+</span>
+    <span>event</span>
+    <span class="console-cols-params">params</span>
+    <span class="console-cols-status">status</span>
+  </div>
 
   <ol id="console-lines" class="console-lines" aria-hidden="true"></ol>
 
   <p class="console-foot">
-    <span class="console-cursor" aria-hidden="true"></span>
-    These are your events, printed as they fire. Until you accept, they are
-    queued and nothing leaves your browser.
+    <span id="console-tally" class="console-tally">0 events · 0 held · 0 sent</span>
+    <span class="console-note">held = still in your browser, sent nowhere</span>
   </p>
 </figure>
 
 <!--
-  is:global is required: the log lines are injected at runtime by console.ts,
-  so Astro's scoped styles would not reach them (dark text on dark = invisible).
-  Class names are namespaced with console- to keep this safe.
+  is:global is required: the ledger rows are injected at runtime by
+  console.ts, so Astro's scoped styles would not reach them. Class names
+  are namespaced with console- to keep this safe.
 -->
 <style is:global>
   .console-panel {
@@ -54,6 +68,8 @@
     /* Hard offset shadow: the panel is a slab sitting on the page. */
     box-shadow: 10px 10px 0 color-mix(in srgb, var(--color-ink) 90%, transparent);
   }
+
+  /* ------------------------------------------------------------ chrome --- */
   .console-bar {
     display: flex;
     align-items: center;
@@ -62,20 +78,21 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     background: rgba(255, 255, 255, 0.02);
   }
-  .console-traffic {
-    display: inline-flex;
-    gap: 0.35rem;
-    flex-shrink: 0;
-  }
-  .console-traffic span {
+  .console-led {
     width: 0.6rem;
     height: 0.6rem;
-    border-radius: 0;
-    background: rgba(255, 255, 255, 0.16);
+    flex-shrink: 0;
+    background: #34d399;
+    animation: consoleLed 2.2s steps(1) infinite;
   }
-  .console-traffic span:first-child {
-    background: var(--color-signal);
-    box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+  @keyframes consoleLed {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
   }
   .console-title {
     color: #cfd3d6;
@@ -97,112 +114,24 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 0;
   }
-  .console-lines {
-    list-style: none;
-    margin: 0;
-    min-width: 0;
-    padding: 1rem 1.1rem;
-    min-height: 15rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 0.4rem;
-    font-size: 0.8rem;
-    line-height: 1.5;
-    overflow: hidden;
-  }
-  @media (max-width: 640px) {
-    .console-bar,
-    .console-foot {
-      padding-left: 0.8rem;
-      padding-right: 0.8rem;
-    }
-    .console-lines {
-      padding: 0.8rem;
-      min-height: 9.5rem;
-      max-height: 15rem;
-      gap: 0.6rem;
-      font-size: 0.72rem;
-    }
-    /* On mobile, let each event wrap fully instead of truncating with an
-       ellipsis. Hanging indent keeps continuation lines readable. */
-    /* Higher specificity than the base `.console-lines li` (which is declared
-       later in the file) so the mobile wrap actually wins. */
-    .console-panel .console-lines li {
-      white-space: normal;
-      overflow: visible;
-      text-overflow: clip;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-      padding-left: 0.9rem;
-      text-indent: -0.9rem;
-    }
-    .console-title {
-      font-size: 0.74rem;
-    }
-    .console-badge {
-      font-size: 0.66rem;
-    }
-  }
-  .console-lines li {
-    color: #c8ccd0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    opacity: 0;
-    animation: consoleIn 0.4s var(--ease-out) forwards;
-  }
-  @keyframes consoleIn {
-    from {
-      opacity: 0;
-      transform: translateY(4px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .console-lines li {
-      animation: none;
-      opacity: 1;
-    }
-  }
-  .console-time {
-    color: #8b9299;
-  }
-  .console-event {
-    color: var(--color-signal);
-    font-weight: 500;
-  }
-  .console-params {
-    color: #9aa0a6;
-  }
-  .console-suffix-queued {
-    color: #e0b341;
-  }
-  .console-suffix-pushed {
-    color: var(--color-signal);
-  }
-  .console-foot {
-    margin: 0;
+
+  /* The "now" line: where the next event will land. */
+  .console-now {
     display: flex;
     align-items: center;
     gap: 0.55rem;
-    padding: 0.8rem 1.1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 0.65rem 1rem 0.35rem;
     color: #8b9096;
-    font-size: 0.72rem;
-    line-height: 1.5;
+    font-size: 0.7rem;
   }
   .console-cursor {
     width: 0.5rem;
-    height: 0.9rem;
+    height: 0.85rem;
     flex-shrink: 0;
     background: var(--color-signal);
-    animation: blink 1.1s steps(1) infinite;
+    animation: consoleBlink 1.1s steps(1) infinite;
   }
-  @keyframes blink {
+  @keyframes consoleBlink {
     0%,
     50% {
       opacity: 1;
@@ -212,11 +141,226 @@
       opacity: 0;
     }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .console-cursor {
-      animation: none;
+
+  /* ------------------------------------------------------------ ledger --- */
+  .console-cols,
+  .console-row {
+    display: grid;
+    grid-template-columns: 3.6rem 8.2rem minmax(0, 1fr) max-content;
+    align-items: baseline;
+    column-gap: 0.8rem;
+  }
+  .console-cols {
+    padding: 0.45rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: #6f757b;
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .console-cols-status {
+    justify-self: end;
+  }
+
+  .console-lines {
+    list-style: none;
+    margin: 0;
+    min-width: 0;
+    padding: 0 0 0.4rem;
+    min-height: 13.5rem;
+    max-height: 16.5rem;
+    overflow-y: auto; /* the whole session is in here — scroll back */
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(52, 211, 153, 0.4) transparent;
+    display: flex;
+    flex-direction: column; /* newest first: rows land on top */
+    font-size: 0.74rem;
+    line-height: 1.45;
+  }
+  .console-lines::-webkit-scrollbar {
+    width: 6px;
+  }
+  .console-lines::-webkit-scrollbar-thumb {
+    background: rgba(52, 211, 153, 0.35);
+  }
+  .console-lines::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .console-row {
+    padding: 0.5rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    min-width: 0;
+  }
+  /* Rows age down the stack — but stay readable when scrolled to. */
+  .console-row:nth-child(n + 5) {
+    opacity: 0.72;
+  }
+  .console-row:nth-child(n + 8) {
+    opacity: 0.55;
+  }
+
+  .console-t {
+    color: #8b9299;
+    font-size: 0.68rem;
+  }
+  .console-event {
+    color: var(--color-signal);
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .console-params {
+    min-width: 0;
+    color: #c8ccd0;
+    overflow-wrap: anywhere;
+  }
+  .console-kv {
+    display: inline-block;
+    margin-right: 0.55rem;
+  }
+  .console-kv b {
+    color: #9aa0a6;
+    font-weight: 400;
+  }
+
+  /* Status chips: the state machine, visible. */
+  .console-status {
+    justify-self: end;
+    font-size: 0.58rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 0.12rem 0.42rem;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .console-row[data-state="held"] .console-status {
+    color: #e0b341;
+    border-color: rgba(224, 179, 65, 0.55);
+  }
+  .console-row[data-state="sent"] .console-status {
+    color: #34d399;
+    border-color: rgba(52, 211, 153, 0.55);
+  }
+  .console-row[data-state="local"] .console-status {
+    color: #8b9299;
+    border-color: rgba(139, 146, 153, 0.4);
+  }
+
+  /* ------------------------------------------------------------ motion --- */
+  /* New rows obey the house physics: drop in, squash, settle. */
+  .console-row--drop {
+    transform-origin: 50% 0;
+    animation: consoleDrop 0.45s cubic-bezier(0.3, 0, 0.4, 1) both;
+  }
+  @keyframes consoleDrop {
+    0% {
+      opacity: 0;
+      transform: translateY(-115%);
+    }
+    60% {
+      opacity: 1;
+      transform: translateY(0) scale(1.01, 0.9);
+    }
+    80% {
+      transform: translateY(-6%) scale(0.995, 1.03);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
     }
   }
+  /* Held -> sent: the chip flips like a split-flap board. */
+  .console-row--flip .console-status {
+    animation: consoleFlip 0.35s cubic-bezier(0.85, 0, 0.15, 1);
+  }
+  @keyframes consoleFlip {
+    0% {
+      transform: scaleY(1);
+    }
+    45% {
+      transform: scaleY(0);
+    }
+    100% {
+      transform: scaleY(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .console-row--drop,
+    .console-row--flip .console-status,
+    .console-led,
+    .console-cursor {
+      animation: none !important;
+    }
+    .console-row--drop {
+      opacity: 1;
+    }
+  }
+
+  /* -------------------------------------------------------------- foot --- */
+  .console-foot {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    padding: 0.7rem 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 0.66rem;
+    line-height: 1.5;
+  }
+  .console-tally {
+    color: #cfd3d6;
+    white-space: nowrap;
+  }
+  .console-note {
+    color: #8b9096;
+  }
+
+  /* ------------------------------------------------------------ mobile --- */
+  @media (max-width: 640px) {
+    .console-cols,
+    .console-row {
+      grid-template-columns: 3.2rem minmax(0, 1fr) max-content;
+    }
+    .console-cols-params {
+      display: none;
+    }
+    /* Params wrap onto their own line under the event. */
+    .console-params {
+      grid-column: 2 / -1;
+      grid-row: 2;
+      font-size: 0.68rem;
+      padding-top: 0.15rem;
+    }
+    .console-lines {
+      min-height: 10rem;
+      max-height: 12.5rem;
+      font-size: 0.7rem;
+    }
+    .console-bar,
+    .console-cols,
+    .console-row,
+    .console-now,
+    .console-foot {
+      padding-left: 0.8rem;
+      padding-right: 0.8rem;
+    }
+    .console-title {
+      font-size: 0.74rem;
+    }
+    .console-badge {
+      font-size: 0.66rem;
+    }
+    .console-note {
+      display: none;
+    }
+  }
+
   .sr-only {
     position: absolute;
     width: 1px;

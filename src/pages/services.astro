@@ -10,7 +10,24 @@ import { SITE } from "../lib/site";
 
 const title = "Services · Web Design Package · McKinney & DFW | Forrest Blade";
 const description =
-  "One web design package: a five-page site built and measured in two weeks, at a flat price agreed up front. Analytics, forms, and search groundwork included.";
+  "One web design package: a five-page site built and measured in two weeks, at a flat price agreed up front. GA4 analytics, Google Tag Manager, and conversion tracking included — with Facebook, Instagram, Pinterest, TikTok and LinkedIn pixels, Google Ads tags, or Adobe Target wired in when your marketing needs them.";
+
+// Ad and analytics platforms the studio works with. Part of the offer:
+// client marketing lives on these, so they get wired in properly.
+const platforms = [
+  ["GA4 + GTM", "Included in every build, configured and verified."],
+  ["Meta Pixel", "Facebook & Instagram ads, Conversions API ready."],
+  ["Google Ads", "Conversion tracking and remarketing tags."],
+  ["Pinterest Tag", "Checkout and lead events for Pinterest ads."],
+  ["TikTok Pixel", "Campaign and conversion tracking for TikTok."],
+  ["LinkedIn Insight", "B2B campaign and audience tracking."],
+  ["Adobe Target", "A/B testing and experience personalization."],
+  ["Adobe Analytics", "Enterprise analytics, if that is your stack."],
+  ["Microsoft Clarity", "Heatmaps and session recordings, consent-gated."],
+  ["HubSpot", "Forms, CRM handoff, and lead attribution."],
+  ["Looker Studio", "A reporting dashboard you can actually read."],
+  ["Consent Mode v2", "Every tag above respects the banner. No exceptions."],
+];
 
 // The package, stated as a spec sheet.
 const included = [
@@ -196,6 +213,44 @@ const serviceJsonLd = {
         ))
       }
     </div>
+  </Section>
+
+  <!-- ======================================================= PLATFORMS -->
+  <Section class="py-10 md:py-16">
+    <Reveal class="border-b border-line pb-6">
+      <Eyebrow event="section_view" value="platforms" />
+      <h2 class="display mt-5 text-[length:var(--text-section)]" data-repel>
+        Every pixel your marketing needs.
+      </h2>
+      <p class="mt-4 max-w-2xl text-muted">
+        The package ships with GA4 and Google Tag Manager. If your marketing
+        runs on Facebook and Instagram ads, Pinterest, TikTok, LinkedIn,
+        Google Ads, or an Adobe stack, I wire those tags into the same
+        container — measured properly, documented in your tracking plan, and
+        gated behind the same honest consent banner as everything else.
+      </p>
+    </Reveal>
+
+    <ul class="mt-10 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-3 lg:grid-cols-4">
+      {
+        platforms.map(([name, note], i) => (
+          <Reveal
+            as="li"
+            fx="tip"
+            delay={(i % 4) * 50}
+            class="group bg-paper px-4 py-4 transition-colors duration-300 hover:bg-ink/[0.05] md:px-5 md:py-5"
+          >
+            <p class="font-mono text-[0.62rem] uppercase tracking-[0.08em] text-accent">
+              {String(i + 1).padStart(2, "0")}
+            </p>
+            <p class="mt-1.5 text-sm font-semibold transition-colors duration-300 group-hover:text-accent">
+              {name}
+            </p>
+            <p class="mt-1 text-xs leading-relaxed text-muted">{note}</p>
+          </Reveal>
+        ))
+      }
+    </ul>
   </Section>
 
   <!-- ======================================================== TIMELINE -->
