@@ -76,7 +76,10 @@ const mkL = (el: HTMLElement): L => ({
 });
 
 /** Split the element's text nodes into letter spans, preserving any nested
- *  markup (accent spans etc). Spaces stay as text so lines still wrap. */
+ *  markup (accent spans etc). Letters are inline-block boxes and browsers
+ *  will line-break BETWEEN adjacent inline-blocks even mid-word, so every
+ *  word is wrapped in an atomic .chw (nowrap) wrapper: lines can only
+ *  break at the real spaces, exactly like plain text. */
 function splitChars(root: HTMLElement): HTMLElement[] {
   const letters: HTMLElement[] = [];
   const walk = (node: Node) => {
@@ -84,15 +87,22 @@ function splitChars(root: HTMLElement): HTMLElement[] {
       const text = node.textContent || "";
       if (!text.trim()) return;
       const frag = document.createDocumentFragment();
+      let word: HTMLElement | null = null;
       for (const ch of text) {
         if (ch === " " || ch === "\n" || ch === "\t" || ch === "\u00a0") {
+          word = null;
           frag.appendChild(document.createTextNode(" "));
         } else {
+          if (!word) {
+            word = document.createElement("span");
+            word.className = "chw";
+            frag.appendChild(word);
+          }
           const s = document.createElement("span");
           s.className = "ch";
           s.textContent = ch;
           letters.push(s);
-          frag.appendChild(s);
+          word.appendChild(s);
         }
       }
       (node as ChildNode).replaceWith(frag);

@@ -71,11 +71,15 @@ const stats = [
 // Hero headline, pre-split to characters for the cascade reveal. The
 // second line's verb cycles (works / sells / converts / performs) after
 // the reveal settles; static under reduced motion.
+interface HeroTok {
+  space: boolean;
+  chars: { ch: string; idx: number }[];
+}
 interface HeroPart {
   t: string;
   cls?: string;
   id?: string;
-  off?: number;
+  toks?: HeroTok[];
 }
 const heroLines: { parts: HeroPart[] }[] = [
   { parts: [{ t: "A website" }] },
@@ -88,10 +92,26 @@ const heroLines: { parts: HeroPart[] }[] = [
   },
   { parts: [{ t: "and proves it.", cls: "text-accent" }] },
 ];
+// Group each part's characters into word tokens. Letters render as
+// inline-block spans, and browsers will break a line BETWEEN adjacent
+// inline-blocks mid-word — so words get an atomic .chw wrapper and lines
+// can only break at the spaces. idx keeps the cascade stagger continuous
+// across the whole line.
 heroLines.forEach((line) => {
   let off = 0;
   line.parts.forEach((p) => {
-    p.off = off;
+    const toks: HeroTok[] = [];
+    p.t.split("").forEach((ch, i) => {
+      const idx = off + i;
+      if (ch === " " || ch === "\u00A0") {
+        toks.push({ space: true, chars: [{ ch: "\u00A0", idx }] });
+      } else {
+        const last = toks[toks.length - 1];
+        if (last && !last.space) last.chars.push({ ch, idx });
+        else toks.push({ space: false, chars: [{ ch, idx }] });
+      }
+    });
+    p.toks = toks;
     off += p.t.length;
   });
 });
@@ -157,7 +177,7 @@ const included = [
       </div>
       <Reveal
         as="h1"
-        class="display-giant mt-5 w-full px-3 text-[clamp(2.8rem,10.6vw,11rem)] leading-[0.86] md:px-5"
+        class="display-giant mt-5 w-full px-3 text-[clamp(2.1rem,10.6vw,11rem)] leading-[0.86] md:px-5"
         data-title-repel
       >
         {
@@ -166,14 +186,29 @@ const included = [
               <span class="chars">
                 {line.parts.map((p) => (
                   <span class:list={[p.cls]} id={p.id}>
-                    {p.t.split("").map((ch, i) => (
-                      <span
-                        class="ch"
-                        style={`--cd:${(li * 0.1 + ((p.off ?? 0) + i) * 0.024).toFixed(3)}s`}
-                      >
-                        {ch === " " ? "\u00A0" : ch}
-                      </span>
-                    ))}
+                    {(p.toks ?? []).map((tok) =>
+                      tok.space ? (
+                        tok.chars.map((c) => (
+                          <span
+                            class="ch"
+                            style={`--cd:${(li * 0.1 + c.idx * 0.024).toFixed(3)}s`}
+                          >
+                            {"\u00A0"}
+                          </span>
+                        ))
+                      ) : (
+                        <span class="chw">
+                          {tok.chars.map((c) => (
+                            <span
+                              class="ch"
+                              style={`--cd:${(li * 0.1 + c.idx * 0.024).toFixed(3)}s`}
+                            >
+                              {c.ch}
+                            </span>
+                          ))}
+                        </span>
+                      ),
+                    )}
                   </span>
                 ))}
               </span>
@@ -289,7 +324,7 @@ const included = [
          and they drop and bounce into place; scroll up and they lift away.
          Decoration: the manifesto below carries the meaning. -->
     <div
-      class="gravity-word display-giant mb-16 text-[clamp(4.5rem,17vw,16rem)] md:mb-24"
+      class="gravity-word display-giant mb-16 text-[clamp(3.6rem,17vw,16rem)] md:mb-24"
       data-gravity
       aria-hidden="true"
     >
@@ -508,7 +543,7 @@ const included = [
         </p>
         <Odometer
           value={SITE.price}
-          class="display-giant mt-2 text-[clamp(5rem,17vw,15rem)]"
+          class="display-giant mt-2 text-[clamp(3.75rem,17vw,15rem)]"
         />
         <div class="mt-4 flex flex-wrap items-center gap-x-10 gap-y-2">
           <p class="max-w-md text-sm text-muted">
