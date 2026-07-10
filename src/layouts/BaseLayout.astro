@@ -676,15 +676,41 @@ const extraJsonLd = jsonLd
       })();
     </script>
 
-    <!-- Click physics: containers are tactile. Clicking any block (never a
-         button, link, or form field — that's user space) squashes it at
-         the click point and tips it around the lever arm; springs bring it
-         back. Skipped under reduced motion. -->
+    <!-- Tap/click physics: containers are tactile. Tapping any block (never
+         a button, link, or form field — that's user space) squashes it at
+         the contact point and tips it around the lever arm; springs bring
+         it back. Implemented with POINTER events, not click: iOS Safari
+         does not dispatch click for taps on non-interactive elements,
+         which silently disabled all of this on phones. Skipped under
+         reduced motion. -->
     <script is:inline>
       (function () {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
           return;
-        document.addEventListener("click", function (e) {
+        var press = null;
+        document.addEventListener(
+          "pointerdown",
+          function (e) {
+            if (!e.isPrimary) return;
+            press = { x: e.clientX, y: e.clientY, t: performance.now() };
+          },
+          { passive: true },
+        );
+        document.addEventListener(
+          "pointercancel",
+          function () {
+            press = null;
+          },
+          { passive: true },
+        );
+        document.addEventListener("pointerup", function (e) {
+          if (!press || !e.isPrimary) return;
+          var p = press;
+          press = null;
+          // A tap: short, and it didn't travel (scrolls and holds bail).
+          if (performance.now() - p.t > 450) return;
+          if (Math.abs(e.clientX - p.x) + Math.abs(e.clientY - p.y) > 12)
+            return;
           var t = e.target;
           if (!t || !t.closest) return;
           if (
@@ -692,6 +718,9 @@ const extraJsonLd = jsonLd
               "a, button, input, textarea, select, label, summary, [role='button'], #nav-overlay",
             )
           )
+            return;
+          // Titles take their own letter impulse — don't double up.
+          if (t.closest("[data-repel], [data-title-repel], [data-titlefx]"))
             return;
           try {
             if (String(window.getSelection())) return;
@@ -745,7 +774,7 @@ const extraJsonLd = jsonLd
             }
           }
           requestAnimationFrame(frame);
-        });
+        }, { passive: true });
       })();
     </script>
 

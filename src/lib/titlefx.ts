@@ -434,14 +434,20 @@ const SIMS: Record<string, SimFactory> = {
   skid: simSkid,
 };
 
-/* -------------------------------------------------- hover repulsion --- */
+/* ------------------------------------------------ pointer repulsion --- */
 /*
-  Titles are tactile after they settle: letters near the cursor are pushed
-  away and held against their home springs (tension); when the cursor
-  leaves, the springs snap them back with an underdamped jiggle (release).
+  Titles are tactile after they settle.
+
+  Fine pointers (mouse/trackpad): letters near the cursor are pushed away
+  and held against their home springs (tension); when the cursor leaves,
+  the springs snap them back with an underdamped jiggle (release).
+
+  Coarse pointers (touch): hover doesn't exist, so the interaction is an
+  impulse — a tap bursts the nearby letters away from the finger and the
+  same springs carry them home.
 */
 function attachRepel(container: HTMLElement, letters: HTMLElement[]) {
-  if (!fine || reduce || !letters.length) return;
+  if (reduce || !letters.length) return;
   interface P {
     el: HTMLElement;
     cx: number;
@@ -517,25 +523,54 @@ function attachRepel(container: HTMLElement, letters: HTMLElement[]) {
     }
   };
 
-  const activate = (e: PointerEvent) => {
-    if (container.hasAttribute("data-fx-busy")) return;
-    mx = e.clientX;
-    my = e.clientY;
-    if (!inside) {
-      prime();
-      inside = true;
-    }
+  const startLoop = () => {
     if (!running && ps.length) {
       running = true;
       last = performance.now();
       requestAnimationFrame(loop);
     }
   };
-  container.addEventListener("pointerenter", activate);
-  container.addEventListener("pointermove", activate, { passive: true });
-  container.addEventListener("pointerleave", () => {
-    inside = false;
-  });
+
+  if (fine) {
+    const activate = (e: PointerEvent) => {
+      if (container.hasAttribute("data-fx-busy")) return;
+      mx = e.clientX;
+      my = e.clientY;
+      if (!inside) {
+        prime();
+        inside = true;
+      }
+      startLoop();
+    };
+    container.addEventListener("pointerenter", activate);
+    container.addEventListener("pointermove", activate, { passive: true });
+    container.addEventListener("pointerleave", () => {
+      inside = false;
+    });
+  } else {
+    container.addEventListener(
+      "pointerdown",
+      (e: PointerEvent) => {
+        if (container.hasAttribute("data-fx-busy")) return;
+        // Keep existing motion if letters are still returning from the
+        // last tap; only re-measure from rest.
+        if (!running) prime();
+        const R2 = R * 1.4;
+        for (const p of ps) {
+          const dx = p.cx + p.x - e.clientX;
+          const dy = p.cy + p.y - e.clientY;
+          const d = Math.hypot(dx, dy) || 1;
+          if (d < R2) {
+            const f = ((R2 - d) / R2) * rnd(520, 760);
+            p.vx += (dx / d) * f;
+            p.vy += (dy / d) * f;
+          }
+        }
+        startLoop();
+      },
+      { passive: true },
+    );
+  }
   // Scrolling shifts the cached letter centers; treat it as a leave and
   // let the tension release.
   window.addEventListener(
@@ -618,13 +653,11 @@ export function initTitleFx() {
     .forEach((el) => {
       attachRepel(el, Array.from(el.querySelectorAll<HTMLElement>(".ch")));
     });
-  // Plain headings that opt into the mouse physics without an entrance:
-  // split in place (no visual change at rest) and attach the repulsion.
-  // Skipped on coarse pointers, where the split would be pure overhead.
-  if (fine) {
-    document.querySelectorAll<HTMLElement>("[data-repel]").forEach((el) => {
-      labelHeading(el);
-      attachRepel(el, splitChars(el));
-    });
-  }
+  // Plain headings that opt into pointer physics without an entrance:
+  // split in place (no visual change at rest) and wire the interaction —
+  // hover repulsion on fine pointers, tap bursts on touch.
+  document.querySelectorAll<HTMLElement>("[data-repel]").forEach((el) => {
+    labelHeading(el);
+    attachRepel(el, splitChars(el));
+  });
 }
