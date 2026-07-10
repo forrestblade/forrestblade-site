@@ -13,8 +13,9 @@ export default defineConfig({
   trailingSlash: "never",
   integrations: [
     sitemap({
-      // /thanks is noindex; keep it out of the sitemap.
-      filter: (page) => !page.includes("/thanks"),
+      // Noindex pages stay out of the sitemap: /thanks (conversion
+      // confirmation) and /404. Everything else ships.
+      filter: (page) => !/\/(thanks|404)\/?$/.test(new URL(page).pathname + "/"),
     }),
   ],
   vite: {

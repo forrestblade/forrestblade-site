@@ -32,7 +32,9 @@ const onAudit = path === CTA_HREF;
         <polygon points="445,760 445,590 665,450 665,760" fill="#f6f4ef"
         ></polygon>
       </svg>
-      <span class="font-semibold tracking-tight">{SITE.name}</span>
+      <span class="font-semibold tracking-tight max-[419px]:hidden"
+        >{SITE.name}</span
+      >
     </a>
 
     <!-- Desktop links: mono telemetry register. -->
@@ -71,24 +73,35 @@ const onAudit = path === CTA_HREF;
         onAudit ? (
           <a
             href={`mailto:${SITE.email}`}
-            class="btn btn-primary !py-2.5 text-[0.7rem]"
+            class="btn btn-primary !px-4 !py-2.5 text-[0.7rem] sm:!px-[1.4rem]"
             data-cta-id="nav_email"
             data-cta-location="nav"
           >
             <span class="btn-dot" aria-hidden="true" />
-            <span class="sm:hidden">Email me</span>
-            <span class="hidden sm:inline">{SITE.email}</span>
+            <span class="btn-text sm:hidden" data-text="Email">
+              <span>Email</span>
+            </span>
+            <span class="btn-text hidden sm:inline-block" data-text={SITE.email}>
+              <span>{SITE.email}</span>
+            </span>
           </a>
         ) : (
           <a
             href={CTA_HREF}
-            class="btn btn-primary !py-2.5 text-[0.7rem]"
+            class="btn btn-primary !px-4 !py-2.5 text-[0.7rem] sm:!px-[1.4rem]"
             data-cta-id="nav_audit"
             data-cta-location="nav"
           >
             <span class="btn-dot" aria-hidden="true" />
-            <span class="sm:hidden">Free check</span>
-            <span class="hidden sm:inline">Free website check</span>
+            <span class="btn-text sm:hidden" data-text="Audit">
+              <span>Audit</span>
+            </span>
+            <span
+              class="btn-text hidden sm:inline-block"
+              data-text="Free website check"
+            >
+              <span>Free website check</span>
+            </span>
           </a>
         )
       }

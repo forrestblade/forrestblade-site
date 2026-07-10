@@ -126,7 +126,9 @@ html {
 }
 
 body {
-  background-color: var(--color-paper);
+  /* No background on body: the html canvas color shows through, which lets
+     the grove layer (fixed, z-index -1) paint between the page ground and
+     the content. Sections with their own backgrounds still cover it. */
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-weight: 410;
@@ -387,6 +389,7 @@ body::after {
     letter-spacing: 0.07em;
     text-transform: uppercase;
     line-height: 1;
+    white-space: nowrap;
     overflow: hidden;
     isolation: isolate;
     transition:
@@ -950,6 +953,158 @@ body::after {
   background: color-mix(in srgb, var(--color-accent) 14%, transparent);
   padding: 0.1em 0.35em;
   border-radius: 3px;
+}
+
+/* ------------------------------------------------------ btn label roll --- */
+/* Double-decker label: on hover the text rolls up and its twin rolls in.
+   The twin is a ::after fed by data-text, so markup stays one span. */
+.btn-text {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  padding-block: 0.14em;
+  margin-block: -0.14em;
+}
+.btn-text > span {
+  display: block;
+  transition: transform 0.45s var(--ease-expo);
+}
+.btn-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  padding-block: 0.14em;
+  transform: translateY(115%);
+  transition: transform 0.45s var(--ease-expo);
+}
+.btn:hover .btn-text > span {
+  transform: translateY(-115%);
+}
+.btn:hover .btn-text::after {
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------- grove --- */
+/* The living layer: two fixed canvases UNDER the page. "grove-ivy"
+   accumulates the generative ivy that spreads across the whole viewport as
+   the visitor explores; "grove-live" hosts fireflies, click-blooms, and
+   falling leaves. Negative z-index: text and UI always paint on top, so the
+   grove can never block reading or interaction. Decoration only. */
+.grove-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* The rare visitor. A tiny canvas that hops over the page. */
+#grove-frog {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 35;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------ odometer --- */
+/* Digit reels for the price: each digit rolls a full cycle and settles,
+   staggered left to right. Without JS the final value is what CSS renders
+   (the strip is positioned by --d), so there is no dependency. */
+.odometer {
+  display: inline-flex;
+  align-items: flex-start;
+  line-height: 1;
+  white-space: nowrap;
+}
+.odo-static,
+.odo-reel {
+  display: block;
+  height: 1em;
+  line-height: 1;
+}
+.odo-reel {
+  overflow: hidden;
+}
+.odo-strip {
+  display: block;
+  transform: translateY(calc(var(--d) * -1em));
+}
+.odo-digit {
+  display: block;
+  height: 1em;
+  line-height: 1;
+  text-align: center;
+}
+.odo-primed .odo-strip {
+  transform: translateY(0);
+  transition: none;
+}
+.odo-run .odo-strip {
+  /* +10: the strip holds two cycles, so every digit (even 0) rolls once. */
+  transform: translateY(calc((var(--d) + 10) * -1em));
+  transition: transform 1.7s var(--ease-expo);
+  transition-delay: calc(var(--i) * 90ms);
+}
+
+/* ---------------------------------------------------------- rails tilt --- */
+/* The scroll-linked poster rails sit on a slight diagonal: printed-poster
+   energy. The outer band clips the rotated block. */
+.rails {
+  overflow: hidden;
+}
+.rails-tilt {
+  transform: rotate(-1.2deg) scale(1.03);
+}
+
+/* ------------------------------------------------------------- curtain --- */
+/* Exit curtain for internal navigation: a forest panel with a signal edge
+   sweeps up, then the next page loads. Skipped under reduced motion (the
+   click is never intercepted), so it can never trap navigation. */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 97;
+  pointer-events: none;
+  background: var(--color-deep);
+  border-top: 2px solid var(--color-signal);
+  transform: translateY(103%);
+  transition: transform 0.32s var(--ease-expo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.curtain.on {
+  transform: translateY(0);
+}
+.curtain::after {
+  content: "growing the next page…";
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #34d399;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease-out) 0.15s;
+}
+.curtain.on::after {
+  opacity: 0.9;
+}
+
+/* --------------------------------------------------------- soft blink --- */
+/* "collecting" statuses breathe instead of sitting dead on the page. */
+@keyframes blinkSoft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.blink-soft {
+  animation: blinkSoft 1.8s ease-in-out infinite;
 }
 
 /* Reduced motion is a user request, not a suggestion: everything stops,

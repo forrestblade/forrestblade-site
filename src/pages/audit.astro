@@ -51,9 +51,9 @@ const steps = [
 >
   <Section class="pt-8 md:pt-10">
     <Reveal class="mb-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4">
-      <p class="meta-line">page: <b>/audit</b></p>
-      <p class="meta-line">cost: <b>$0</b></p>
-      <p class="meta-line">reply: <b>one business day</b></p>
+      <p class="meta-line">page: <b data-scramble>/audit</b></p>
+      <p class="meta-line">cost: <b data-scramble>$0</b></p>
+      <p class="meta-line">reply: <b data-scramble>one business day</b></p>
     </Reveal>
     <div class="grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
       <!-- Pitch -->
@@ -88,7 +88,10 @@ const steps = [
       <Reveal delay={120} class="border border-line bg-console">
         <div class="flex items-center justify-between border-b border-line px-6 py-4 md:px-9">
           <p class="font-mono text-xs text-accent">audit_request</p>
-          <p class="font-mono text-[0.65rem] uppercase tracking-[0.08em] text-muted">
+          <p
+            class="font-mono text-[0.65rem] uppercase tracking-[0.08em] text-muted"
+            id="form-progress"
+          >
             ~1 minute
           </p>
         </div>
@@ -186,7 +189,9 @@ const steps = [
 
           <button type="submit" class="btn btn-primary mt-1 w-full justify-center sm:w-fit">
             <span class="btn-dot" aria-hidden="true"></span>
-            Send the request
+            <span class="btn-text" data-text="Send the request">
+              <span>Send the request</span>
+            </span>
           </button>
 
           <p class="text-xs text-muted">
@@ -282,6 +287,24 @@ const steps = [
       },
       { once: false },
     );
+
+    // Live form telemetry in the card header: required fields completed,
+    // counted locally as they are filled. Same register as the rest of the
+    // site's chrome; switches on at first interaction.
+    const progress = document.getElementById("form-progress");
+    if (form && progress) {
+      const required = Array.from(
+        form.querySelectorAll<HTMLInputElement>("input[required]"),
+      );
+      const update = () => {
+        const done = required.filter((f) => f.value.trim() && f.checkValidity())
+          .length;
+        progress.textContent = `fields: ${done}/${required.length}`;
+        progress.classList.toggle("text-accent", done === required.length);
+      };
+      form.addEventListener("input", update, { passive: true });
+      form.addEventListener("focusin", update, { once: true });
+    }
 
     // Client-side guard only. The server is the source of truth and revalidates.
     form?.addEventListener("submit", (e) => {

@@ -1,0 +1,67 @@
+---
+/**
+ * Odometer: digit reels that roll a full cycle and settle on the value,
+ * staggered left to right, when scrolled into view.
+ *
+ * Honest fallbacks: the strip is positioned by a CSS var (--d), so with no
+ * JS or under reduced motion the final value is simply rendered. JS only
+ * primes the reels to zero and releases them.
+ */
+interface Props {
+  /** The final value, e.g. "$1,000". Non-digits render as static glyphs. */
+  value: string;
+  class?: string;
+}
+const { value, class: cls = "" } = Astro.props;
+
+const digits = "0123456789".split("");
+let reelIndex = 0;
+const chars = value.split("").map((ch) => {
+  const isDigit = /[0-9]/.test(ch);
+  return { ch, isDigit, i: isDigit ? reelIndex++ : 0 };
+});
+---
+
+<span class:list={["odometer", cls]} data-odometer aria-label={value} role="img">
+  {
+    chars.map(({ ch, isDigit, i }) =>
+      isDigit ? (
+        <span class="odo-reel" aria-hidden="true" style={`--d:${ch};--i:${i}`}>
+          <span class="odo-strip">
+            {[...digits, ...digits].map((d) => (
+              <span class="odo-digit">{d}</span>
+            ))}
+          </span>
+        </span>
+      ) : (
+        <span class="odo-static" aria-hidden="true">
+          {ch}
+        </span>
+      ),
+    )
+  }
+</span>
+
+<script>
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const els = document.querySelectorAll<HTMLElement>("[data-odometer]");
+  if (!reduce && "IntersectionObserver" in window && els.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target);
+          // Release on the next frame so the primed state paints first.
+          requestAnimationFrame(() =>
+            requestAnimationFrame(() => e.target.classList.add("odo-run")),
+          );
+        });
+      },
+      { threshold: 0.5 },
+    );
+    els.forEach((el) => {
+      el.classList.add("odo-primed");
+      io.observe(el);
+    });
+  }
+</script>

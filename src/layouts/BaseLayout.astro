@@ -3,6 +3,7 @@ import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import ConsentBanner from "../components/ConsentBanner.astro";
+import Grove from "../components/Grove.astro";
 import { SITE } from "../lib/site";
 
 interface Props {
@@ -402,9 +403,16 @@ const extraJsonLd = jsonLd
     <Footer cta={footerCta} />
     <ConsentBanner />
 
+    <!-- The living layer: generative ivy, fireflies, and click-blooms.
+         Drawn locally on every page; sends nothing, tracks nothing. -->
+    <Grove />
+
     <!-- Cursor follower (fine pointers only; native cursor stays). -->
     <span class="cursor-dot" aria-hidden="true"></span>
     <span class="cursor-ring" aria-hidden="true"></span>
+
+    <!-- Exit curtain for internal navigation (reduced-motion: never used). -->
+    <div class="curtain" id="page-curtain" aria-hidden="true"></div>
 
     <!-- Live telemetry dock: the visitor's last dataLayer event, printed
          site-wide. Links to the public tracking plan. -->
@@ -598,6 +606,177 @@ const extraJsonLd = jsonLd
         document.addEventListener("pointerleave", function () {
           document.body.classList.remove("cursor-on");
         });
+      })();
+    </script>
+
+    <!-- Shared enhancements: scramble-decode labels, magnetic buttons,
+         inspect overlays with live px dimensions, the exit curtain, page
+         vitals measured in this browser, and a note for whoever opens the
+         console. All progressive; all reduced-motion aware. -->
+    <script is:inline>
+      (function () {
+        var reduce = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        var fine = window.matchMedia(
+          "(hover: hover) and (pointer: fine)",
+        ).matches;
+
+        /* ---- scramble-decode: mono labels resolve like telemetry ---- */
+        if (!reduce && "IntersectionObserver" in window) {
+          var CH = "!<>-_/[]{}=+*^?#______";
+          var scrambleRun = function (el) {
+            var final = el.textContent || "";
+            var len = final.length;
+            if (!len || len > 64) return;
+            var frame = 0;
+            var total = Math.max(12, Math.min(30, Math.round(len * 1.6)));
+            var tick = function () {
+              var solved = Math.floor((frame / total) * len);
+              var out = "";
+              for (var i = 0; i < len; i++) {
+                out +=
+                  i < solved || final[i] === " "
+                    ? final[i]
+                    : CH[(Math.random() * CH.length) | 0];
+              }
+              el.textContent = out;
+              if (++frame <= total) requestAnimationFrame(tick);
+              else el.textContent = final;
+            };
+            tick();
+          };
+          var sEls = document.querySelectorAll(".eyebrow b, [data-scramble]");
+          var sIo = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (en) {
+                if (en.isIntersecting) {
+                  sIo.unobserve(en.target);
+                  scrambleRun(en.target);
+                }
+              });
+            },
+            { threshold: 0.5 },
+          );
+          sEls.forEach(function (el) {
+            sIo.observe(el);
+          });
+        }
+
+        /* ---- magnetic buttons: slab CTAs lean toward the cursor ---- */
+        if (fine && !reduce) {
+          document.querySelectorAll(".btn").forEach(function (btn) {
+            btn.addEventListener(
+              "pointermove",
+              function (e) {
+                var r = btn.getBoundingClientRect();
+                var dx = e.clientX - (r.left + r.width / 2);
+                var dy = e.clientY - (r.top + r.height / 2);
+                btn.style.transform =
+                  "translate(" +
+                  (dx * 0.22).toFixed(1) +
+                  "px," +
+                  (dy * 0.22).toFixed(1) +
+                  "px)";
+              },
+              { passive: true },
+            );
+            btn.addEventListener("pointerleave", function () {
+              btn.style.transform = "";
+            });
+          });
+        }
+
+        /* ---- exit curtain on internal links ---- */
+        var curtain = document.getElementById("page-curtain");
+        if (curtain && !reduce) {
+          document.addEventListener("click", function (e) {
+            if (
+              e.defaultPrevented ||
+              e.button !== 0 ||
+              e.metaKey ||
+              e.ctrlKey ||
+              e.shiftKey ||
+              e.altKey
+            )
+              return;
+            var a =
+              e.target && e.target.closest
+                ? e.target.closest("a[href]")
+                : null;
+            if (!a) return;
+            if (a.target && a.target !== "_self") return;
+            if (a.hasAttribute("download") || a.hasAttribute("data-no-curtain"))
+              return;
+            var url;
+            try {
+              url = new URL(a.href, location.href);
+            } catch (err) {
+              return;
+            }
+            if (url.origin !== location.origin) return;
+            if (url.protocol !== "http:" && url.protocol !== "https:") return;
+            if (url.pathname === location.pathname && url.hash) return;
+            e.preventDefault();
+            curtain.classList.add("on");
+            setTimeout(function () {
+              location.href = url.href;
+            }, 320);
+          });
+          window.addEventListener("pageshow", function (e) {
+            if (e.persisted) curtain.classList.remove("on");
+          });
+        }
+
+        /* ---- page vitals, measured locally in this browser ---- */
+        window.addEventListener("load", function () {
+          setTimeout(function () {
+            try {
+              var slots = document.querySelectorAll("[data-vitals]");
+              if (!slots.length || !("performance" in window)) return;
+              var nav = performance.getEntriesByType("navigation")[0];
+              var res = performance.getEntriesByType("resource");
+              var bytes = (nav && nav.transferSize) || 0;
+              for (var i = 0; i < res.length; i++) {
+                bytes += res[i].transferSize || 0;
+              }
+              var reqs = res.length + 1;
+              var t = nav ? nav.domContentLoadedEventEnd : 0;
+              var kb =
+                bytes > 1048576
+                  ? (bytes / 1048576).toFixed(1) + " mb"
+                  : Math.max(1, Math.round(bytes / 1024)) + " kb";
+              var secs = (t / 1000).toFixed(2);
+              slots.forEach(function (el) {
+                el.innerHTML =
+                  "this_page: <b>" +
+                  kb +
+                  "</b> \u00b7 <b>" +
+                  reqs +
+                  " requests</b> \u00b7 interactive <b>" +
+                  secs +
+                  "s</b> \u00b7 measured locally";
+                el.hidden = false;
+              });
+            } catch (err) {
+              /* vitals are decoration; never break the page */
+            }
+          }, 350);
+        });
+
+        /* ---- for whoever opens the console ---- */
+        try {
+          console.log(
+            "%c\u25c6 forrestblade.com",
+            "color:#34d399;font-weight:700;font-size:14px;font-family:monospace",
+          );
+          console.log(
+            "%cYou opened the console. Respect.\n" +
+              "The tracking plan is public: https://forrestblade.com/how-this-site-is-measured\n" +
+              "consent_default: denied \u00b7 nothing loads before you say yes.",
+            "color:#a9aea6;font-family:monospace",
+          );
+        } catch (err) {}
       })();
     </script>
 

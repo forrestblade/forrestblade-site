@@ -37,7 +37,9 @@ const year = new Date().getFullYear();
               data-cta-location="footer"
             >
               <span class="btn-dot" aria-hidden="true" />
-              {CTA_LABEL}
+              <span class="btn-text" data-text={CTA_LABEL}>
+                <span>{CTA_LABEL}</span>
+              </span>
             </a>
             <a
               class="font-mono text-sm text-muted transition-colors hover:text-signal"
@@ -57,6 +59,11 @@ const year = new Date().getFullYear();
         <p class="mt-3 text-sm text-muted">
           A web design and marketing studio in McKinney, TX. I build websites
           that show you they're working.
+        </p>
+        <p class="mt-4 text-sm text-muted">
+          <span class="font-mono text-signal" id="grove-leaves">0</span>
+          leaves have grown during your visit.<br />
+          Click anywhere — things grow here.
         </p>
       </div>
 
@@ -106,6 +113,7 @@ const year = new Date().getFullYear();
           class="mt-3 inline-block font-mono text-muted transition-colors hover:text-signal"
           href="/how-this-site-is-measured">how this site is measured →</a
         >
+        <p class="meta-line mt-4 max-w-[24ch]" hidden data-vitals></p>
       </div>
     </div>
   </div>

@@ -30,5 +30,5 @@ const styles = variant === "primary" ? "btn-primary" : "btn-secondary";
   data-cta-location={ctaLocation}
 >
   <span class="btn-dot" aria-hidden="true"></span>
-  {label}
+  <span class="btn-text" data-text={label}><span>{label}</span></span>
 </a>
