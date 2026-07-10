@@ -16,7 +16,7 @@ const { items, class: cls = "" } = Astro.props;
       <div class="marquee__track">
         {items.map((item) => (
           <span class="flex items-center gap-2.5 font-mono text-sm tracking-tight text-ink/70">
-            <span class="text-signal">◆</span>
+            <span class="text-accent">◆</span>
             {item}
           </span>
         ))}

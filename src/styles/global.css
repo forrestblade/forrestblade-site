@@ -151,9 +151,12 @@ body::after {
 }
 
 /* Accessible, high-contrast focus ring in the accent viridian. */
+/* Two-tone focus ring: the accent outline is visible on light backgrounds, the
+   signal halo is visible on the dark sections, so focus is always perceivable. */
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
   outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--color-signal);
   border-radius: 2px;
 }
 
@@ -402,7 +405,7 @@ body::after {
 .art-frame {
   position: relative;
   overflow: hidden;
-  border-radius: 1rem;
+  border-radius: 0;
   background: var(--color-console);
 }
 .art-frame::after {

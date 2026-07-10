@@ -162,7 +162,7 @@ const included = [
             class="border-t-2 border-accent pt-4 sm:pr-6"
           >
             <p class="display text-5xl md:text-6xl" data-count={String(s.value)}>
-              0{s.suffix}
+              {s.value}{s.suffix}
             </p>
             <p class="mt-3 max-w-[16ch] text-sm text-muted">{s.label}</p>
           </Reveal>
@@ -208,7 +208,7 @@ const included = [
         <figcaption class="mt-3 flex items-baseline gap-3 font-mono text-xs">
           <span class="text-accent">{plates[0].no}</span>
           <span class="text-ink/70">{plates[0].title}</span>
-          <span class="ml-auto text-muted/70">— who I build for</span>
+          <span class="ml-auto text-muted">— who I build for</span>
         </figcaption>
       </Reveal>
 

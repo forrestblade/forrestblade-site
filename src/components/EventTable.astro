@@ -11,18 +11,18 @@ const { showGa4 = true } = Astro.props;
   <table class="w-full border-collapse text-left text-sm">
     <thead>
       <tr class="border-b border-line">
-        <th class="py-3 pr-4 font-mono text-xs font-semibold uppercase tracking-wide"
+        <th scope="col" class="py-3 pr-4 font-mono text-xs font-semibold uppercase tracking-wide"
           >Event</th
         >
-        <th class="py-3 pr-4 font-mono text-xs font-semibold uppercase tracking-wide"
+        <th scope="col" class="py-3 pr-4 font-mono text-xs font-semibold uppercase tracking-wide"
           >Trigger</th
         >
-        <th class="py-3 pr-4 font-mono text-xs font-semibold uppercase tracking-wide"
+        <th scope="col" class="py-3 pr-4 font-mono text-xs font-semibold uppercase tracking-wide"
           >Params</th
         >
         {
           showGa4 && (
-            <th class="py-3 font-mono text-xs font-semibold uppercase tracking-wide">
+            <th scope="col" class="py-3 font-mono text-xs font-semibold uppercase tracking-wide">
               GA4 event
             </th>
           )
