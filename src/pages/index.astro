@@ -90,8 +90,8 @@ const included = [
       A website that works, and <span class="hl">proves it</span>.
     </Reveal>
 
-    <div class="mt-12 grid items-start gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
-      <Reveal delay={120}>
+    <div class="mt-12 grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
+      <Reveal delay={120} class="min-w-0">
         <p class="max-w-xl text-lg text-ink/80 md:text-xl">
           I build clean, fast websites in two weeks, then set them up so you can
           see whether they're actually working: real visitors, real enquiries,
@@ -116,7 +116,7 @@ const included = [
         </p>
       </Reveal>
 
-      <Reveal delay={180} class="lg:pt-2">
+      <Reveal delay={180} class="min-w-0 lg:pt-2">
         <ConsoleMotif />
       </Reveal>
     </div>
@@ -129,7 +129,7 @@ const included = [
 
   <!-- =================================================== STAT TELEMETRY -->
   <Section class="py-14 md:py-20">
-    <div class="grid gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="grid grid-cols-1 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
       {
         stats.map((s, i) => (
           <Reveal
@@ -148,7 +148,7 @@ const included = [
 
   <!-- ========================================================= THE PAIN -->
   <Section id="pain" class="py-12 md:py-20">
-    <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
       <Reveal class="lg:sticky lg:top-28 lg:self-start">
         <Eyebrow event="section_view" value="broken_attribution" />
         <h2 class="mt-5 text-[length:var(--text-section)]">
@@ -194,7 +194,7 @@ const included = [
       </p>
     </Reveal>
 
-    <div class="mt-12 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+    <div class="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
       <ul class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
         {
           included.map(([h, b], i) => (

@@ -116,25 +116,30 @@ const year = new Date().getFullYear();
 </footer>
 
 <script>
-  // Tiny "measuring" ticker in the footer status — counts seconds across the
-  // whole visit. The start time is persisted in sessionStorage so a full-page
-  // navigation does not reset it.
+  // "measuring" ticker in the footer status: seconds across the whole visit.
+  // Start time is persisted so a full-page navigation does not reset it. A
+  // ticking number is not vestibular motion, so it runs regardless of the
+  // reduced-motion setting (this is why it looked frozen on iOS before).
+  // sessionStorage is wrapped in try/catch because it throws in some mobile
+  // private-browsing modes.
   const el = document.getElementById("footer-uptime");
   if (el) {
     const KEY = "fb_visit_start";
-    let start = Number(sessionStorage.getItem(KEY));
-    if (!start || Number.isNaN(start)) {
-      start = Date.now();
-      try {
+    let start = Date.now();
+    try {
+      const saved = Number(sessionStorage.getItem(KEY));
+      if (saved && !Number.isNaN(saved)) {
+        start = saved;
+      } else {
         sessionStorage.setItem(KEY, String(start));
-      } catch (e) {}
+      }
+    } catch (e) {
+      /* storage blocked: fall back to a per-page start */
     }
     const render = () => {
       el.textContent = `${Math.floor((Date.now() - start) / 1000)}s`;
     };
     render();
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setInterval(render, 1000);
-    }
+    setInterval(render, 1000);
   }
 </script>

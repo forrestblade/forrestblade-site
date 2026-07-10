@@ -44,6 +44,7 @@
     margin: 0;
     width: 100%;
     max-width: 100%;
+    min-width: 0;
     position: relative;
     background:
       radial-gradient(
@@ -104,6 +105,7 @@
   .console-lines {
     list-style: none;
     margin: 0;
+    min-width: 0;
     padding: 1rem 1.1rem;
     min-height: 15rem;
     display: flex;
@@ -129,7 +131,9 @@
     }
     /* On mobile, let each event wrap fully instead of truncating with an
        ellipsis. Hanging indent keeps continuation lines readable. */
-    .console-lines li {
+    /* Higher specificity than the base `.console-lines li` (which is declared
+       later in the file) so the mobile wrap actually wins. */
+    .console-panel .console-lines li {
       white-space: normal;
       overflow: visible;
       text-overflow: clip;
