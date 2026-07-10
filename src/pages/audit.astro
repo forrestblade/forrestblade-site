@@ -170,12 +170,6 @@ const promises = [
     </div>
   </Section>
 
-  <script
-    src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-    async
-    defer
-    is:inline></script>
-
   <script>
     import { trackFormStart, readAttribution } from "../lib/analytics";
     import { SITE } from "../lib/site";
@@ -214,6 +208,37 @@ const promises = [
     if (reason && errEl && messages[reason]) {
       errEl.hidden = false;
       errEl.textContent = messages[reason];
+    }
+
+    // Turnstile is ~100 KB of third-party across several requests, so it
+    // loads only when the visitor actually reaches the form (scrolls near it
+    // or focuses a field), not on page load. The widget div is picked up
+    // automatically when the script arrives (implicit rendering).
+    let turnstileLoaded = false;
+    const loadTurnstile = () => {
+      if (turnstileLoaded) return;
+      turnstileLoaded = true;
+      const s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
+      s.async = true;
+      document.head.appendChild(s);
+    };
+    if (form) {
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              io.disconnect();
+              loadTurnstile();
+            }
+          },
+          { rootMargin: "300px 0px" },
+        );
+        io.observe(form);
+      } else {
+        loadTurnstile();
+      }
+      form.addEventListener("focusin", loadTurnstile, { once: true });
     }
 
     let started = false;

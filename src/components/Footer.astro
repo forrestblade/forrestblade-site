@@ -95,16 +95,13 @@ const year = new Date().getFullYear();
     </div>
   </div>
 
-  <!-- Oversized wordmark -->
+  <!-- Oversized wordmark. Rendered as pseudo-element content, not a DOM text
+       node: it is a 6%-opacity decoration, and real text at that contrast
+       (rightly) fails automated contrast checks even when aria-hidden. -->
   <div
-    class="pointer-events-none select-none px-5 md:px-8"
+    class="footer-watermark pointer-events-none select-none px-5 md:px-8"
     aria-hidden="true"
   >
-    <p
-      class="display -mb-[0.12em] whitespace-nowrap text-[clamp(4rem,17vw,15rem)] leading-none text-white/[0.06]"
-    >
-      Forrest Blade
-    </p>
   </div>
 
   <div class="border-t border-white/12">
@@ -116,6 +113,20 @@ const year = new Date().getFullYear();
     </div>
   </div>
 </footer>
+
+<style>
+  .footer-watermark::after {
+    content: "Forrest Blade";
+    display: block;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    white-space: nowrap;
+    font-size: clamp(4rem, 17vw, 15rem);
+    color: rgba(255, 255, 255, 0.06);
+    margin-bottom: -0.12em;
+  }
+</style>
 
 <script>
   // "measuring" ticker in the footer status: seconds across the whole visit.
