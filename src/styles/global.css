@@ -651,7 +651,9 @@ body::after {
    viewport. Dimming is gated on .reveal-ready so the text is fully legible
    without JS; fully lit under reduced motion and via .all-lit. */
 .reveal-ready .manifesto:not(.all-lit) .w {
-  color: color-mix(in srgb, var(--color-ink) 26%, transparent);
+  /* Dim, but still >= 3:1 against the paper ground: the unlit state is a
+     real reading state (large text), not just a transition frame. */
+  color: color-mix(in srgb, var(--color-ink) 58%, transparent);
   transition: color 0.25s linear;
 }
 .reveal-ready .manifesto:not(.all-lit) .w.lit {
@@ -1018,6 +1020,9 @@ body::after {
   height: 100%;
   pointer-events: none;
   z-index: -1;
+  /* Own compositor layer: without this, some mobile browsers skip
+     repainting incremental draws on fixed negative-z canvases. */
+  transform: translateZ(0);
 }
 #grove-live {
   z-index: 30;

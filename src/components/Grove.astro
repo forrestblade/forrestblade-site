@@ -317,8 +317,10 @@
       }
       ictx.setTransform(dpr, 0, 0, dpr, 0, 0);
       lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      // Quiet tapestry: sparse, but present from the first paint.
-      maxSegs = Math.min(1800, Math.round((W * H) / 1500));
+      // Quiet tapestry: sparse, but present from the first paint. The floor
+      // matters on phones: without it a small viewport caps out at ~200
+      // segments and the forest visibly stops growing within a minute.
+      maxSegs = Math.min(1800, Math.max(480, Math.round((W * H) / 1500)));
       // A canvas resize wipes the drawing: regrow instantly to where we were.
       const had = drawn;
       drawn = 0;
@@ -415,6 +417,10 @@
     const fallers: Faller[] = [];
     const GROW_MS = 420;
     const HOLD_MS = 1050;
+    // Lean on-demand loop for reduced motion: runs only while user-planted
+    // blooms or their falling leaves are alive, then stops completely.
+    let fxRaf = 0;
+    let fxLast = 0;
 
     const plant = (x: number, y: number) => {
       if (blooms.length > 5) return;
@@ -431,25 +437,14 @@
       stats.blooms++;
       renderCount();
       saveStats();
-      if (reduce) {
-        // Reduced motion means no animation, not no feedback: the bloom
-        // simply appears where you tapped, then quietly goes away.
-        for (const lf of leaves) {
-          drawLeaf(
-            lctx,
-            x + Math.cos(lf.a) * 3,
-            y + Math.sin(lf.a) * 3,
-            lf.a,
-            lf.s,
-            lf.color,
-            0.92,
-          );
-        }
-        drawFlower(lctx, x, y - 2, 6);
-        window.setTimeout(() => lctx.clearRect(0, 0, W, H), 2600);
-        return;
-      }
       blooms.push({ x, y, t0: performance.now(), leaves });
+      // The ambient loop is off under reduced motion, so taps wake a lean
+      // loop that animates only this feedback and then goes back to sleep.
+      // A bloom you planted yourself is feedback, not decoration.
+      if (reduce && !fxRaf) {
+        fxLast = performance.now();
+        fxRaf = requestAnimationFrame(fxLoop);
+      }
     };
 
     // "click" (not pointerdown) so scroll flicks on touch never plant.
@@ -755,6 +750,21 @@
       }
 
       updateFrog(now);
+    };
+
+    // Under reduced motion, flies is empty and frog is null, so liveTick
+    // renders only blooms and falling leaves; when they finish, the loop
+    // stops and the canvas is left clean.
+    const fxLoop = (now: number) => {
+      const dt = Math.min(48, now - fxLast);
+      fxLast = now;
+      liveTick(now, dt);
+      if (blooms.length || fallers.length) {
+        fxRaf = requestAnimationFrame(fxLoop);
+      } else {
+        fxRaf = 0;
+        lctx.clearRect(0, 0, W, H);
+      }
     };
 
     // ---- boot -------------------------------------------------------------

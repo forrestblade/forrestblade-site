@@ -416,14 +416,12 @@ const extraJsonLd = jsonLd
 
     <!-- Live telemetry dock: the visitor's last dataLayer event, printed
          site-wide. Links to the public tracking plan. -->
-    <a
-      id="telemetry-dock"
-      class="dock"
-      href="/how-this-site-is-measured"
-      aria-label="Live event log. Read how this site is measured"
-    >
+    <!-- Accessible name starts with the visible (dynamic) event text so
+         WCAG 2.5.3 label-in-name holds; the sr-only suffix explains it. -->
+    <a id="telemetry-dock" class="dock" href="/how-this-site-is-measured">
       <span class="dock-pulse" aria-hidden="true"></span>
       <span class="dock-event" id="dock-event">listening…</span>
+      <span class="sr-only">— live event log. Read how this site is measured</span>
     </a>
     <script is:inline>
       (function () {
