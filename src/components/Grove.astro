@@ -744,6 +744,16 @@
     const onResize = () => {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
+        // Mobile browsers fire resize constantly as their chrome collapses
+        // and expands during scroll. Wiping and regrowing the canvas for
+        // that reads as glitching, so rebuild only for real size changes:
+        // any width change, or a height change bigger than browser chrome.
+        if (
+          Math.abs(window.innerWidth - W) < 2 &&
+          Math.abs(window.innerHeight - H) < 160
+        ) {
+          return;
+        }
         resize();
         if (!reduce) initFlies();
         if (reduce) grow(1e6);

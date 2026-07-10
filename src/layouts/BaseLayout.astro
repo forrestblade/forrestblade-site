@@ -688,8 +688,11 @@ const extraJsonLd = jsonLd
         }
 
         /* ---- exit curtain on internal links ---- */
+        /* Desktop only. On touch devices, intercepting taps and navigating
+           manually after a delay reads as broken taps on a busy main
+           thread, so mobile keeps native, instant navigation. */
         var curtain = document.getElementById("page-curtain");
-        if (curtain && !reduce) {
+        if (curtain && !reduce && fine) {
           document.addEventListener("click", function (e) {
             if (
               e.defaultPrevented ||
