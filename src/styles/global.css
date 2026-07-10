@@ -362,11 +362,6 @@ body::after {
     transform: translateX(-100%);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .marquee__track {
-    animation: none;
-  }
-}
 
 /* -------------------------------------------------------- reveal-motion --- */
 /* Scroll reveal. Gated on .reveal-ready so content is visible if JS fails. */
@@ -462,5 +457,12 @@ body::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+  /* The ticker is decorative and gentle; keep it scrolling even when the OS
+     requests reduced motion. Higher specificity than `*` so it wins the
+     !important tie. */
+  .marquee__track {
+    animation-duration: 32s !important;
+    animation-iteration-count: infinite !important;
   }
 }
