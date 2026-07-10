@@ -7,7 +7,7 @@ export const SITE = {
   name: "Forrest Blade",
   domain: "forrestblade.com",
   origin: "https://forrestblade.com",
-  role: "Marketing sites that measure themselves",
+  role: "Websites that work, and prove it",
   email: "mail@forrestblade.com",
   city: "McKinney, TX",
   region: "TX",
@@ -30,6 +30,7 @@ export const NAV = [
   { href: "/how-this-site-is-measured", label: "How this site is measured" },
 ] as const;
 
-// Primary CTA text, used everywhere.
-export const CTA_LABEL = "Get a free 5-minute tracking audit";
+// Primary CTA text, used everywhere. Kept plain so it reads the same to a
+// local shop owner and a marketing lead.
+export const CTA_LABEL = "Get a free 5-minute website check";
 export const CTA_HREF = "/audit";

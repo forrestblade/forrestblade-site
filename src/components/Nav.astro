@@ -17,10 +17,18 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
       class="group flex items-center gap-2.5"
       aria-label="Forrest Blade, home"
     >
-      <span
-        class="grid h-8 w-8 place-items-center rounded-md bg-console font-mono text-[0.72rem] font-semibold text-signal transition-transform duration-300 group-hover:rotate-6"
-        aria-hidden="true">fb</span
+      <svg
+        viewBox="152 150 620 620"
+        class="h-8 w-8 transition-transform duration-300 group-hover:-rotate-6"
+        role="img"
+        aria-label="Forrest Blade"
       >
+        <polygon
+          points="260,760 260,355 585,160 585,465 445,555 445,760"
+          fill="#0d3b1e"></polygon>
+        <polygon points="445,760 445,590 665,450 665,760" fill="#2b2d2e"
+        ></polygon>
+      </svg>
       <span class="font-semibold tracking-tight">{SITE.name}</span>
     </a>
 
@@ -60,7 +68,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
       <li class="pt-2 sm:pt-0">
         <a
           href={CTA_HREF}
-          class="btn btn-primary text-sm"
+          class="btn btn-primary cta-live-pulse text-sm"
           data-cta-id="nav_audit"
           data-cta-location="nav"
         >

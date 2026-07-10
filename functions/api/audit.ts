@@ -161,12 +161,12 @@ async function sendNotification(
   },
 ): Promise<void> {
   const text = [
-    "New tracking audit request",
+    "New website check request",
     "",
-    `Name:    ${data.name}`,
-    `Email:   ${data.email}`,
-    `Company: ${data.company}`,
-    `Website: ${data.website}`,
+    `Name:     ${data.name}`,
+    `Email:    ${data.email}`,
+    `Business: ${data.company}`,
+    `Website:  ${data.website || "(none yet)"}`,
     "",
     "Message:",
     data.message || "(none)",
@@ -182,7 +182,7 @@ async function sendNotification(
       from: NOTIFY_FROM,
       to: [NOTIFY_TO],
       reply_to: data.email,
-      subject: `Audit request: ${data.company}`,
+      subject: `Website check: ${data.company}`,
       text,
     }),
   });
@@ -205,12 +205,13 @@ export async function onRequestPost(context: Context): Promise<Response> {
   const name = String(form.get("name") || "").trim();
   const email = String(form.get("email") || "").trim();
   const company = String(form.get("company") || "").trim();
-  const website = normalizeUrl(String(form.get("website") || ""));
+  // Website is optional: someone who wants a brand-new site has nothing to give.
+  const website = normalizeUrl(String(form.get("website") || "")) || "";
   const message = String(form.get("message") || "").trim();
   const token = String(form.get("cf-turnstile-response") || "");
 
   // Server-side validation. The client checks are a courtesy; this is the gate.
-  if (!name || !isEmail(email) || !company || !website) {
+  if (!name || !isEmail(email) || !company) {
     return redirect(request, "/audit?error=validation");
   }
 

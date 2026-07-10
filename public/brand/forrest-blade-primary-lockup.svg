@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="600" viewBox="0 0 1800 600" role="img" aria-label="Forrest Blade primary logo">
+  <title>Forrest Blade primary logo</title>
+  <g transform="translate(90 84) scale(0.42)">
+    <polygon points="260,760 260,355 585,160 585,465 445,555 445,760" fill="#0D3B1E"/>
+    <polygon points="445,760 445,590 665,450 665,760" fill="#2B2D2E"/>
+  </g>
+  <text x="620" y="285" font-family="Inter, Avenir Next, DejaVu Sans, Arial, sans-serif" font-size="144" font-weight="800" letter-spacing="-3" fill="#2B2D2E">Forrest Blade</text>
+  <text x="626" y="370" font-family="Inter, Avenir Next, DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="500" letter-spacing="2" fill="#0D3B1E">websites built fast · tracking aligned</text>
+</svg>

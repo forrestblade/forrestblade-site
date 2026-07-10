@@ -28,43 +28,50 @@ const fonts = [
     style: "normal",
   }));
 
-const PAPER = "#f2f2ec";
-const INK = "#0e100f";
-const MUTED = "#63685f";
-const ACCENT = "#0a5c4a";
-const CONSOLE = "#0b0d0c";
-const SIGNAL = "#43e08b";
+const PAPER = "#f6f4ef";
+const INK = "#2b2d2e";
+const MUTED = "#5f6259";
+const ACCENT = "#0d3b1e";
+const CONSOLE = "#1c1e1d";
+const SIGNAL = "#89b66b";
+
+// Brand symbol as an inline SVG data URI, tightly cropped to the artwork.
+const SYMBOL_SVG =
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="152 150 620 620">` +
+  `<polygon points="260,760 260,355 585,160 585,465 445,555 445,760" fill="${ACCENT}"/>` +
+  `<polygon points="445,760 445,590 665,450 665,760" fill="${INK}"/></svg>`;
+const SYMBOL_URI = `data:image/svg+xml;utf8,${encodeURIComponent(SYMBOL_SVG)}`;
 
 const pages = [
   {
     slug: "default",
     eyebrow: "section_view: forrest_blade",
-    title: "Marketing sites that measure themselves.",
+    title: "A website that works, and proves it.",
   },
   {
     slug: "home",
     eyebrow: "section_view: the_offer",
-    title: "Marketing sites that measure themselves.",
+    title: "A website that works, and proves it.",
   },
   {
     slug: "services",
     eyebrow: "section_view: services",
-    title: "Five pages. Two weeks. Measured from the first commit.",
+    title: "Five pages. Two weeks. Working from day one.",
   },
   {
     slug: "about",
     eyebrow: "section_view: about",
-    title: "A designer who can build. A martech person who can ship.",
+    title: "A designer who can build, and handle the tech.",
   },
   {
     slug: "audit",
     eyebrow: "section_view: audit",
-    title: "Get a free 5-minute tracking audit.",
+    title: "Get a free 5-minute website check.",
   },
   {
     slug: "measured",
     eyebrow: "section_view: how_this_site_is_measured",
-    title: "How this site is measured. The full tracking plan.",
+    title: "Exactly what this site measures. Nothing hidden.",
   },
 ];
 
@@ -93,22 +100,11 @@ function template({ eyebrow, title }) {
             style: { display: "flex", alignItems: "center", gap: "16px" },
             children: [
               {
-                type: "div",
+                type: "img",
                 props: {
-                  style: {
-                    display: "flex",
-                    width: "44px",
-                    height: "44px",
-                    borderRadius: "8px",
-                    backgroundColor: CONSOLE,
-                    color: SIGNAL,
-                    fontFamily: mono,
-                    fontSize: "22px",
-                    fontWeight: 500,
-                    alignItems: "center",
-                    justifyContent: "center",
-                  },
-                  children: "fb",
+                  width: 50,
+                  height: 50,
+                  src: SYMBOL_URI,
                 },
               },
               {
@@ -202,7 +198,7 @@ function template({ eyebrow, title }) {
                 type: "div",
                 props: {
                   style: { color: ACCENT },
-                  children: "get a free 5-minute tracking audit",
+                  children: "get a free 5-minute website check",
                 },
               },
             ],

@@ -37,9 +37,9 @@ const baseGraph = {
       name: SITE.name,
       url: SITE.origin,
       email: `mailto:${SITE.email}`,
-      jobTitle: "Marketing website consultant",
+      jobTitle: "Website designer and developer",
       description:
-        "Independent consultant who designs, builds, and instruments marketing websites, from design to deployment to attribution.",
+        "Independent. Designs, builds, and sets up websites end to end for small businesses and marketing teams, so the site works and you can see that it is working.",
       knowsAbout: [
         "Google Analytics 4",
         "Google Tag Manager",
@@ -58,13 +58,13 @@ const baseGraph = {
     {
       "@type": "ProfessionalService",
       "@id": `${SITE.origin}/#service`,
-      name: `${SITE.name} - marketing sites that measure themselves`,
+      name: `${SITE.name} - websites that work, and prove it`,
       url: SITE.origin,
       email: `mailto:${SITE.email}`,
       founder: { "@id": `${SITE.origin}/#person` },
       areaServed: "Remote, United States",
       description:
-        "Five-page marketing sites designed, built, and instrumented in two weeks. Wired into your CRM and analytics with a tracking plan you can hand to anyone.",
+        "Five-page websites designed, built, and set up to bring in customers in two weeks. Contact forms that reach you, findable on Google, and plain-English proof it is working. For small businesses and marketing teams. Everything is yours.",
       address: {
         "@type": "PostalAddress",
         addressLocality: SITE.locality,
@@ -107,8 +107,11 @@ const extraJsonLd = jsonLd
       )
     }
 
-    <meta name="theme-color" content="#f2f2ec" />
+    <meta name="theme-color" content="#f6f4ef" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Gate scroll-reveal before first paint so content never flashes. -->
     <script is:inline>

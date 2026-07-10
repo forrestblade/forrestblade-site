@@ -37,16 +37,18 @@
   font-display: swap;
 }
 
-/* Design tokens. Evolved palette: warmer paper, deeper ink, brighter signal. */
+/* Design tokens. Palette locked to the Forrest Blade brand package:
+   dark green #0D3B1E, charcoal #2B2D2E, warm off-white #F6F4EF,
+   soft green accent #89B66B. */
 @theme {
-  --color-paper: #f2f2ec;
-  --color-ink: #0e100f;
-  --color-muted: #63685f;
-  --color-accent: #0a5c4a;
-  --color-accent-ink: #063d31;
-  --color-console: #0b0d0c;
-  --color-signal: #43e08b;
-  --color-line: rgba(14, 16, 15, 0.14);
+  --color-paper: #f6f4ef;
+  --color-ink: #2b2d2e;
+  --color-muted: #5f6259;
+  --color-accent: #0d3b1e;
+  --color-accent-ink: #082a10;
+  --color-console: #1c1e1d;
+  --color-signal: #89b66b;
+  --color-line: rgba(43, 45, 46, 0.16);
 
   --font-sans:
     "Switzer", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
@@ -108,9 +110,9 @@ h4 {
 .hl {
   color: var(--color-accent);
   background-image: linear-gradient(
-    transparent 78%,
-    rgba(67, 224, 139, 0.55) 78%,
-    rgba(67, 224, 139, 0.55) 92%,
+    transparent 74%,
+    rgba(137, 182, 107, 0.65) 74%,
+    rgba(137, 182, 107, 0.65) 92%,
     transparent 92%
   );
   background-repeat: no-repeat;
@@ -191,7 +193,7 @@ body::after {
   height: 0.42rem;
   border-radius: 50%;
   background: var(--color-signal);
-  box-shadow: 0 0 0 0 rgba(67, 224, 139, 0.55);
+  box-shadow: 0 0 0 0 rgba(137, 182, 107, 0.55);
   animation: pulse 2.6s ease-out infinite;
 }
 .eyebrow b {
@@ -206,13 +208,13 @@ body::after {
 
 @keyframes pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(67, 224, 139, 0.5);
+    box-shadow: 0 0 0 0 rgba(137, 182, 107, 0.5);
   }
   70% {
-    box-shadow: 0 0 0 6px rgba(67, 224, 139, 0);
+    box-shadow: 0 0 0 6px rgba(137, 182, 107, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(67, 224, 139, 0);
+    box-shadow: 0 0 0 0 rgba(137, 182, 107, 0);
   }
 }
 
@@ -278,6 +280,32 @@ body::after {
 }
 .btn:hover .btn-dot {
   transform: scale(1.6);
+}
+
+/* Slow "LIVE" pulse for the nav CTA only: a soft green ring gently breathes
+   outward, like a live-broadcast indicator. Box-shadow + independent `scale`
+   so it never fights the button's hover translateY. */
+.cta-live-pulse {
+  animation: live-pulse 2.8s ease-in-out infinite;
+}
+@keyframes live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(137, 182, 107, 0.6);
+    scale: 1;
+  }
+  60% {
+    box-shadow: 0 0 0 11px rgba(137, 182, 107, 0);
+    scale: 1.02;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(137, 182, 107, 0);
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-live-pulse {
+    animation: none;
+  }
 }
 
 /* Animated link underline. */
@@ -370,7 +398,7 @@ body::after {
 }
 .card:hover {
   transform: translateY(-4px);
-  border-color: rgba(10, 92, 74, 0.4);
+  border-color: rgba(13, 59, 30, 0.45);
 }
 
 /* ---------------------------------------------------------------- prose --- */
@@ -421,7 +449,7 @@ body::after {
 .prose code {
   font-family: var(--font-mono);
   font-size: 0.85em;
-  background: rgba(10, 92, 74, 0.08);
+  background: rgba(13, 59, 30, 0.09);
   padding: 0.1em 0.35em;
   border-radius: 3px;
 }

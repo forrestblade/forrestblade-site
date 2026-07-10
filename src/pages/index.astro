@@ -8,25 +8,25 @@ import Marquee from "../components/Marquee.astro";
 import Reveal from "../components/Reveal.astro";
 import { SITE, CTA_LABEL } from "../lib/site";
 
-const title = "Forrest Blade | Marketing sites that measure themselves";
+const title = "Forrest Blade | Websites that work, and prove it";
 const description =
-  "I build five-page marketing sites in two weeks and wire up the tracking myself, so your forms, GA4, and CRM report the same numbers. You get a plan that says what fires and where.";
+  "I build clean, fast five-page websites in two weeks, then set them up so you can see whether they're actually working. For local businesses and marketing teams alike. You get a site that does its job and shows you it's doing it.";
 
 const failures = [
   {
-    key: "forms_fire_nothing",
-    title: "The form works. The tracking does not.",
-    body: "Someone fills out your contact form and it lands in an inbox. Fine. But nothing fired to GA4, so in your reports that lead never happened. You cannot see which campaign paid for it, and when someone asks where leads come from, you are guessing.",
+    key: "cant_tell_its_working",
+    title: "You can't tell if it's working.",
+    body: "Your website is up, it looks fine, and that's about all you know. Is anyone finding it? Calling? Buying? You have no idea, so you can't tell if it's earning its keep or just sitting there looking pretty.",
   },
   {
-    key: "duplicate_tags",
-    title: "Two tags, two sets of numbers.",
-    body: "A past rebuild left the old analytics snippet on the page next to the new one. Now every visit counts twice and the two dashboards never match. So you stop trusting both, and the reporting quietly goes unused.",
+    key: "lost_enquiries",
+    title: "People try to reach you, and it vanishes.",
+    body: "Someone fills in your contact form and it disappears into a spam folder or a broken inbox rule. You never see it, you never reply, and you never even find out you lost the customer.",
   },
   {
-    key: "unattributable_spend",
-    title: "Ad money that lands in 'direct'.",
-    body: "Your ads point at pages that drop the UTM tags. The click came from a paid campaign, but the CRM files it under direct. Your best channel and your worst channel look the same in the report, so budget gets set by gut.",
+    key: "wasted_ad_spend",
+    title: "You're spending on ads with no idea what works.",
+    body: "You boost a post or run an ad, a few people come in, but you can't tell which effort actually brought them. So you set your budget on a gut feeling instead of on what really happened.",
   },
 ];
 
@@ -35,48 +35,48 @@ const steps = [
     n: "01",
     key: "audit",
     title: "Audit",
-    body: "First I look at what you already have and where the tracking leaks. You get the plan before I write any code, in plain words, not a spreadsheet with forty tabs.",
+    body: "First I look at what you already have (or what you need) and where things are leaking. You get a plan in plain words before I write a line of code, not a spreadsheet with forty tabs.",
   },
   {
     n: "02",
     key: "build",
     title: "Build",
-    body: "I design and build the five pages and wire the tracking as I go: GA4 through GTM, consent denied until a visitor opts in, forms posting to your CRM, the SEO basics. Measurement is part of the build, not a task at the end.",
+    body: "I design and build your five pages and wire everything up as I go: the measuring, the honest cookie banner, the contact forms, the Google basics. It is all part of the build, not bolted on at the end.",
   },
   {
     n: "03",
     key: "handoff",
     title: "Handoff",
-    body: "You get the site, the code, the accounts, and the tracking plan, all in your name. If we never talk again, nothing breaks and nothing is tied to me.",
+    body: "You get the site, the accounts, and a plain-English guide to all of it, in your name. If we never talk again, nothing breaks and nothing is tied to me.",
   },
 ];
 
 const stats = [
-  { value: SITE.years, suffix: "", label: "years in martech + frontend" },
-  { value: 5, suffix: "", label: "pages, hand-built" },
-  { value: 2, suffix: "wk", label: "from kickoff to handoff" },
-  { value: 6, suffix: "", label: "events tracked, all documented" },
+  { value: SITE.years, suffix: "", label: "years building & measuring sites" },
+  { value: 5, suffix: "", label: "pages, built around your business" },
+  { value: 2, suffix: "wk", label: "from first call to handoff" },
+  { value: 6, suffix: "", label: "things tracked, explained in plain English" },
 ];
 
 const ticker = [
-  "consent_default: denied",
-  "cta_click",
-  "GA4 through GTM",
-  "scroll_depth: 50",
-  "Consent Mode v2",
-  "form_submit → generate_lead",
-  "outbound_click",
-  "CRM-connected forms",
-  "tracking plan handoff",
+  "a website that works",
+  "know where your customers come from",
+  "contact forms that actually reach you",
+  "found on Google",
+  "an honest cookie banner",
+  "see what's working, drop what isn't",
+  "no lock-in, it's all yours",
+  "built in two weeks",
+  "and the proof that it works",
 ];
 
 const included = [
-  ["Design and build", "Five pages, hand-built for your business. No page builder to untangle later."],
-  ["GA4 through GTM", "One container runs everything. No stray snippets left on the page."],
-  ["Consent Mode v2", "Nothing loads until a visitor opts in. Their choice sticks for a year."],
-  ["CRM-connected forms", "Checked on the server, spam-filtered, written into your CRM with the message."],
-  ["SEO basics", "Titles, descriptions, canonicals, sitemap, structured data. No ranking promises."],
-  ["Tracking plan handoff", "A short doc listing every event and what it means. It is yours."],
+  ["A real website, built for you", "Five pages, designed around your business, not dragged out of a template you'd fight later."],
+  ["You'll know if it's working", "See who visits and what they do, set up properly so the numbers are actually true."],
+  ["An honest cookie banner", "A simple Accept or Decline that keeps you on the right side of privacy rules. No nagging pop-ups."],
+  ["Contact forms that reach you", "When someone gets in touch it lands where you'll see it. Spam blocked, nothing lost."],
+  ["Findable on Google", "The basic setup search engines look for, so people can actually find you. No ranking promises."],
+  ["It's all yours, in plain English", "A short guide to everything the site does. Hand it to anyone. No lock-in."],
 ];
 ---
 
@@ -87,15 +87,16 @@ const included = [
       <Eyebrow event="section_view" value="the_offer" />
     </Reveal>
     <Reveal as="h1" delay={80} class="display mt-6 text-[length:var(--text-hero)]">
-      Marketing sites that <span class="hl">measure themselves</span>.
+      A website that works, and <span class="hl">proves it</span>.
     </Reveal>
 
     <div class="mt-12 grid items-start gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
       <Reveal delay={120}>
         <p class="max-w-xl text-lg text-ink/80 md:text-xl">
-          I build five-page marketing sites in two weeks, then wire the tracking
-          myself so your forms, GA4, and CRM report the same numbers. You get a
-          plan that spells out every event, so anyone can pick it up later.
+          I build clean, fast websites in two weeks, then set them up so you can
+          see whether they're actually working: real visitors, real enquiries,
+          real customers. Whether you run a local shop or a marketing team, you
+          get a site that does its job and shows you it's doing it.
         </p>
         <div class="mt-8 flex flex-wrap items-center gap-4">
           <CtaButton ctaId="hero_audit" ctaLocation="hero" />
@@ -109,9 +110,9 @@ const included = [
           </a>
         </div>
         <p class="mt-9 max-w-xl border-l-2 border-accent/40 pl-4 text-sm text-muted">
-          {SITE.years} years in martech and frontend, in-house at large companies
-          in hospitality and manufacturing. I have been the client on these
-          projects too, so I know how they go sideways.
+          {SITE.years} years building and measuring websites for large companies
+          in hospitality and manufacturing. Now I bring that same setup to small
+          businesses, the kind of thing that used to cost enterprises a fortune.
         </p>
       </Reveal>
 
@@ -151,12 +152,12 @@ const included = [
       <Reveal class="lg:sticky lg:top-28 lg:self-start">
         <Eyebrow event="section_view" value="broken_attribution" />
         <h2 class="mt-5 text-[length:var(--text-section)]">
-          Most marketing sites look fine and measure nothing.
+          Most websites look fine and quietly do nothing.
         </h2>
         <p class="mt-6 max-w-md text-muted">
-          A site can win the design review and still not tell you which page
-          brought in a lead. Here are three ways that happens. I find at least
-          one on almost every site I audit, and none of them show up in a mockup.
+          A site can look great and still not bring you a single customer, or
+          tell you why. Here are three ways that happens. I find at least one on
+          almost every site I check, and none of them show up in how it looks.
         </p>
       </Reveal>
 
@@ -187,9 +188,9 @@ const included = [
         </h2>
       </div>
       <p class="max-w-sm text-muted md:text-right">
-        No hourly billing and no phase-two surprise. You know the pages, the
-        price, and the date before we start. At the end you get the docs to run
-        it without me.
+        No hourly billing and no surprise phase two. You know the pages, the
+        price, and the date before we start. At the end everything is yours,
+        with a plain-English guide so you're never dependent on me.
       </p>
     </Reveal>
 
@@ -266,17 +267,17 @@ const included = [
       </div>
       <p class="font-mono text-xs text-signal">section_view: who_i_am</p>
       <h2 class="mt-5 max-w-3xl text-[length:var(--text-section)] text-white">
-        I do the design and the plumbing. Usually those are two different people.
+        I do the design and the tech. Usually those are two different people.
       </h2>
       <p class="mt-6 max-w-2xl text-white/70">
-        On most projects the designer and the analytics person never really
-        talk, and the tracking falls through the crack between them. I handle
-        both ends, so it does not.
+        On most projects the designer and the tech person never really talk, and
+        the important stuff falls through the crack between them. I handle both
+        ends myself, so your site looks right and actually works.
       </p>
       <div class="mt-9 flex flex-wrap gap-4">
         <a
           href="/about"
-          class="btn btn-secondary border-white/25 text-white hover:border-signal hover:text-signal"
+          class="btn border border-white/30 bg-white/10 text-white hover:border-signal hover:bg-white/20"
           data-cta-id="about_read"
           data-cta-location="about_teaser"
         >

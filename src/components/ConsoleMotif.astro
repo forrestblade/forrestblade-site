@@ -48,11 +48,11 @@
     background:
       radial-gradient(
         120% 100% at 100% 0%,
-        rgba(67, 224, 139, 0.08),
+        rgba(137, 182, 107, 0.1),
         transparent 60%
       ),
       var(--color-console);
-    border: 1px solid rgba(67, 224, 139, 0.2);
+    border: 1px solid rgba(137, 182, 107, 0.22);
     border-radius: 14px;
     overflow: hidden;
     font-family: var(--font-mono);
@@ -69,6 +69,7 @@
   .console-traffic {
     display: inline-flex;
     gap: 0.35rem;
+    flex-shrink: 0;
   }
   .console-traffic span {
     width: 0.6rem;
@@ -78,16 +79,22 @@
   }
   .console-traffic span:first-child {
     background: var(--color-signal);
-    box-shadow: 0 0 8px rgba(67, 224, 139, 0.7);
+    box-shadow: 0 0 8px rgba(137, 182, 107, 0.7);
   }
   .console-title {
     color: #cfd3d6;
     font-size: 0.8rem;
     font-weight: 500;
     letter-spacing: 0.02em;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .console-badge {
     margin-left: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
     color: #aeb3b7;
     font-size: 0.72rem;
     padding: 0.15rem 0.55rem;
@@ -115,8 +122,21 @@
     }
     .console-lines {
       padding: 0.8rem;
-      min-height: 11rem;
+      min-height: 9.5rem;
+      max-height: 15rem;
+      gap: 0.6rem;
       font-size: 0.72rem;
+    }
+    /* On mobile, let each event wrap fully instead of truncating with an
+       ellipsis. Hanging indent keeps continuation lines readable. */
+    .console-lines li {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      padding-left: 0.9rem;
+      text-indent: -0.9rem;
     }
     .console-title {
       font-size: 0.74rem;
