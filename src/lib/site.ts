@@ -22,6 +22,22 @@ export const SITE = {
   turnstileSiteKey:
     import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "0x4AAAAAADyyePsm5r7WUbWO",
   price: "$1000",
+  priceNumeric: "1000",
+  // Local SEO. Based in McKinney; works remotely across the DFW metro + North TX.
+  geo: { lat: 33.1976, lng: -96.6153 },
+  serviceRegion: "Dallas\u2013Fort Worth metroplex and North Texas",
+  serviceAreas: [
+    "McKinney",
+    "Frisco",
+    "Plano",
+    "Allen",
+    "Prosper",
+    "Dallas",
+    "Fort Worth",
+    "Denton",
+    "Richardson",
+    "Arlington",
+  ],
 } as const;
 
 export const NAV = [

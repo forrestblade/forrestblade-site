@@ -9,9 +9,9 @@ import { Image } from "astro:assets";
 import analytics from "../assets/photos/analytics.jpg";
 import { SITE } from "../lib/site";
 
-const title = "Services | Forrest Blade";
+const title = "Web Design Packages · McKinney & DFW | Forrest Blade";
 const description =
-  "One package: a five-page website, built and set up to work in two weeks. A real site, contact forms that reach you, an honest cookie banner, findable on Google, and plain-English proof it's working. Everything is yours.";
+  "Flat-price web design for McKinney and Dallas-Fort Worth businesses: a five-page site built in two weeks, analytics and forms wired up, everything yours. See exactly what's included and the price.";
 
 const included = [
   {
@@ -66,9 +66,41 @@ const faqs = [
     a: "Astro and Tailwind on Cloudflare, with Google's tools for the measuring and an honest cookie banner for privacy. If none of that means anything to you, don't worry: it just means the site is fast, secure, and cheap to run. Already on a different setup? I work with what you have.",
   },
 ];
+
+// Structured data: FAQ + the service offering, for richer search results.
+const faqJsonLd = {
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+const serviceJsonLd = {
+  "@type": "Service",
+  name: "Five-page marketing website in two weeks",
+  serviceType: "Web design",
+  provider: { "@id": `${SITE.origin}/#service` },
+  areaServed: [
+    { "@type": "AdministrativeArea", name: "Dallas\u2013Fort Worth metroplex" },
+    { "@type": "City", name: "McKinney, TX" },
+  ],
+  offers: {
+    "@type": "Offer",
+    priceCurrency: "USD",
+    price: SITE.priceNumeric,
+    url: `${SITE.origin}/audit`,
+  },
+};
 ---
 
-<BaseLayout title={title} description={description} ogImage="/og/services.png">
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage="/og/services.png"
+  jsonLd={[faqJsonLd, serviceJsonLd]}
+>
   <!-- Hero -->
   <Section class="pt-12 md:pt-16">
     <Reveal>
