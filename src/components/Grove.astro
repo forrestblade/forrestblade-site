@@ -171,17 +171,20 @@
     const restoreIvy = () => {
       try {
         const s = JSON.parse(sessionStorage.getItem(IVY_KEY) || "null");
-        if (!s || !s.png || !s.drawn) return;
+        if (!s || !s.png) return;
         const img = new Image();
         img.onload = () => {
           // Drawn into CSS coordinates while the DPR transform is active:
           // a full-resolution snapshot lands 1:1 on the backing store.
+          // Slightly faded: the carried forest is a memory, not a ledger.
+          // Counters stay at zero, so every page keeps growing fresh vines
+          // on top instead of arriving "already done" and freezing.
+          ictx.save();
+          ictx.globalAlpha = 0.65;
           ictx.drawImage(img, 0, 0, W, H);
+          ictx.restore();
         };
         img.src = s.png;
-        drawn = s.drawn;
-        // Never regress: the carried forest raises this page's target.
-        earned = Math.max(earned, s.drawn);
       } catch {
         /* fine */
       }
@@ -279,14 +282,16 @@
     };
 
     const targetSegs = () => {
-      // Base dressing + scroll depth + a slow trickle so an idle page still
-      // comes quietly alive over a couple of minutes.
-      // Slow, patient overtaking: a quiet base, scroll depth, and a trickle
-      // that keeps creeping for the first few minutes of the visit.
-      const trickle = Math.min((performance.now() - born) / 180000, 1) * 0.1;
+      // Slow, patient overtaking. A steady drip (~2 segments/sec) keeps the
+      // forest visibly growing for the whole visit, not just the first
+      // second after load; scroll depth and travel accelerate it.
+      const drip = Math.min(
+        ((performance.now() - born) / 1000) * 2.2,
+        maxSegs * 0.55,
+      );
       return Math.min(
         maxSegs,
-        Math.round(maxSegs * (0.14 + 0.42 * progress + trickle) + earned),
+        Math.round(maxSegs * (0.1 + 0.4 * progress) + drip + earned),
       );
     };
 
