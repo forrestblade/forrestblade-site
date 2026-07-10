@@ -137,18 +137,6 @@ const included = [
     id="hero"
     class="relative isolate flex min-h-[calc(100svh-3.75rem)] flex-col overflow-hidden"
   >
-    <div class="mx-auto w-full max-w-[var(--shell)] px-5 md:px-8">
-      <Reveal class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4 pt-8">
-        <p class="meta-line hidden sm:block">
-          33.1976°N / 96.6153°W · McKinney, TX
-        </p>
-        <p class="meta-line hidden sm:block">
-          local_time: <b><span id="hero-clock">--:--:--</span> CT</b>
-        </p>
-        <p class="meta-line">status: <b>measuring</b></p>
-      </Reveal>
-    </div>
-
     <div class="flex flex-1 flex-col justify-center py-10">
       <div class="mx-auto w-full max-w-[var(--shell)] px-5 md:px-8">
         <Reveal>
@@ -942,23 +930,6 @@ const included = [
     window.setTimeout(() => {
       window.setInterval(swap, 3600);
     }, 3400);
-  }
-
-  // --------------------------------------------------------- hero clock ---
-  const clock = document.getElementById("hero-clock");
-  if (clock) {
-    const fmt = new Intl.DateTimeFormat("en-US", {
-      timeZone: "America/Chicago",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false,
-    });
-    const tickClock = () => {
-      clock.textContent = fmt.format(new Date());
-    };
-    tickClock();
-    setInterval(tickClock, 1000);
   }
 
   // -------------------------------------------- scroll-scrubbed gravity ---
