@@ -34,17 +34,24 @@ const tools = [
   </Section>
 
   <Section class="pb-4 md:pb-8">
-    <Reveal as="figure" class="overflow-hidden rounded-3xl border border-line">
-      <Image
-        src={passion}
-        alt="'Passion led us here' painted on a sunlit pavement, two people standing at the edge of the words"
-        format="webp"
-        quality={80}
-        widths={[720, 1100, 1600]}
-        sizes="(min-width: 1280px) 1216px, 92vw"
-        class="h-full w-full object-cover"
-        style="aspect-ratio: 2 / 1;"
-      />
+    <Reveal as="figure" class="group">
+      <div class="art-frame aspect-[16/10] sm:aspect-[2/1]">
+        <div class="art-parallax" data-parallax>
+          <Image
+            src={passion}
+            alt="'Passion led us here' painted on a sunlit pavement, two people standing at the edge of the words"
+            class="art-img"
+            format="webp"
+            quality={80}
+            widths={[720, 1100, 1600]}
+            sizes="(min-width: 1280px) 1216px, 92vw"
+          />
+        </div>
+      </div>
+      <figcaption class="mt-3 flex items-baseline gap-3 font-mono text-xs">
+        <span class="text-accent">—</span>
+        <span class="text-ink/70">why I do this</span>
+      </figcaption>
     </Reveal>
   </Section>
 

@@ -5,6 +5,8 @@ import Eyebrow from "../components/Eyebrow.astro";
 import CtaButton from "../components/CtaButton.astro";
 import Faq from "../components/Faq.astro";
 import Reveal from "../components/Reveal.astro";
+import { Image } from "astro:assets";
+import analytics from "../assets/photos/analytics.jpg";
 import { SITE } from "../lib/site";
 
 const title = "Services | Forrest Blade";
@@ -103,6 +105,41 @@ const faqs = [
           </Reveal>
         ))
       }
+    </div>
+  </Section>
+
+  <!-- What 'working' actually looks like -->
+  <Section class="py-8 md:py-14">
+    <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-14">
+      <Reveal as="figure" class="group">
+        <div class="art-frame aspect-[3/2]">
+          <div class="art-parallax" data-parallax>
+            <Image
+              src={analytics}
+              alt="An analytics dashboard showing visitors, revenue, and top countries"
+              class="art-img"
+              format="webp"
+              quality={80}
+              widths={[500, 800, 1100]}
+              sizes="(min-width: 1024px) 52vw, 92vw"
+            />
+          </div>
+        </div>
+        <figcaption class="mt-3 flex items-baseline gap-3 font-mono text-xs">
+          <span class="text-accent">→</span>
+          <span class="text-ink/70">what “working” actually looks like</span>
+        </figcaption>
+      </Reveal>
+      <Reveal delay={80}>
+        <h2 class="text-[length:var(--text-section)]">
+          You get numbers you can trust.
+        </h2>
+        <p class="mt-5 text-muted">
+          Not a vanity dashboard. Just a clear, honest read on who is finding
+          you, what they do, and which of them turn into real enquiries, set up
+          so the figures actually add up.
+        </p>
+      </Reveal>
     </div>
   </Section>
 

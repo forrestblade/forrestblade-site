@@ -302,6 +302,42 @@ const extraJsonLd = jsonLd
       })();
     </script>
 
+    <!-- In-frame parallax drift for [data-parallax] image layers. Inline so it
+         always runs; disabled under prefers-reduced-motion. -->
+    <script is:inline>
+      (function () {
+        var layers = Array.prototype.slice.call(
+          document.querySelectorAll("[data-parallax]"),
+        );
+        if (!layers.length) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var ticking = false;
+        function update() {
+          ticking = false;
+          var vh = window.innerHeight;
+          for (var i = 0; i < layers.length; i++) {
+            var el = layers[i];
+            var frame = el.parentElement;
+            if (!frame) continue;
+            var r = frame.getBoundingClientRect();
+            if (r.bottom < -160 || r.top > vh + 160) continue;
+            var progress = (r.top + r.height / 2) / vh;
+            var shift = (0.5 - progress) * 14;
+            el.style.transform = "translate3d(0," + shift + "%,0)";
+          }
+        }
+        function onScroll() {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+          }
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll, { passive: true });
+        update();
+      })();
+    </script>
+
     <script>
       import { initAutoTracking, trackCta } from "../lib/analytics";
       initAutoTracking();

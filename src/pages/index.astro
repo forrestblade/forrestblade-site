@@ -59,7 +59,7 @@ const stats = [
   { value: SITE.years, suffix: "", label: "years building & measuring sites" },
   { value: 5, suffix: "", label: "pages, built around your business" },
   { value: 2, suffix: "wk", label: "from first call to handoff" },
-  { value: 6, suffix: "", label: "things tracked, explained in plain English" },
+  { value: 100, suffix: "%", label: "yours at handoff: code, accounts, and the plan" },
 ];
 
 const ticker = [
@@ -74,27 +74,24 @@ const ticker = [
   "and the proof that it works",
 ];
 
-const audiences = [
+const plates = [
+  {
+    img: barbershop,
+    no: "01",
+    title: "the chair",
+    alt: "Vintage chrome and leather chairs in a warmly lit barbershop",
+  },
   {
     img: workshop,
-    handle: "loom & cane",
-    metric: "new enquiries this week",
-    count: 9,
-    alt: "Two makers checking their online store on a laptop in a warm workshop",
+    no: "02",
+    title: "the makers",
+    alt: "Two makers looking over their work at a laptop in a warm workshop",
   },
   {
     img: bakery,
-    handle: "rosewood bakery",
-    metric: "orders this week",
-    count: 42,
+    no: "03",
+    title: "first light",
     alt: "Croissants and pastries lit warmly in a bakery window",
-  },
-  {
-    img: barbershop,
-    handle: "eastside barbers",
-    metric: "bookings today",
-    count: 17,
-    alt: "Vintage chrome and leather chairs in a warmly lit barbershop",
   },
 ];
 
@@ -180,72 +177,67 @@ const included = [
       <Reveal>
         <Eyebrow event="section_view" value="who_i_build_for" />
         <h2 class="mt-5 text-[length:var(--text-section)]">
-          Warm on the outside.<br />Wired on the inside.
+          The work is for real places.<br />And the people who run them.
         </h2>
       </Reveal>
       <Reveal delay={80}>
         <p class="max-w-xl text-muted lg:text-lg">
-          A bakery, a barbershop, a workshop full of makers. Whatever you run,
-          the same site that feels this warm keeps a quiet tally of the orders,
-          bookings, and enquiries it brings in, and shows you, in plain numbers.
+          A bakery at first light, a barber's chair, a workshop full of makers.
+          This is who the work is for, and the kind of warmth I want your site
+          to carry.
         </p>
       </Reveal>
     </div>
 
-    <div class="mt-10 grid gap-4 md:mt-14 lg:gap-5">
-      <!-- Feature: the makers, looking at their own site -->
-      <Reveal as="figure" class="hud-card group aspect-[4/3] sm:aspect-[16/9]">
-        <Image
-          src={audiences[0].img}
-          alt={audiences[0].alt}
-          class="hud-img"
-          format="webp"
-          quality={80}
-          widths={[700, 1100, 1600]}
-          sizes="(min-width: 1280px) 1216px, 94vw"
-        />
-        <span class="hud-scrim" aria-hidden="true"></span>
-        <span class="hud-live" aria-hidden="true"><span class="hud-livedot"></span>live</span>
-        <figcaption class="hud">
-          <span class="hud-dot" aria-hidden="true"></span>
-          <span class="hud-body">
-            <span class="hud-handle">{audiences[0].handle}</span>
-            <span class="hud-metric"><span class="hud-num" data-count={String(audiences[0].count)}>0</span> {audiences[0].metric} <span class="hud-up">▲</span></span>
-          </span>
+    <div class="mt-12 grid gap-x-6 gap-y-10 md:mt-16 md:grid-cols-2 lg:gap-x-10">
+      <!-- tall feature -->
+      <Reveal as="figure" class="group">
+        <div class="art-frame aspect-[4/5]">
+          <div class="art-parallax" data-parallax>
+            <Image
+              src={plates[0].img}
+              alt={plates[0].alt}
+              class="art-img"
+              format="webp"
+              quality={80}
+              widths={[500, 800, 1100]}
+              sizes="(min-width: 768px) 46vw, 94vw"
+            />
+          </div>
+        </div>
+        <figcaption class="mt-3 flex items-baseline gap-3 font-mono text-xs">
+          <span class="text-accent">{plates[0].no}</span>
+          <span class="text-ink/70">{plates[0].title}</span>
+          <span class="ml-auto text-muted/70">— who I build for</span>
         </figcaption>
       </Reveal>
 
-      <div class="grid gap-4 sm:grid-cols-2 lg:gap-5">
+      <div class="flex flex-col gap-y-10 md:mt-24">
         {
-          audiences.slice(1).map((a, i) => (
-            <Reveal as="figure" delay={(i + 1) * 100} class="hud-card group aspect-[4/3]">
-              <Image
-                src={a.img}
-                alt={a.alt}
-                class="hud-img"
-                format="webp"
-                quality={78}
-                widths={[440, 760, 1100]}
-                sizes="(min-width: 1024px) 46vw, 94vw"
-              />
-              <span class="hud-scrim" aria-hidden="true" />
-              <span class="hud-live" aria-hidden="true"><span class="hud-livedot" />live</span>
-              <figcaption class="hud">
-                <span class="hud-dot" aria-hidden="true" />
-                <span class="hud-body">
-                  <span class="hud-handle">{a.handle}</span>
-                  <span class="hud-metric"><span class="hud-num" data-count={String(a.count)}>0</span> {a.metric} <span class="hud-up">▲</span></span>
-                </span>
+          plates.slice(1).map((p, i) => (
+            <Reveal as="figure" delay={(i + 1) * 100} class="group">
+              <div class="art-frame aspect-[3/2]">
+                <div class="art-parallax" data-parallax>
+                  <Image
+                    src={p.img}
+                    alt={p.alt}
+                    class="art-img"
+                    format="webp"
+                    quality={78}
+                    widths={[440, 760, 1100]}
+                    sizes="(min-width: 768px) 46vw, 94vw"
+                  />
+                </div>
+              </div>
+              <figcaption class="mt-3 flex items-baseline gap-3 font-mono text-xs">
+                <span class="text-accent">{p.no}</span>
+                <span class="text-ink/70">{p.title}</span>
               </figcaption>
             </Reveal>
           ))
         }
       </div>
     </div>
-
-    <p class="mt-4 font-mono text-xs text-muted">
-      * Sample readouts. On your own site, these would be real, and live.
-    </p>
   </Section>
 
   <!-- ========================================================= THE PAIN -->
@@ -435,126 +427,3 @@ const included = [
     nums.forEach(run);
   }
 </script>
-
-<!--
-  "Who I build for" live-HUD cards. Warm business photography wearing a console
-  overlay: a pulsing live tag and a telemetry chip. is:global so the styles reach
-  the <Image> and <Reveal> roots; classes are namespaced with hud-/ to stay safe.
--->
-<style is:global>
-  .hud-card {
-    position: relative;
-    overflow: hidden;
-    border-radius: 1.1rem;
-    background: var(--color-console);
-    box-shadow: 0 34px 60px -34px rgba(28, 30, 29, 0.55);
-  }
-  .hud-img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.9s var(--ease-out);
-  }
-  .hud-card:hover .hud-img {
-    transform: scale(1.045);
-  }
-  .hud-scrim {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      to top,
-      rgba(18, 20, 19, 0.92),
-      rgba(18, 20, 19, 0.25) 42%,
-      rgba(18, 20, 19, 0) 66%
-    );
-  }
-  .hud-live {
-    position: absolute;
-    top: 0.85rem;
-    right: 0.85rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.28rem 0.6rem;
-    border-radius: 999px;
-    background: rgba(18, 20, 19, 0.55);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    font-family: var(--font-mono);
-    font-size: 0.6rem;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: #e9ece7;
-  }
-  .hud-livedot {
-    width: 0.42rem;
-    height: 0.42rem;
-    border-radius: 50%;
-    background: var(--color-signal);
-    box-shadow: 0 0 0 0 rgba(137, 182, 107, 0.6);
-    animation: pulse 2.4s ease-out infinite;
-  }
-  .hud {
-    position: absolute;
-    left: 0.9rem;
-    right: 0.9rem;
-    bottom: 0.9rem;
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    padding: 0.7rem 0.85rem;
-    border-radius: 0.85rem;
-    background: rgba(18, 20, 19, 0.5);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    font-family: var(--font-mono);
-  }
-  .hud-dot {
-    flex-shrink: 0;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--color-signal);
-    box-shadow: 0 0 10px rgba(137, 182, 107, 0.75);
-  }
-  .hud-body {
-    min-width: 0;
-  }
-  .hud-handle {
-    display: block;
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: #fff;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .hud-metric {
-    display: block;
-    margin-top: 0.12rem;
-    font-size: 0.7rem;
-    color: rgba(255, 255, 255, 0.62);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .hud-num,
-  .hud-up {
-    color: var(--color-signal);
-    font-weight: 600;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hud-livedot {
-      animation: none;
-    }
-    .hud-card:hover .hud-img {
-      transform: none;
-    }
-  }
-</style>
