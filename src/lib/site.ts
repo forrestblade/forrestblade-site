@@ -42,8 +42,9 @@ export const SITE = {
 
 export const NAV = [
   { href: "/services", label: "Services" },
+  { href: "/proof", label: "Proof" },
   { href: "/about", label: "About" },
-  { href: "/how-this-site-is-measured", label: "How this site is measured" },
+  { href: "/how-this-site-is-measured", label: "How it's measured" },
 ] as const;
 
 // Primary CTA text, used everywhere. Kept plain so it reads the same to a

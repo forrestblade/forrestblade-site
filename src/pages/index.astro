@@ -4,6 +4,7 @@ import Section from "../components/Section.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import CtaButton from "../components/CtaButton.astro";
 import ConsoleMotif from "../components/ConsoleMotif.astro";
+import HeroHeat from "../components/HeroHeat.astro";
 import Marquee from "../components/Marquee.astro";
 import Reveal from "../components/Reveal.astro";
 import { Image } from "astro:assets";
@@ -52,7 +53,7 @@ const steps = [
     n: "03",
     key: "handoff",
     title: "Handoff",
-    body: "You get the site, the accounts, and a plain-English guide to all of it, in your name. If we never talk again, nothing breaks and nothing is tied to me.",
+    body: "You get the site, the accounts, and a plain-English guide to all of it, in your name. If we never talk again, nothing breaks and nothing is tied to me. Need changes later? Scoped and priced up front, usually days, not weeks.",
   },
 ];
 
@@ -108,7 +109,8 @@ const included = [
 
 <BaseLayout title={title} description={description} ogImage="/og/home.png">
   <!-- ============================================================ HERO -->
-  <Section id="hero" class="pt-10 md:pt-14">
+  <Section id="hero" class="relative isolate pt-10 md:pt-14">
+    <HeroHeat />
     <Reveal>
       <Eyebrow event="section_view" value="the_offer" />
     </Reveal>
@@ -285,8 +287,10 @@ const included = [
       </div>
       <p class="max-w-sm text-muted md:text-right">
         No hourly billing and no surprise phase two. You know the pages, the
-        price, and the date before we start. At the end everything is yours,
-        with a guide anyone can follow, so you're never dependent on me.
+        price, and the date before we start. Five pages is the default scope,
+        not a wall; need more, and we scope it the same honest way. At the end
+        everything is yours, with a guide anyone can follow, so you're never
+        dependent on me.
       </p>
     </Reveal>
 
@@ -310,8 +314,10 @@ const included = [
           <p class="font-mono text-xs text-signal">founding_price</p>
           <p class="display mt-4 text-6xl md:text-7xl">{SITE.price}</p>
           <p class="mt-4 max-w-xs text-sm text-white/60">
-            Flat, for my first two clients, in exchange for a testimonial once
-            you have watched it work. After that, the price goes up.
+            Flat, for my first two clients — the same scope agencies quote at
+            $5,000 and up. In exchange: a testimonial and a public case study
+            once you've watched it work. After that, the price moves toward
+            market rate.
           </p>
         </div>
         <div class="mt-10">

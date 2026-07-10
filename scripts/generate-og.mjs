@@ -59,6 +59,11 @@ const pages = [
     title: "Five pages. Two weeks. Working from day one.",
   },
   {
+    slug: "proof",
+    eyebrow: "section_view: proof",
+    title: "Case study 001: the site you're on.",
+  },
+  {
     slug: "about",
     eyebrow: "section_view: about",
     title: "A designer who can build, and handle the tech.",

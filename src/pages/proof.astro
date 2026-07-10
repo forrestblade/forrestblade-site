@@ -1,0 +1,243 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import CtaButton from "../components/CtaButton.astro";
+import Reveal from "../components/Reveal.astro";
+import { SITE } from "../lib/site";
+
+const title = "Proof · Case Study 001: This Site | Forrest Blade";
+const description =
+  "The first site I can show you is the one you're on. How forrestblade.com was built, how it's measured, and the numbers it produces, published in the open as case study 001.";
+
+// The package, applied to this site. Every claim links to something checkable.
+const brief = [
+  {
+    h: "Five pages, hand-built",
+    b: "Home, services, this page, about, and the audit form. View source: no page builder, no template, no theme to untangle.",
+  },
+  {
+    h: "Analytics set up properly",
+    b: "GA4 through Google Tag Manager, one pipe, with a typed event spec published in full. The home page prints your own events live as you browse.",
+  },
+  {
+    h: "An honest cookie banner",
+    b: "Consent Mode v2, denied by default. Google's scripts are not even loaded until you accept. Decline and they never load at all.",
+  },
+  {
+    h: "Forms that reach the owner",
+    b: "The audit form is spam-checked, delivered to the CRM and email with the lead's source attached, and backed by a fail-safe so no enquiry is ever silently lost.",
+  },
+  {
+    h: "Findable on Google",
+    b: "Titles, descriptions, sitemap, structured data, and per-page social cards, generated at build time. The same technical baseline every client gets.",
+  },
+  {
+    h: "Owned outright",
+    b: "Domain, code, accounts, and the tracking plan, all in one name. The same handoff standard every client gets: nothing breaks if the builder disappears.",
+  },
+];
+
+// Engineering numbers that are true today and checkable by anyone.
+const engineering = [
+  ["first_party_js", "~13 KB", "total JavaScript written for this site"],
+  ["fonts", "< 90 KB", "self-hosted, no third-party CDN"],
+  ["third_party_before_consent", "0", "scripts loaded before you accept*"],
+  ["hosting_cost", "$0/mo", "static site on Cloudflare's free tier"],
+];
+
+// Funnel numbers: not fabricated, not estimated. Published when they exist.
+const pending = [
+  ["visitors_30d", "unique visitors, by source"],
+  ["consent_rate", "share of visitors who accept analytics"],
+  ["cta_to_form_rate", "CTA clicks that become form starts"],
+  ["audit_requests", "submitted requests (the key event)"],
+];
+---
+
+<BaseLayout title={title} description={description} ogImage="/og/proof.png">
+  <!-- Hero -->
+  <Section class="pt-12 md:pt-16">
+    <Reveal>
+      <Eyebrow event="section_view" value="proof" />
+    </Reveal>
+    <Reveal
+      as="h1"
+      delay={80}
+      class="display mt-6 max-w-4xl text-[length:var(--text-display)]"
+    >
+      Case study 001: the site you're on.
+    </Reveal>
+    <Reveal delay={140}>
+      <p class="mt-6 max-w-2xl text-lg text-muted">
+        I'm new as a studio, so I won't show you a wall of logos I can't back
+        up. Instead, the first case study is this site itself: built with the
+        exact package I sell, measured in the open, with the numbers published
+        here as they accrue. Everything below is checkable from your chair.
+      </p>
+    </Reveal>
+  </Section>
+
+  <!-- The brief -->
+  <Section class="py-8 md:py-14">
+    <Reveal class="border-b border-line pb-6">
+      <Eyebrow event="section_view" value="the_brief" />
+      <h2 class="mt-5 text-[length:var(--text-section)]">
+        The package, applied to itself.
+      </h2>
+    </Reveal>
+    <div class="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2">
+      {
+        brief.map((item, i) => (
+          <Reveal as="div" delay={(i % 2) * 60} class="card bg-paper p-7 md:p-9">
+            <div class="flex items-baseline justify-between">
+              <span class="index-num text-2xl">0{i + 1}</span>
+              <span class="h-2 w-2 rounded-full bg-signal" aria-hidden="true" />
+            </div>
+            <h3 class="mt-5 text-xl font-semibold">{item.h}</h3>
+            <p class="mt-2.5 text-muted">{item.b}</p>
+          </Reveal>
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- Check it yourself -->
+  <Section class="py-8 md:py-14">
+    <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <Reveal class="lg:sticky lg:top-28 lg:self-start">
+        <Eyebrow event="section_view" value="check_it_yourself" />
+        <h2 class="mt-5 text-[length:var(--text-section)]">
+          Don't take my word for any of it.
+        </h2>
+        <p class="mt-5 max-w-md text-muted">
+          A case study you can't verify is just an ad. This one comes with
+          three audits you can run yourself, right now, without asking me.
+        </p>
+      </Reveal>
+      <ol class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line">
+        <Reveal as="li" class="card bg-paper p-7 md:p-9">
+          <span class="font-mono text-xs text-accent">01 · two minutes</span>
+          <h3 class="mt-3 text-xl font-semibold">Watch the events fire</h3>
+          <p class="mt-2.5 text-muted">
+            The <a class="link-underline" href="/">home page</a> prints your own
+            dataLayer events live: queued before you consent, pushed after.
+            That panel is the analytics setup, demonstrating itself.
+          </p>
+        </Reveal>
+        <Reveal as="li" delay={80} class="card bg-paper p-7 md:p-9">
+          <span class="font-mono text-xs text-accent">02 · five minutes</span>
+          <h3 class="mt-3 text-xl font-semibold">Read the tracking plan</h3>
+          <p class="mt-2.5 text-muted">
+            <a class="link-underline" href="/how-this-site-is-measured"
+              >The full measurement spec</a
+            > is public: every event, every parameter, the consent approach, and
+            what is deliberately not collected. Clients get the same document for
+            their own site.
+          </p>
+        </Reveal>
+        <Reveal as="li" delay={160} class="card bg-paper p-7 md:p-9">
+          <span class="font-mono text-xs text-accent">03 · one minute</span>
+          <h3 class="mt-3 text-xl font-semibold">Run Lighthouse on this page</h3>
+          <p class="mt-2.5 text-muted">
+            Open your browser's devtools and run a Lighthouse audit right here.
+            I could quote you a score, but the audit you run yourself is the one
+            you can trust.
+          </p>
+        </Reveal>
+      </ol>
+    </div>
+  </Section>
+
+  <!-- The numbers -->
+  <Section class="py-8 md:py-14">
+    <Reveal class="overflow-hidden rounded-3xl bg-console p-8 text-white md:p-14">
+      <p class="font-mono text-xs text-signal" data-section-view="the_numbers">
+        section_view: the_numbers
+      </p>
+      <h2 class="display mt-5 text-[length:var(--text-section)] text-white">
+        The numbers, as they exist.
+      </h2>
+      <p class="mt-4 max-w-2xl text-white/70">
+        Engineering numbers are true today. Funnel numbers are published once
+        there is real data behind them, and not a day sooner. A case study
+        with invented metrics would defeat the entire point of this studio.
+      </p>
+
+      <div class="mt-10 grid gap-10 lg:grid-cols-2">
+        <div>
+          <p class="font-mono text-xs text-white/50">measured_now</p>
+          <ul class="mt-4 grid gap-4">
+            {
+              engineering.map(([k, v, note]) => (
+                <li class="flex items-baseline justify-between gap-4 border-b border-white/12 pb-4">
+                  <div class="min-w-0">
+                    <span class="font-mono text-xs text-white/60">{k}</span>
+                    <p class="mt-1 text-sm text-white/50">{note}</p>
+                  </div>
+                  <span class="display shrink-0 text-2xl text-signal md:text-3xl">
+                    {v}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-4 text-xs text-white/40">
+            *The spam-check widget on the audit form is the one exception, and
+            it loads only on that page.
+          </p>
+        </div>
+
+        <div>
+          <p class="font-mono text-xs text-white/50">publishing_when_real</p>
+          <ul class="mt-4 grid gap-4 font-mono text-sm">
+            {
+              pending.map(([k, note]) => (
+                <li class="border-b border-white/12 pb-4">
+                  <div class="flex items-baseline justify-between gap-4">
+                    <span class="text-white/80">{k}</span>
+                    <span class="shrink-0 text-[#e0b341]">
+                      queued: awaiting live data
+                    </span>
+                  </div>
+                  <p class="mt-1 font-sans text-sm text-white/50">{note}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </Reveal>
+  </Section>
+
+  <!-- Case study 002 -->
+  <Section class="py-8 md:py-14">
+    <Reveal class="grid gap-8 rounded-2xl border border-line bg-paper p-8 md:grid-cols-[1fr_auto] md:items-center md:p-12">
+      <div>
+        <p class="font-mono text-xs text-accent" data-section-view="case_study_002">
+          case_study_002: <span class="text-muted">reserved</span>
+        </p>
+        <h2 class="mt-4 text-[length:var(--text-section)]">
+          The next case study on this page is a client's.
+        </h2>
+        <p class="mt-4 max-w-xl text-muted">
+          My first two clients get the founding price of {SITE.price} flat, and
+          in return their build gets written up here, with real numbers and a
+          testimonial, once they have watched it work. That is how this page
+          fills up: with work that can be checked, not logos.
+        </p>
+      </div>
+      <div class="flex flex-col gap-4">
+        <CtaButton ctaId="proof_audit" ctaLocation="proof" />
+        <a
+          href="/services"
+          class="link-underline w-fit text-sm font-medium"
+          data-cta-id="proof_services"
+          data-cta-location="proof"
+        >
+          See the full package
+        </a>
+      </div>
+    </Reveal>
+  </Section>
+</BaseLayout>

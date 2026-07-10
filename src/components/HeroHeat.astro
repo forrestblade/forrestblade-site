@@ -1,0 +1,144 @@
+---
+// HeroHeat: a local-only "cursor heatmap" for the hero.
+//
+// A faint dot grid sits behind the hero content. Dots near the pointer heat
+// up in signal green and cool back down, leaving a short decaying trail, the
+// same picture a session-replay heatmap would draw, except this one is
+// computed on a <canvas> in the visitor's browser and never sent anywhere
+// (the tiny label says so, because that IS the brand).
+//
+// Guardrails:
+// - Runs only on fine pointers with hover (no touch devices).
+// - Skipped entirely under prefers-reduced-motion.
+// - pointer-events: none, aria-hidden, zero layout impact.
+// - The rAF loop only runs while there is heat to decay; idle cost is zero.
+---
+
+<canvas
+  id="hero-heat"
+  class="pointer-events-none absolute inset-0 -z-10 h-full w-full"
+  aria-hidden="true"></canvas>
+<p
+  id="hero-heat-label"
+  hidden
+  class="pointer-events-none absolute bottom-4 right-5 z-0 font-mono text-[0.65rem] text-muted/80 md:right-8"
+  aria-hidden="true"
+>
+  heatmap: rendered locally · never sent
+</p>
+
+<script>
+  const canvas = document.getElementById("hero-heat") as HTMLCanvasElement | null;
+  const label = document.getElementById("hero-heat-label");
+  const section = canvas?.closest("section");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (canvas && section && finePointer && !reduceMotion) {
+    const ctx = canvas.getContext("2d");
+    if (ctx) {
+      label?.removeAttribute("hidden");
+
+      const GAP = 26; // px between dots
+      const RADIUS = 150; // pointer influence radius
+      const DECAY = 0.94; // per-frame cooling
+      const BASE = "rgba(43, 45, 46, 0.10)"; // ink, faint
+      // signal -> accent as heat rises
+      const SIGNAL = [137, 182, 107];
+      const ACCENT = [13, 59, 30];
+
+      interface Dot {
+        x: number;
+        y: number;
+        h: number;
+      }
+      let dots: Dot[] = [];
+      let raf = 0;
+
+      const build = () => {
+        const rect = section.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        dots = [];
+        for (let y = GAP / 2; y < rect.height; y += GAP) {
+          for (let x = GAP / 2; x < rect.width; x += GAP) {
+            dots.push({ x, y, h: 0 });
+          }
+        }
+        render();
+      };
+
+      const render = () => {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        ctx.clearRect(0, 0, w, h);
+
+        // Base grid in one batched path.
+        ctx.beginPath();
+        for (const d of dots) {
+          ctx.moveTo(d.x + 1, d.y);
+          ctx.arc(d.x, d.y, 1, 0, Math.PI * 2);
+        }
+        ctx.fillStyle = BASE;
+        ctx.fill();
+
+        // Heated dots, cooled a step each frame.
+        let hot = false;
+        for (const d of dots) {
+          if (d.h <= 0) continue;
+          d.h = d.h < 0.004 ? 0 : d.h * DECAY;
+          if (d.h === 0) continue;
+          hot = true;
+          const t = d.h * 0.6;
+          const r = Math.round(SIGNAL[0] + (ACCENT[0] - SIGNAL[0]) * t);
+          const g = Math.round(SIGNAL[1] + (ACCENT[1] - SIGNAL[1]) * t);
+          const b = Math.round(SIGNAL[2] + (ACCENT[2] - SIGNAL[2]) * t);
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, 1 + d.h * 1.6, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${(0.9 * d.h).toFixed(3)})`;
+          ctx.fill();
+        }
+        return hot;
+      };
+
+      const tick = () => {
+        raf = render() ? requestAnimationFrame(tick) : 0;
+      };
+      const wake = () => {
+        if (!raf) raf = requestAnimationFrame(tick);
+      };
+
+      const heat = (clientX: number, clientY: number, radius: number, strength: number) => {
+        const rect = canvas.getBoundingClientRect();
+        const px = clientX - rect.left;
+        const py = clientY - rect.top;
+        for (const d of dots) {
+          const dx = d.x - px;
+          const dy = d.y - py;
+          const dist = Math.hypot(dx, dy);
+          if (dist > radius) continue;
+          const falloff = (1 - dist / radius) ** 2 * strength;
+          if (falloff > d.h) d.h = falloff;
+        }
+        wake();
+      };
+
+      section.addEventListener(
+        "pointermove",
+        (e) => heat((e as PointerEvent).clientX, (e as PointerEvent).clientY, RADIUS, 0.85),
+        { passive: true },
+      );
+      // A click splashes wider and hotter, like a click-map ping.
+      section.addEventListener(
+        "pointerdown",
+        (e) => heat((e as PointerEvent).clientX, (e as PointerEvent).clientY, RADIUS * 1.6, 1),
+        { passive: true },
+      );
+
+      new ResizeObserver(() => build()).observe(section);
+      build();
+    }
+  }
+</script>
