@@ -28,10 +28,10 @@
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (canvas && section && finePointer && !reduceMotion) {
+  if (canvas && section && !reduceMotion) {
     const ctx = canvas.getContext("2d");
     if (ctx) {
-      label?.classList.remove("hidden");
+      if (finePointer) label?.classList.remove("hidden");
 
       const GAP = 26; // px between dots
       const RADIUS = 150; // pointer influence radius
@@ -124,12 +124,27 @@
         (e) => heat((e as PointerEvent).clientX, (e as PointerEvent).clientY, RADIUS, 0.85),
         { passive: true },
       );
-      // A click splashes wider and hotter, like a click-map ping.
+      // A click (or tap) splashes wider and hotter, like a click-map ping.
       section.addEventListener(
         "pointerdown",
         (e) => heat((e as PointerEvent).clientX, (e as PointerEvent).clientY, RADIUS * 1.6, 1),
         { passive: true },
       );
+      // Touch devices have no hovering cursor, so the grid breathes on its
+      // own: a soft pulse blooms somewhere every couple of seconds.
+      if (!finePointer) {
+        setInterval(() => {
+          const rect = section.getBoundingClientRect();
+          if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+          heat(
+            rect.left + Math.random() * rect.width,
+            Math.max(rect.top, 0) +
+              Math.random() * (Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0)),
+            RADIUS * 1.3,
+            0.7,
+          );
+        }, 2100);
+      }
 
       new ResizeObserver(() => build()).observe(section);
       build();

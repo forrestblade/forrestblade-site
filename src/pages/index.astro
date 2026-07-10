@@ -69,6 +69,34 @@ const stats = [
   { value: 100, suffix: "%", label: "yours at handoff: code, accounts, and the plan" },
 ];
 
+// Hero headline, pre-split to characters for the cascade reveal. The
+// second line's verb cycles (works / sells / converts / performs) after
+// the reveal settles; static under reduced motion.
+interface HeroPart {
+  t: string;
+  cls?: string;
+  id?: string;
+  off?: number;
+}
+const heroLines: { parts: HeroPart[] }[] = [
+  { parts: [{ t: "A website" }] },
+  {
+    parts: [
+      { t: "that\u00A0" },
+      { t: "works", cls: "outline-text", id: "hero-cycle" },
+      { t: "," },
+    ],
+  },
+  { parts: [{ t: "and proves it.", cls: "text-accent" }] },
+];
+heroLines.forEach((line) => {
+  let off = 0;
+  line.parts.forEach((p) => {
+    p.off = off;
+    off += p.t.length;
+  });
+});
+
 const railA = ["A website that works", "and proves it"];
 const railB = ["Five pages", "Two weeks", "Honest analytics", "No lock-in"];
 
@@ -133,23 +161,44 @@ const included = [
         </Reveal>
       </div>
       <Reveal as="h1" class="display-giant mt-5 w-full px-3 text-[clamp(2.8rem,10.6vw,11rem)] leading-[0.86] md:px-5">
-        <span class="mask-line"><span>A website</span></span>
-        <span class="mask-line"
-          ><span>that <span class="outline-text">works</span>,</span></span
-        >
-        <span class="mask-line"
-          ><span class="text-accent">and proves it.</span></span
-        >
+        {
+          heroLines.map((line, li) => (
+            <span class="mask-line">
+              <span class="chars">
+                {line.parts.map((p) => (
+                  <span class:list={[p.cls]} id={p.id}>
+                    {p.t.split("").map((ch, i) => (
+                      <span
+                        class="ch"
+                        style={`--cd:${(li * 0.1 + ((p.off ?? 0) + i) * 0.024).toFixed(3)}s`}
+                      >
+                        {ch === " " ? "\u00A0" : ch}
+                      </span>
+                    ))}
+                  </span>
+                ))}
+              </span>
+            </span>
+          ))
+        }
       </Reveal>
 
       <div class="mx-auto mt-12 w-full max-w-[var(--shell)] px-5 md:px-8">
         <div class="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end">
           <Reveal delay={280}>
             <p class="max-w-2xl text-lg text-ink/85 md:text-xl">
-              I build clean, fast websites in two weeks, then set them up so
-              you can see whether they're actually working. You get
-              <em class="not-italic text-accent"
-                >a site that does its job and shows you it's doing it.</em
+              <span class="sm:hidden"
+                >Clean, fast websites in two weeks — built so
+                <em class="not-italic text-accent"
+                  >you can see them working.</em
+                ></span
+              >
+              <span class="hidden sm:inline"
+                >I build clean, fast websites in two weeks, then set them up so
+                you can see whether they're actually working. You get
+                <em class="not-italic text-accent"
+                  >a site that does its job and shows you it's doing it.</em
+                ></span
               >
             </p>
             <div class="mt-8 flex flex-wrap items-center gap-5">
@@ -164,7 +213,7 @@ const included = [
               </a>
             </div>
           </Reveal>
-          <Reveal delay={360} class="lg:justify-self-end">
+          <Reveal delay={360} class="hidden lg:block lg:justify-self-end">
             <p class="max-w-sm border-l-2 border-accent/50 pl-4 text-sm text-muted">
               {SITE.years} years measuring websites for enterprises in
               hospitality and manufacturing. Now the same setup goes to
@@ -594,6 +643,50 @@ const included = [
     nums.forEach(run);
   }
 
+  // ---------------------------------------------------- hero word cycle ---
+  // The hero verb swaps every few seconds: letters roll out the top of the
+  // mask and the next word cascades in. Static under reduced motion.
+  const cycle = document.getElementById("hero-cycle");
+  if (cycle && !reduce) {
+    const words = ["works", "sells", "converts", "performs"];
+    let wi = 0;
+    const cascadeIn = (word: string) => {
+      cycle.innerHTML = "";
+      word.split("").forEach((ch, i) => {
+        const s = document.createElement("span");
+        s.className = "ch";
+        s.textContent = ch;
+        s.style.transition = "transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)";
+        s.style.transitionDelay = `${i * 34}ms`;
+        s.style.transform = "translateY(125%)";
+        cycle.appendChild(s);
+      });
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          cycle.querySelectorAll<HTMLElement>(".ch").forEach((s) => {
+            s.style.transform = "none";
+          });
+        }),
+      );
+    };
+    const rollOut = () => {
+      cycle.querySelectorAll<HTMLElement>(".ch").forEach((s, i) => {
+        s.style.transition = "transform 0.4s cubic-bezier(0.87, 0, 0.13, 1)";
+        s.style.transitionDelay = `${i * 22}ms`;
+        s.style.transform = "translateY(-135%)";
+      });
+    };
+    window.setTimeout(() => {
+      window.setInterval(() => {
+        rollOut();
+        window.setTimeout(() => {
+          wi = (wi + 1) % words.length;
+          cascadeIn(words[wi]);
+        }, 430);
+      }, 3600);
+    }, 2800);
+  }
+
   // --------------------------------------------------------- hero clock ---
   const clock = document.getElementById("hero-clock");
   if (clock) {
@@ -645,10 +738,13 @@ const included = [
 
   // ------------------------------------------------ scroll-linked rails ---
   // Two counter-moving lines of poster type, position tied to scroll.
+  // Scroll-linked, not autonomous: the rails move exactly as far as the
+  // visitor scrolls and stop when they stop, so they stay on under
+  // reduced-motion (which otherwise disables every self-playing animation).
   const rails = Array.from(
     document.querySelectorAll<HTMLElement>("[data-scrollline]"),
   );
-  if (rails.length && !reduce) {
+  if (rails.length) {
     const tracks = rails.map((rail) => ({
       el: rail.querySelector<HTMLElement>(".scrollline__track")!,
       speed: Number(rail.getAttribute("data-speed") || "0.4"),

@@ -549,11 +549,30 @@ body::after {
   display: block;
   will-change: transform;
 }
-.reveal-ready [data-reveal] .mask-line > span {
+.reveal-ready [data-reveal] .mask-line > span:not(.chars) {
   transform: translateY(112%);
   transition: transform 1s var(--ease-expo);
 }
-.reveal-ready [data-reveal].is-visible .mask-line > span {
+.reveal-ready [data-reveal].is-visible .mask-line > span:not(.chars) {
+  transform: none;
+}
+
+/* Character cascade: headlines built from .chars render per-letter, each
+   letter rolling up through the line mask with its own delay (--cd). */
+.ch {
+  display: inline-block;
+  will-change: transform;
+}
+.reveal-ready [data-reveal] .chars .ch {
+  opacity: 0;
+  transform: translateY(118%) rotate(5deg);
+  transition:
+    transform 0.85s var(--ease-expo),
+    opacity 0.35s linear;
+  transition-delay: var(--cd, 0s);
+}
+.reveal-ready [data-reveal].is-visible .chars .ch {
+  opacity: 1;
   transform: none;
 }
 .reveal-ready [data-reveal].is-visible .mask-line:nth-child(2) > span {
@@ -567,7 +586,8 @@ body::after {
 }
 @media (prefers-reduced-motion: reduce) {
   .reveal-ready [data-reveal],
-  .reveal-ready [data-reveal] .mask-line > span {
+  .reveal-ready [data-reveal] .mask-line > span,
+  .reveal-ready [data-reveal] .ch {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
@@ -985,11 +1005,12 @@ body::after {
 }
 
 /* --------------------------------------------------------------- grove --- */
-/* The living layer: two fixed canvases UNDER the page. "grove-ivy"
-   accumulates the generative ivy that spreads across the whole viewport as
-   the visitor explores; "grove-live" hosts fireflies, click-blooms, and
-   falling leaves. Negative z-index: text and UI always paint on top, so the
-   grove can never block reading or interaction. Decoration only. */
+/* The living layer: two fixed canvases. "grove-ivy" sits UNDER the page
+   (negative z-index: text and UI always paint on top) and accumulates the
+   generative ivy. "grove-live" hosts fireflies, click-blooms, and falling
+   leaves; it sits above the content (still below nav/banners, and
+   pointer-events: none) so tap feedback is actually visible on dense
+   mobile layouts. Decoration only; it can never block interaction. */
 .grove-canvas {
   position: fixed;
   inset: 0;
@@ -997,6 +1018,9 @@ body::after {
   height: 100%;
   pointer-events: none;
   z-index: -1;
+}
+#grove-live {
+  z-index: 30;
 }
 
 /* The rare visitor. A tiny canvas that hops over the page. */
