@@ -8,40 +8,40 @@ import { SITE } from "../lib/site";
 
 const title = "Proof · Case Study 001: This Site | Forrest Blade";
 const description =
-  "The first site I can show you is the one you're on. How forrestblade.com was built, how it's measured, and the numbers it produces, published in the open as case study 001.";
+  "The first site I can show you is the one you're on. How forrestblade.com was built and measured, published in the open as case study 001.";
 
 // The package, applied to this site. Every claim links to something checkable.
 const brief = [
   {
     h: "Five pages, hand-built",
-    b: "Home, services, this page, about, and the audit form. View source: no page builder, no template, no theme to untangle.",
+    b: "Home, services, about, the audit form, and this page. Open view-source if you're curious. There's no page builder under there.",
   },
   {
     h: "Analytics set up properly",
-    b: "GA4 through Google Tag Manager, one pipe, with a typed event spec published in full. The home page prints your own events live as you browse.",
+    b: "GA4 runs through Google Tag Manager and nothing else. The full event spec is public, and the home page prints your own events on screen while you browse.",
   },
   {
     h: "An honest cookie banner",
-    b: "Consent Mode v2, denied by default. Google's scripts are not even loaded until you accept. Decline and they never load at all.",
+    b: "Nothing loads until you accept. If you decline, Google's scripts never load at all. Every client gets this same banner.",
   },
   {
     h: "Forms that reach the owner",
-    b: "The audit form is spam-checked, delivered to the CRM and email with the lead's source attached, and backed by a fail-safe so no enquiry is ever silently lost.",
+    b: "When someone submits the audit form, it lands in my CRM and my inbox with a note about where they came from. If a delivery ever fails, the message gets saved instead of lost.",
   },
   {
     h: "Findable on Google",
-    b: "Titles, descriptions, sitemap, structured data, and per-page social cards, generated at build time. The same technical baseline every client gets.",
+    b: "All the technical groundwork search engines look for is here. It's the same baseline every client site gets.",
   },
   {
     h: "Owned outright",
-    b: "Domain, code, accounts, and the tracking plan, all in one name. The same handoff standard every client gets: nothing breaks if the builder disappears.",
+    b: "I own every piece of this site the same way clients own theirs. Nothing is rented from an agency, and nothing breaks if the person who built it walks away.",
   },
 ];
 
 // Engineering numbers that are true today and checkable by anyone.
 const engineering = [
   ["first_party_js", "~13 KB", "total JavaScript written for this site"],
-  ["fonts", "< 90 KB", "self-hosted, no third-party CDN"],
+  ["fonts", "< 90 KB", "self-hosted fonts, no CDN"],
   ["third_party_before_consent", "0", "scripts loaded before you accept*"],
   ["hosting_cost", "$0/mo", "static site on Cloudflare's free tier"],
 ];
@@ -49,8 +49,8 @@ const engineering = [
 // Funnel numbers: not fabricated, not estimated. Published when they exist.
 const pending = [
   ["visitors_30d", "unique visitors, by source"],
-  ["consent_rate", "share of visitors who accept analytics"],
-  ["cta_to_form_rate", "CTA clicks that become form starts"],
+  ["consent_rate", "how many visitors accept analytics"],
+  ["cta_to_form_rate", "clicks that turn into form starts"],
   ["audit_requests", "submitted requests (the key event)"],
 ];
 ---
@@ -70,10 +70,9 @@ const pending = [
     </Reveal>
     <Reveal delay={140}>
       <p class="mt-6 max-w-2xl text-lg text-muted">
-        I'm new as a studio, so I won't show you a wall of logos I can't back
-        up. Instead, the first case study is this site itself: built with the
-        exact package I sell, measured in the open, with the numbers published
-        here as they accrue. Everything below is checkable from your chair.
+        I don't have a wall of client logos yet. What I have is this site. It
+        was built with the same package I sell, and it measures itself in the
+        open. Everything on this page is something you can go check right now.
       </p>
     </Reveal>
   </Section>
@@ -111,8 +110,8 @@ const pending = [
           Don't take my word for any of it.
         </h2>
         <p class="mt-5 max-w-md text-muted">
-          A case study you can't verify is just an ad. This one comes with
-          three audits you can run yourself, right now, without asking me.
+          A case study you can't check is just an ad. So here are three ways
+          to check this one yourself, before you ever email me.
         </p>
       </Reveal>
       <ol class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line">
@@ -120,29 +119,30 @@ const pending = [
           <span class="font-mono text-xs text-accent">01 · two minutes</span>
           <h3 class="mt-3 text-xl font-semibold">Watch the events fire</h3>
           <p class="mt-2.5 text-muted">
-            The <a class="link-underline" href="/">home page</a> prints your own
-            dataLayer events live: queued before you consent, pushed after.
-            That panel is the analytics setup, demonstrating itself.
+            The <a class="link-underline" href="/">home page</a> prints your
+            own analytics events on screen as they happen. Before you accept
+            the cookie banner they show as queued. After, they show as pushed.
+            It's the real setup, not a mock-up.
           </p>
         </Reveal>
         <Reveal as="li" delay={80} class="card bg-paper p-7 md:p-9">
           <span class="font-mono text-xs text-accent">02 · five minutes</span>
           <h3 class="mt-3 text-xl font-semibold">Read the tracking plan</h3>
           <p class="mt-2.5 text-muted">
+            Every event this site fires is documented on
             <a class="link-underline" href="/how-this-site-is-measured"
-              >The full measurement spec</a
-            > is public: every event, every parameter, the consent approach, and
-            what is deliberately not collected. Clients get the same document for
-            their own site.
+              >the measurement page</a
+            >, along with what I deliberately don't collect. Clients get the
+            same document, written for their own site.
           </p>
         </Reveal>
         <Reveal as="li" delay={160} class="card bg-paper p-7 md:p-9">
           <span class="font-mono text-xs text-accent">03 · one minute</span>
           <h3 class="mt-3 text-xl font-semibold">Run Lighthouse on this page</h3>
           <p class="mt-2.5 text-muted">
-            Open your browser's devtools and run a Lighthouse audit right here.
-            I could quote you a score, but the audit you run yourself is the one
-            you can trust.
+            Open your browser's devtools and run Lighthouse on this page. I
+            could quote you a score here, but the audit you run yourself is
+            the one you'll actually trust.
           </p>
         </Reveal>
       </ol>
@@ -156,12 +156,12 @@ const pending = [
         section_view: the_numbers
       </p>
       <h2 class="display mt-5 text-[length:var(--text-section)] text-white">
-        The numbers, as they exist.
+        The numbers so far.
       </h2>
       <p class="mt-4 max-w-2xl text-white/70">
-        Engineering numbers are true today. Funnel numbers are published once
-        there is real data behind them, and not a day sooner. A case study
-        with invented metrics would defeat the entire point of this studio.
+        The left column is true today, and you can verify it. The right column
+        stays empty until there's real traffic behind it. I'm not going to
+        invent numbers on a page about honest measurement.
       </p>
 
       <div class="mt-10 grid gap-10 lg:grid-cols-2">
@@ -183,8 +183,8 @@ const pending = [
             }
           </ul>
           <p class="mt-4 text-xs text-white/40">
-            *The spam-check widget on the audit form is the one exception, and
-            it loads only on that page.
+            *One exception: the spam-check widget on the audit form, which
+            only loads there.
           </p>
         </div>
 
@@ -218,13 +218,13 @@ const pending = [
           case_study_002: <span class="text-muted">reserved</span>
         </p>
         <h2 class="mt-4 text-[length:var(--text-section)]">
-          The next case study on this page is a client's.
+          Case study 002 is open.
         </h2>
         <p class="mt-4 max-w-xl text-muted">
-          My first two clients get the founding price of {SITE.price} flat, and
-          in return their build gets written up here, with real numbers and a
-          testimonial, once they have watched it work. That is how this page
-          fills up: with work that can be checked, not logos.
+          My first two clients get the founding price of {SITE.price} flat.
+          In return, once the site is live and they've seen it work, their
+          build gets written up here with real numbers. If you want the
+          discount and don't mind being the case study, this is the moment.
         </p>
       </div>
       <div class="flex flex-col gap-4">
