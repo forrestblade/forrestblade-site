@@ -14,22 +14,16 @@
 // - The rAF loop only runs while there is heat to decay; idle cost is zero.
 ---
 
+<!-- The "rendered locally · never sent" disclosure label is owned by the
+     page that embeds this canvas (the hero), so it is not duplicated here. -->
 <canvas
   id="hero-heat"
   class="pointer-events-none absolute inset-0 -z-10 h-full w-full"
   aria-hidden="true"></canvas>
-<p
-  id="hero-heat-label"
-  hidden
-  class="pointer-events-none absolute bottom-4 right-5 z-0 font-mono text-[0.65rem] text-muted/80 md:right-8"
-  aria-hidden="true"
->
-  heatmap: rendered locally · never sent
-</p>
 
 <script>
   const canvas = document.getElementById("hero-heat") as HTMLCanvasElement | null;
-  const label = document.getElementById("hero-heat-label");
+  const label = document.getElementById("hero-heat-note");
   const section = canvas?.closest("section");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -37,15 +31,15 @@
   if (canvas && section && finePointer && !reduceMotion) {
     const ctx = canvas.getContext("2d");
     if (ctx) {
-      label?.removeAttribute("hidden");
+      label?.classList.remove("hidden");
 
       const GAP = 26; // px between dots
       const RADIUS = 150; // pointer influence radius
       const DECAY = 0.94; // per-frame cooling
-      const BASE = "rgba(43, 45, 46, 0.10)"; // ink, faint
-      // signal -> accent as heat rises
-      const SIGNAL = [137, 182, 107];
-      const ACCENT = [13, 59, 30];
+      const BASE = "rgba(246, 244, 239, 0.10)"; // bone, faint
+      // signal -> hot lime as heat rises
+      const SIGNAL = [52, 211, 153];
+      const ACCENT = [110, 231, 183];
 
       interface Dot {
         x: number;

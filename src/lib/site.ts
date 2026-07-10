@@ -25,7 +25,7 @@ export const SITE = {
   priceNumeric: "1000",
   // Local SEO. Based in McKinney; works remotely across the DFW metro + North TX.
   geo: { lat: 33.1976, lng: -96.6153 },
-  serviceRegion: "Dallas\u2013Fort Worth metroplex and North Texas",
+  serviceRegion: "Dallas-Fort Worth metroplex and North Texas",
   serviceAreas: [
     "McKinney",
     "Frisco",

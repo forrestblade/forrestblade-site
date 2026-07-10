@@ -6,228 +6,245 @@ import CtaButton from "../components/CtaButton.astro";
 import Reveal from "../components/Reveal.astro";
 import { SITE } from "../lib/site";
 
-const title = "Proof · Case Study 001: This Site | Forrest Blade";
+const title = "Work · Case Studies | Forrest Blade";
 const description =
-  "The first site I can show you is the one you're on. How forrestblade.com was built and measured, published in the open as case study 001.";
+  "Case studies from the studio. 001 documents this site itself: the brief, the build, the measurement setup, and the results as they come in.";
 
-// The package, applied to this site. Every claim links to something checkable.
-const brief = [
-  {
-    h: "Five pages, hand-built",
-    b: "Home, services, about, the audit form, and this page. Open view-source if you're curious. There's no page builder under there.",
-  },
-  {
-    h: "Analytics set up properly",
-    b: "GA4 runs through Google Tag Manager and nothing else. The full event spec is public, and the home page prints your own events on screen while you browse.",
-  },
-  {
-    h: "An honest cookie banner",
-    b: "Nothing loads until you accept. If you decline, Google's scripts never load at all. Every client gets this same banner.",
-  },
-  {
-    h: "Forms that reach the owner",
-    b: "When someone submits the audit form, it lands in my CRM and my inbox with a note about where they came from. If a delivery ever fails, the message gets saved instead of lost.",
-  },
-  {
-    h: "Findable on Google",
-    b: "All the technical groundwork search engines look for is here. It's the same baseline every client site gets.",
-  },
-  {
-    h: "Owned outright",
-    b: "I own every piece of this site the same way clients own theirs. Nothing is rented from an agency, and nothing breaks if the person who built it walks away.",
-  },
+// Project specification, stated like any case study.
+const spec = [
+  ["client", "Forrest Blade (studio site)"],
+  ["scope", "Five pages, analytics, forms"],
+  ["timeline", "Two weeks"],
+  ["stack", "Astro · Tailwind · Cloudflare"],
+  ["measurement", "GA4 via GTM, Consent Mode v2"],
+  ["status", "Live"],
 ];
 
-// Engineering numbers that are true today and checkable by anyone.
+// What was delivered. Factual scope list.
+const delivered = [
+  "Five pages: home, services, work, about, and the audit form",
+  "GA4 and Google Tag Manager configured with a documented event spec",
+  "Consent banner wired so no third-party script loads before acceptance",
+  "Form delivery to CRM and inbox, with failed deliveries saved",
+  "Search engine groundwork: titles, sitemap, structured data, previews",
+  "Handoff documentation, published as the measurement page",
+];
+
+// Numbers that are true today and checkable by anyone.
 const engineering = [
-  ["first_party_js", "~13 KB", "total JavaScript written for this site"],
-  ["fonts", "< 90 KB", "self-hosted fonts, no CDN"],
-  ["third_party_before_consent", "0", "scripts loaded before you accept*"],
-  ["hosting_cost", "$0/mo", "static site on Cloudflare's free tier"],
+  ["~13 KB", "first_party_js", "total JavaScript written for the site"],
+  ["< 90 KB", "fonts", "self-hosted fonts, no CDN"],
+  ["0", "third_party_before_consent", "scripts loaded before consent*"],
+  ["$0/mo", "hosting_cost", "static hosting on Cloudflare"],
 ];
 
-// Funnel numbers: not fabricated, not estimated. Published when they exist.
+// Results published when real data exists.
 const pending = [
   ["visitors_30d", "unique visitors, by source"],
-  ["consent_rate", "how many visitors accept analytics"],
+  ["consent_rate", "share of visitors who accept analytics"],
   ["cta_to_form_rate", "clicks that turn into form starts"],
   ["audit_requests", "submitted requests (the key event)"],
+];
+
+const verify = [
+  {
+    label: "The home page",
+    rest: "prints your visit's events on screen as they happen.",
+    href: "/",
+  },
+  {
+    label: "The measurement page",
+    rest: "documents the full event spec and the consent approach.",
+    href: "/how-this-site-is-measured",
+  },
+  {
+    label: "Lighthouse",
+    rest: "in your browser's devtools checks the speed and accessibility scores.",
+  },
 ];
 ---
 
 <BaseLayout title={title} description={description} ogImage="/og/proof.png">
-  <!-- Hero -->
-  <Section class="pt-12 md:pt-16">
-    <Reveal>
+  <!-- ============================================================ HEADER -->
+  <Section class="pt-8 md:pt-10">
+    <Reveal class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4">
+      <p class="meta-line">page: <b>/proof</b></p>
+      <p class="meta-line">entries: <b>001 live · 002 reserved</b></p>
+    </Reveal>
+
+    <Reveal class="mt-10 md:mt-14">
       <Eyebrow event="section_view" value="proof" />
-    </Reveal>
-    <Reveal
-      as="h1"
-      delay={80}
-      class="display mt-6 max-w-4xl text-[length:var(--text-display)]"
-    >
-      Case study 001: the site you're on.
-    </Reveal>
-    <Reveal delay={140}>
-      <p class="mt-6 max-w-2xl text-lg text-muted">
-        I don't have a wall of client logos yet. What I have is this site. It
-        was built with the same package I sell, and it measures itself in the
-        open. Everything on this page is something you can go check right now.
-      </p>
+      <h1 class="display-giant mt-6 text-[clamp(2.6rem,9vw,9rem)]">
+        <span class="mask-line"><span>Work.</span></span>
+      </h1>
     </Reveal>
   </Section>
 
-  <!-- The brief -->
-  <Section class="py-8 md:py-14">
-    <Reveal class="border-b border-line pb-6">
-      <Eyebrow event="section_view" value="the_brief" />
-      <h2 class="mt-5 text-[length:var(--text-section)]">
-        The package, applied to itself.
-      </h2>
+  <!-- ==================================================== CASE STUDY 001 -->
+  <Section class="py-10 md:py-16">
+    <!-- Entry header -->
+    <Reveal class="flex flex-wrap items-baseline justify-between gap-4 border-b border-line pb-4">
+      <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent">
+        case_study_001
+      </p>
+      <p class="font-mono text-xs text-signal">status: live</p>
     </Reveal>
-    <div class="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2">
+
+    <Reveal class="mt-8">
+      <h2 class="display text-[clamp(2rem,5vw,4.5rem)]">forrestblade.com</h2>
+    </Reveal>
+
+    <!-- Spec table -->
+    <Reveal delay={100} class="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
       {
-        brief.map((item, i) => (
-          <Reveal as="div" delay={(i % 2) * 60} class="card bg-paper p-7 md:p-9">
-            <div class="flex items-baseline justify-between">
-              <span class="index-num text-2xl">0{i + 1}</span>
-              <span class="h-2 w-2 rounded-full bg-signal" aria-hidden="true" />
-            </div>
-            <h3 class="mt-5 text-xl font-semibold">{item.h}</h3>
-            <p class="mt-2.5 text-muted">{item.b}</p>
-          </Reveal>
+        spec.map(([k, v]) => (
+          <div class="bg-paper p-5">
+            <p class="font-mono text-[0.65rem] uppercase tracking-[0.08em] text-muted">
+              {k}
+            </p>
+            <p class="mt-1.5 font-medium">{v}</p>
+          </div>
         ))
       }
-    </div>
-  </Section>
+    </Reveal>
 
-  <!-- Check it yourself -->
-  <Section class="py-8 md:py-14">
-    <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-      <Reveal class="lg:sticky lg:top-28 lg:self-start">
-        <Eyebrow event="section_view" value="check_it_yourself" />
-        <h2 class="mt-5 text-[length:var(--text-section)]">
-          Don't take my word for any of it.
-        </h2>
-        <p class="mt-5 max-w-md text-muted">
-          A case study you can't check is just an ad. So here are three ways
-          to check this one yourself, before you ever email me.
+    <!-- 01 Brief -->
+    <div class="mt-14 grid gap-6 border-t border-line pt-8 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10">
+      <Reveal>
+        <p class="font-mono text-xs text-accent/70">01</p>
+        <h3 class="mt-1 text-lg font-semibold">Brief</h3>
+      </Reveal>
+      <Reveal delay={80} class="max-w-2xl text-muted">
+        <p>
+          The studio needed a marketing site with two jobs: explain the offer
+          in plain language, and demonstrate the measurement setup that comes
+          with every build. Since there was no client work to show yet, the
+          site itself had to carry the demonstration.
         </p>
       </Reveal>
-      <ol class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line">
-        <Reveal as="li" class="card bg-paper p-7 md:p-9">
-          <span class="font-mono text-xs text-accent">01 · two minutes</span>
-          <h3 class="mt-3 text-xl font-semibold">Watch the events fire</h3>
-          <p class="mt-2.5 text-muted">
-            The <a class="link-underline" href="/">home page</a> prints your
-            own analytics events on screen as they happen. Before you accept
-            the cookie banner they show as queued. After, they show as pushed.
-            It's the real setup, not a mock-up.
-          </p>
-        </Reveal>
-        <Reveal as="li" delay={80} class="card bg-paper p-7 md:p-9">
-          <span class="font-mono text-xs text-accent">02 · five minutes</span>
-          <h3 class="mt-3 text-xl font-semibold">Read the tracking plan</h3>
-          <p class="mt-2.5 text-muted">
-            Every event this site fires is documented on
-            <a class="link-underline" href="/how-this-site-is-measured"
-              >the measurement page</a
-            >, along with what I deliberately don't collect. Clients get the
-            same document, written for their own site.
-          </p>
-        </Reveal>
-        <Reveal as="li" delay={160} class="card bg-paper p-7 md:p-9">
-          <span class="font-mono text-xs text-accent">03 · one minute</span>
-          <h3 class="mt-3 text-xl font-semibold">Run Lighthouse on this page</h3>
-          <p class="mt-2.5 text-muted">
-            Open your browser's devtools and run Lighthouse on this page. I
-            could quote you a score here, but the audit you run yourself is
-            the one you'll actually trust.
-          </p>
-        </Reveal>
-      </ol>
+    </div>
+
+    <!-- 02 Build -->
+    <div class="mt-10 grid gap-6 border-t border-line pt-8 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10">
+      <Reveal>
+        <p class="font-mono text-xs text-accent/70">02</p>
+        <h3 class="mt-1 text-lg font-semibold">Build</h3>
+      </Reveal>
+      <Reveal delay={80} class="max-w-2xl">
+        <ul class="grid gap-3">
+          {
+            delivered.map((item) => (
+              <li class="flex items-start gap-3 text-muted">
+                <span
+                  class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-signal"
+                  aria-hidden="true"
+                />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+      </Reveal>
+    </div>
+
+    <!-- 03 Measurement -->
+    <div class="mt-10 grid gap-6 border-t border-line pt-8 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10">
+      <Reveal>
+        <p class="font-mono text-xs text-accent/70">03</p>
+        <h3 class="mt-1 text-lg font-semibold">Measurement</h3>
+      </Reveal>
+      <div>
+        <div class="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          {
+            engineering.map(([v, k, note], i) => (
+              <Reveal delay={i * 60} class="bg-paper p-5">
+                <p class="font-mono text-[0.65rem] uppercase tracking-[0.08em] text-muted">
+                  {k}
+                </p>
+                <p class="display mt-2 text-3xl">{v}</p>
+                <p class="mt-2 text-xs text-muted">{note}</p>
+              </Reveal>
+            ))
+          }
+        </div>
+        <p class="mt-3 text-xs text-muted">
+          *One exception: the spam-check widget on the audit form, which only
+          loads there.
+        </p>
+        <ul class="mt-6 grid max-w-2xl gap-2.5">
+          {
+            verify.map((item) => (
+              <li class="flex items-start gap-3 text-sm text-muted">
+                <span class="mt-0.5 font-mono text-xs text-accent" aria-hidden="true">
+                  →
+                </span>
+                <span>
+                  {item.href ? (
+                    <a class="link-underline" href={item.href}>
+                      {item.label}
+                    </a>
+                  ) : (
+                    item.label
+                  )}{" "}
+                  {item.rest}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <!-- 04 Results -->
+    <div class="mt-10 grid gap-6 border-t border-line pt-8 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10">
+      <Reveal>
+        <p class="font-mono text-xs text-accent/70" data-section-view="the_numbers">04</p>
+        <h3 class="mt-1 text-lg font-semibold">Results</h3>
+      </Reveal>
+      <Reveal delay={80} class="max-w-2xl">
+        <p class="text-muted">
+          The site is newly live, and these figures are being collected now.
+          They will be published here once there is enough traffic for them to
+          mean something.
+        </p>
+        <ul class="mt-6 grid gap-4 font-mono text-sm">
+          {
+            pending.map(([k, note]) => (
+              <li class="border-b border-line pb-4">
+                <div class="flex items-baseline justify-between gap-4">
+                  <span class="text-ink/80">{k}</span>
+                  <span class="shrink-0 text-[#e0b341]">collecting</span>
+                </div>
+                <p class="mt-1 font-sans text-sm text-muted">{note}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </Reveal>
     </div>
   </Section>
 
-  <!-- The numbers -->
-  <Section class="py-8 md:py-14">
-    <Reveal class="overflow-hidden rounded-3xl bg-console p-8 text-white md:p-14">
-      <p class="font-mono text-xs text-signal" data-section-view="the_numbers">
-        section_view: the_numbers
+  <!-- ==================================================== CASE STUDY 002 -->
+  <Section class="py-10 md:py-16">
+    <Reveal class="flex flex-wrap items-baseline justify-between gap-4 border-b border-line pb-4">
+      <p class="font-mono text-xs uppercase tracking-[0.08em] text-muted" data-section-view="case_study_002">
+        case_study_002
       </p>
-      <h2 class="display mt-5 text-[length:var(--text-section)] text-white">
-        The numbers so far.
-      </h2>
-      <p class="mt-4 max-w-2xl text-white/70">
-        The left column is true today, and you can verify it. The right column
-        stays empty until there's real traffic behind it. I'm not going to
-        invent numbers on a page about honest measurement.
-      </p>
-
-      <div class="mt-10 grid gap-10 lg:grid-cols-2">
-        <div>
-          <p class="font-mono text-xs text-white/50">measured_now</p>
-          <ul class="mt-4 grid gap-4">
-            {
-              engineering.map(([k, v, note]) => (
-                <li class="flex items-baseline justify-between gap-4 border-b border-white/12 pb-4">
-                  <div class="min-w-0">
-                    <span class="font-mono text-xs text-white/60">{k}</span>
-                    <p class="mt-1 text-sm text-white/50">{note}</p>
-                  </div>
-                  <span class="display shrink-0 text-2xl text-signal md:text-3xl">
-                    {v}
-                  </span>
-                </li>
-              ))
-            }
-          </ul>
-          <p class="mt-4 text-xs text-white/40">
-            *One exception: the spam-check widget on the audit form, which
-            only loads there.
-          </p>
-        </div>
-
-        <div>
-          <p class="font-mono text-xs text-white/50">publishing_when_real</p>
-          <ul class="mt-4 grid gap-4 font-mono text-sm">
-            {
-              pending.map(([k, note]) => (
-                <li class="border-b border-white/12 pb-4">
-                  <div class="flex items-baseline justify-between gap-4">
-                    <span class="text-white/80">{k}</span>
-                    <span class="shrink-0 text-[#e0b341]">
-                      queued: awaiting live data
-                    </span>
-                  </div>
-                  <p class="mt-1 font-sans text-sm text-white/50">{note}</p>
-                </li>
-              ))
-            }
-          </ul>
-        </div>
-      </div>
+      <p class="font-mono text-xs text-[#e0b341]">status: reserved</p>
     </Reveal>
-  </Section>
 
-  <!-- Case study 002 -->
-  <Section class="py-8 md:py-14">
-    <Reveal class="grid gap-8 rounded-2xl border border-line bg-paper p-8 md:grid-cols-[1fr_auto] md:items-center md:p-12">
-      <div>
-        <p class="font-mono text-xs text-accent" data-section-view="case_study_002">
-          case_study_002: <span class="text-muted">reserved</span>
-        </p>
-        <h2 class="mt-4 text-[length:var(--text-section)]">
-          Case study 002 is open.
+    <div class="mt-8 grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+      <Reveal>
+        <h2 class="display text-[clamp(1.8rem,4vw,3.5rem)] text-muted">
+          Reserved for a founding client.
         </h2>
         <p class="mt-4 max-w-xl text-muted">
-          My first two clients get the founding price of {SITE.price} flat.
-          In return, once the site is live and they've seen it work, their
-          build gets written up here with real numbers. If you want the
-          discount and don't mind being the case study, this is the moment.
+          The founding price of {SITE.price} applies to the studio's first
+          two builds. Each one is documented here once it is live, in this
+          same format, with real numbers.
         </p>
-      </div>
-      <div class="flex flex-col gap-4">
+      </Reveal>
+      <Reveal delay={100} class="flex flex-col gap-4">
         <CtaButton ctaId="proof_audit" ctaLocation="proof" />
         <a
           href="/services"
@@ -237,7 +254,7 @@ const pending = [
         >
           See the full package
         </a>
-      </div>
-    </Reveal>
+      </Reveal>
+    </div>
   </Section>
 </BaseLayout>

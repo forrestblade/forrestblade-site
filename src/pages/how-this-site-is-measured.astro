@@ -15,127 +15,148 @@ const description =
 const tools = [
   {
     name: "Google Tag Manager",
-    role: "The single tag pipe. It is not even loaded until you accept the banner; after that, every tag on this site runs through GTM and nothing else.",
+    role: "The single tag pipe. It is not loaded until the banner is accepted; after that, every tag on this site runs through GTM and nothing else.",
   },
   {
     name: "Google Analytics 4",
-    role: "Traffic and events, configured inside GTM, never hardcoded in the site. Only loads after you accept, under Consent Mode v2.",
+    role: "Traffic and events, configured inside GTM rather than hardcoded in the site. Loads only after acceptance, under Consent Mode v2.",
   },
   {
     name: "Microsoft Clarity",
-    role: "Heatmaps and session replay for improving the pages. Also gated behind consent. Nothing records until you accept.",
+    role: "Heatmaps and session replay, used to improve the pages. Also gated behind consent. Nothing records before acceptance.",
   },
   {
     name: "HubSpot",
-    role: "The CRM. Only receives what you type into the audit form, plus a note of the page and source that brought you, and only when you submit. Not used for passive tracking.",
+    role: "The CRM. It receives what is typed into the audit form, plus a note of the page and source behind the visit, and only on submission. It is not used for passive tracking.",
   },
 ];
 ---
 
 <BaseLayout title={title} description={description} ogImage="/og/measured.png">
-  <Section width="narrow" class="pt-12 md:pt-16">
-    <Reveal>
-      <p class="font-mono text-sm text-accent">
-        You never have to read this. But here it is anyway.
-      </p>
+  <!-- ============================================================ HEADER -->
+  <Section class="pt-8 md:pt-10">
+    <Reveal class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4">
+      <p class="meta-line">document: <b>tracking_plan</b></p>
+      <p class="meta-line">applies_to: <b>{SITE.domain}</b></p>
+      <p class="meta-line">status: <b>public</b></p>
     </Reveal>
-    <Reveal as="h1" delay={80} class="display mt-5 text-[length:var(--text-display)]">
-      How this site is measured
-    </Reveal>
-    <Reveal delay={140}>
-      <p class="mt-6 text-lg text-muted">
-        This is the full list of what this site measures and how it treats your
-        privacy, published in the open. Every client gets a plain-English version
-        of this, so you always know exactly what your website does and doesn't
-        do. If a site is going to show its work, it should show all of it.
-      </p>
-    </Reveal>
-  </Section>
 
-  <Section width="narrow" class="py-8">
-    <Reveal>
+    <Reveal class="mt-10 md:mt-14">
       <Eyebrow event="section_view" value="event_spec" />
-      <h2 class="mt-4 text-[length:var(--text-section)]">The event spec</h2>
-      <p class="mt-4 text-muted">
-        Every event fired on this site, what triggers it, the parameters it
-        carries, and the GA4 event it maps to. The console panel on the home
-        page prints these live as you browse.
+      <h1 class="display-giant mt-6 text-[clamp(2.4rem,7.5vw,7.5rem)]">
+        <span class="mask-line"><span>How this site</span></span>
+        <span class="mask-line"
+          ><span>is <span class="text-accent">measured.</span></span></span
+        >
+      </h1>
+    </Reveal>
+    <Reveal delay={200}>
+      <p class="mt-8 max-w-2xl text-lg text-muted">
+        The full list of what this site measures and how it treats privacy,
+        published in the open. Every client gets a plain-English version of
+        this document for their own site.
       </p>
     </Reveal>
-    <Reveal delay={80} class="mt-8 rounded-2xl border border-line bg-white/40 p-4 md:p-6">
-      <EventTable />
-    </Reveal>
-    <p class="mt-4 font-mono text-xs text-muted">
-      form_submit maps to <b class="text-accent">generate_lead</b>, marked as a
-      key event in GA4.
-    </p>
   </Section>
 
-  <Section width="narrow" class="py-8">
-    <Reveal>
-      <Eyebrow event="section_view" value="consent" />
-      <h2 class="mt-4 text-[length:var(--text-section)]">
-        The consent approach, in plain language
-      </h2>
-      <div class="prose mt-4">
-        <p>
-          Before you choose anything, nothing is sent, because nothing is
-          loaded. Consent Mode v2 defaults every storage type to denied, and
-          Google Tag Manager itself is not injected until you accept. Decline
-          and Google's scripts never load at all, not even for anonymous
-          pings.
-        </p>
-        <p>
-          You get a small banner, not a wall you have to fight through. Two
-          buttons, Accept and Decline, both real. If you accept, consent
-          updates to granted, GTM loads, and analytics starts. Accepting only
-          ever grants analytics: the advertising signals stay denied
-          permanently, because this site runs no ad pixels. If you decline, it
-          all stays off and the site works exactly the same. Your choice is
-          stored in a first-party cookie for twelve months so you are not
-          asked again.
-        </p>
-        <p>
-          The console panel on the home page shows this honestly. Before you
-          accept, events read <code>queued: consent pending</code>. After you
-          accept, they read <code>pushed</code>. Nothing is hidden and nothing
-          fires early.
+  <!-- ========================================================== 01 EVENTS -->
+  <Section class="py-10 md:py-16">
+    <div class="grid gap-6 border-t border-line pt-8 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10">
+      <Reveal>
+        <p class="font-mono text-xs text-accent/70">01</p>
+        <h2 class="mt-1 text-lg font-semibold">The event spec</h2>
+      </Reveal>
+      <div class="min-w-0">
+        <Reveal class="max-w-2xl text-muted">
+          <p>
+            Every event fired on this site, what triggers it, the parameters
+            it carries, and the GA4 event it maps to. The console panel on the
+            home page prints these live during a visit.
+          </p>
+        </Reveal>
+        <Reveal delay={80} class="mt-6 border border-line bg-white/[0.03] p-4 md:p-6">
+          <EventTable />
+        </Reveal>
+        <p class="mt-4 font-mono text-xs text-muted">
+          form_submit maps to <b class="text-accent">generate_lead</b>, marked
+          as a key event in GA4.
         </p>
       </div>
-    </Reveal>
-  </Section>
-
-  <Section width="narrow" class="py-8">
-    <Reveal>
-      <Eyebrow event="section_view" value="tools" />
-      <h2 class="mt-4 text-[length:var(--text-section)]">The tools</h2>
-    </Reveal>
-    <div class="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
-      {
-        tools.map((t, i) => (
-          <Reveal as="div" delay={(i % 2) * 60} class="card bg-paper p-6">
-            <p class="font-mono text-sm font-medium text-accent">{t.name}</p>
-            <p class="mt-2 text-sm text-muted">{t.role}</p>
-          </Reveal>
-        ))
-      }
     </div>
   </Section>
 
-  <Section width="narrow" class="py-8">
-    <Reveal>
-      <Eyebrow event="section_view" value="not_collected" />
-      <h2 class="mt-4 text-[length:var(--text-section)]">What is not collected</h2>
-      <ul class="prose mt-4">
-        {NOT_COLLECTED.map((line) => <li>{line}</li>)}
-      </ul>
-      <p class="mt-6 text-sm text-muted">
-        Questions about any of this go to
-        <a class="link-underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.
-      </p>
-      <div class="mt-8">
-        <CtaButton ctaId="measured_audit" ctaLocation="measured" />
+  <!-- ========================================================= 02 CONSENT -->
+  <Section class="py-4 md:py-6">
+    <div class="grid gap-6 border-t border-line pt-8 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10">
+      <Reveal>
+        <p class="font-mono text-xs text-accent/70" data-section-view="consent">02</p>
+        <h2 class="mt-1 text-lg font-semibold">Consent</h2>
+      </Reveal>
+      <Reveal delay={80} class="prose min-w-0">
+        <p>
+          Before a choice is made, nothing is sent, because nothing is loaded.
+          Consent Mode v2 defaults every storage type to denied, and Google
+          Tag Manager itself is not injected until the banner is accepted. A
+          decline means Google's scripts never load at all, not even for
+          anonymous pings.
+        </p>
+        <p>
+          The banner is small, not a wall. There are two buttons, accept and
+          decline, and both are real choices. Acceptance only ever grants
+          analytics, because this site runs no ad pixels and the advertising
+          signals stay denied permanently. A decline changes nothing about how
+          the site works. The choice is stored in a first-party cookie for
+          twelve months.
+        </p>
+        <p>
+          The console panel on the home page shows this honestly. Before
+          acceptance, events read <code>queued: consent pending</code>. After,
+          they read <code>pushed</code>. Nothing is hidden and nothing fires
+          early.
+        </p>
+      </Reveal>
+    </div>
+  </Section>
+
+  <!-- =========================================================== 03 TOOLS -->
+  <Section class="py-10 md:py-16">
+    <div class="grid gap-6 border-t border-line pt-8 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10">
+      <Reveal>
+        <p class="font-mono text-xs text-accent/70" data-section-view="tools">03</p>
+        <h2 class="mt-1 text-lg font-semibold">The tools</h2>
+      </Reveal>
+      <div class="grid gap-px border border-line bg-line sm:grid-cols-2">
+        {
+          tools.map((t, i) => (
+            <Reveal as="div" delay={(i % 2) * 60} class="bg-paper p-6">
+              <p class="font-mono text-sm font-medium text-accent">{t.name}</p>
+              <p class="mt-2 text-sm text-muted">{t.role}</p>
+            </Reveal>
+          ))
+        }
       </div>
-    </Reveal>
+    </div>
+  </Section>
+
+  <!-- =================================================== 04 NOT COLLECTED -->
+  <Section class="pb-16 pt-4 md:pb-24 md:pt-6">
+    <div class="grid gap-6 border-t border-line pt-8 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10">
+      <Reveal>
+        <p class="font-mono text-xs text-accent/70" data-section-view="not_collected">04</p>
+        <h2 class="mt-1 text-lg font-semibold">Not collected</h2>
+      </Reveal>
+      <Reveal delay={80} class="min-w-0">
+        <ul class="prose">
+          {NOT_COLLECTED.map((line) => <li>{line}</li>)}
+        </ul>
+        <p class="mt-6 text-sm text-muted">
+          Questions about any of this go to
+          <a class="link-underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        </p>
+        <div class="mt-8">
+          <CtaButton ctaId="measured_audit" ctaLocation="measured" />
+        </div>
+      </Reveal>
+    </div>
   </Section>
 </BaseLayout>

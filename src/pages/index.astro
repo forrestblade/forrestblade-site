@@ -5,7 +5,6 @@ import Eyebrow from "../components/Eyebrow.astro";
 import CtaButton from "../components/CtaButton.astro";
 import ConsoleMotif from "../components/ConsoleMotif.astro";
 import HeroHeat from "../components/HeroHeat.astro";
-import Marquee from "../components/Marquee.astro";
 import Reveal from "../components/Reveal.astro";
 import { Image } from "astro:assets";
 import bakery from "../assets/photos/bakery.jpg";
@@ -18,21 +17,26 @@ const title =
 const description =
   "Web design and marketing studio in McKinney, TX, serving Dallas, Fort Worth and the DFW metroplex. Clean five-page websites built in two weeks, with analytics set up so you can actually see them working.";
 
+const manifesto =
+  "You paid for a website. Do you know what it did for you last week? Most owners don't, because most sites are built to be looked at, not to report back. I build sites that answer that question every day, with real numbers.";
+// Words rendered in accent green once lit.
+const accentWords = new Set(["numbers.", "report"]);
+
 const failures = [
   {
     key: "cant_tell_its_working",
     title: "You can't tell if it's working.",
-    body: "Your website is up, it looks fine, and that's about all you know. Is anyone finding it? Calling? Buying? You have no idea, so you can't tell if it's earning its keep or just sitting there looking pretty.",
+    body: "Your website is up and it looks fine, but that's about all you know. You can't see how many people find it or whether any of them become customers, so you can't tell if it's helping your business at all.",
   },
   {
     key: "lost_enquiries",
-    title: "People try to reach you, and it vanishes.",
-    body: "Someone fills in your contact form and it disappears into a spam folder or a broken inbox rule. You never see it, you never reply, and you never even find out you lost the customer.",
+    title: "People try to reach you and the message vanishes.",
+    body: "Someone fills in your contact form and the message lands in a spam folder or gets lost in your inbox. You never see it, so you never reply, and the customer moves on to another business.",
   },
   {
     key: "wasted_ad_spend",
     title: "You're spending on ads with no idea what works.",
-    body: "You boost a post or run an ad, a few people come in, but you can't tell which effort actually brought them. So you set your budget on a gut feeling instead of on what really happened.",
+    body: "You boost a post or run an ad and a few people come in, but you can't tell which effort brought them. So you set next month's budget on a guess instead of on real information.",
   },
 ];
 
@@ -41,19 +45,19 @@ const steps = [
     n: "01",
     key: "audit",
     title: "Audit",
-    body: "First I look at what you already have (or what you need) and where things are leaking. You get a plan in plain words before I write a line of code, not a spreadsheet with forty tabs.",
+    body: "First I look at what you already have, or what you need, and where things are leaking. You get a clear plan in plain words before I write any code.",
   },
   {
     n: "02",
     key: "build",
     title: "Build",
-    body: "I design and build your five pages and wire everything up as I go: the measuring, the honest cookie banner, the contact forms, the Google basics. It is all part of the build, not bolted on at the end.",
+    body: "I design and build your five pages and wire up the measurement as I go. Everything the site needs to work and to be found is part of the same build.",
   },
   {
     n: "03",
     key: "handoff",
     title: "Handoff",
-    body: "You get the site, the accounts, and a plain-English guide to all of it, in your name. If we never talk again, nothing breaks and nothing is tied to me. Need changes later? Scoped and priced up front, usually days, not weeks.",
+    body: "You get the site and all the accounts in your name, plus a plain-English guide to how everything works. Nothing depends on me after handoff, and if you need changes later, I scope and price them up front.",
   },
 ];
 
@@ -64,17 +68,8 @@ const stats = [
   { value: 100, suffix: "%", label: "yours at handoff: code, accounts, and the plan" },
 ];
 
-const ticker = [
-  "a website that works",
-  "know where your customers come from",
-  "contact forms that actually reach you",
-  "found on Google",
-  "an honest cookie banner",
-  "see what's working, drop what isn't",
-  "no lock-in, it's all yours",
-  "built in two weeks",
-  "and the proof that it works",
-];
+const railA = ["A website that works", "and proves it"];
+const railB = ["Five pages", "Two weeks", "Honest analytics", "No lock-in"];
 
 const plates = [
   {
@@ -98,80 +93,211 @@ const plates = [
 ];
 
 const included = [
-  ["A real website, built for you", "Five pages, designed around your business, not dragged out of a template you'd fight later."],
-  ["You'll know if it's working", "See who visits and what they do, set up properly so the numbers are actually true."],
-  ["An honest cookie banner", "A simple Accept or Decline that keeps you on the right side of privacy rules. No nagging pop-ups."],
-  ["Contact forms that reach you", "When someone gets in touch it lands where you'll see it. Spam blocked, nothing lost."],
-  ["Findable on Google", "The basic setup search engines look for, so people can actually find you. No ranking promises."],
-  ["It's all yours, in plain English", "A short guide to everything the site does. Hand it to anyone. No lock-in."],
+  ["A real website, built for you", "Five pages designed around your business instead of a template you would have to fight later."],
+  ["You'll know if it's working", "See who visits and what they do, with tracking set up properly so the numbers are accurate."],
+  ["An honest cookie banner", "A simple accept or decline choice that keeps you on the right side of privacy rules."],
+  ["Contact forms that reach you", "When someone gets in touch, the message lands where you'll see it, with spam filtered out."],
+  ["Findable on Google", "The technical setup search engines look for, so people can find you. I don't promise rankings."],
+  ["It's all yours, in plain English", "A short guide explains everything the site does, so anyone can take it over later."],
 ];
 ---
 
 <BaseLayout title={title} description={description} ogImage="/og/home.png">
   <!-- ============================================================ HERO -->
-  <Section id="hero" class="relative isolate pt-10 md:pt-14">
+  <!-- Full-bleed poster. Type is sized to the viewport, not the shell. -->
+  <section
+    id="hero"
+    class="relative isolate flex min-h-[calc(100svh-3.75rem)] flex-col overflow-hidden"
+  >
     <HeroHeat />
-    <Reveal>
-      <Eyebrow event="section_view" value="the_offer" />
-    </Reveal>
-    <Reveal as="h1" delay={80} class="display mt-6 text-[length:var(--text-hero)]">
-      A website that works, and <span class="hl">proves it</span>.
-    </Reveal>
+    <!-- Cursor crosshair inspector (fine pointers only, local, honest). -->
+    <span class="crosshair-x" id="ch-x" aria-hidden="true"></span>
+    <span class="crosshair-y" id="ch-y" aria-hidden="true"></span>
+    <span class="crosshair-chip" id="ch-chip" aria-hidden="true"></span>
 
-    <div class="mt-12 grid grid-cols-1 items-start gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-16">
-      <Reveal delay={120} class="min-w-0">
-        <p class="max-w-xl text-lg text-ink/80 md:text-xl">
-          I build clean, fast websites in two weeks, then set them up so you can
-          see whether they're actually working: real visitors, real enquiries,
-          real customers. Whether you run a local shop or a marketing team, you
-          get a site that does its job and shows you it's doing it.
+    <div class="mx-auto w-full max-w-[var(--shell)] px-5 md:px-8">
+      <Reveal class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4 pt-8">
+        <p class="meta-line">33.1976°N / 96.6153°W · McKinney, TX</p>
+        <p class="meta-line hidden sm:block">
+          local_time: <b><span id="hero-clock">--:--:--</span> CT</b>
         </p>
-        <div class="mt-8 flex flex-wrap items-center gap-4">
-          <CtaButton ctaId="hero_audit" ctaLocation="hero" />
-          <a
-            href="/services"
-            class="link-underline text-sm font-medium"
-            data-cta-id="hero_services"
-            data-cta-location="hero"
-          >
-            See what is included
-          </a>
-        </div>
-        <p class="mt-9 max-w-xl border-l-2 border-accent/40 pl-4 text-sm text-muted">
-          {SITE.years} years building and measuring websites for large companies
-          in hospitality and manufacturing. Now I bring that same setup to small
-          businesses across McKinney and Dallas–Fort Worth, the kind of thing
-          that used to cost enterprises a fortune.
-        </p>
-      </Reveal>
-
-      <Reveal delay={180} class="min-w-0 lg:pt-2">
-        <ConsoleMotif />
+        <p class="meta-line">status: <b>measuring</b></p>
       </Reveal>
     </div>
-  </Section>
 
-  <!-- Ticker -->
-  <div class="border-y border-line py-4">
-    <Marquee items={ticker} />
+    <div class="flex flex-1 flex-col justify-center py-10">
+      <div class="mx-auto w-full max-w-[var(--shell)] px-5 md:px-8">
+        <Reveal>
+          <Eyebrow event="section_view" value="the_offer" />
+        </Reveal>
+      </div>
+      <Reveal as="h1" class="display-giant mt-5 w-full px-3 text-[clamp(2.8rem,10.6vw,11rem)] leading-[0.86] md:px-5">
+        <span class="mask-line"><span>A website</span></span>
+        <span class="mask-line"
+          ><span>that <span class="outline-text">works</span>,</span></span
+        >
+        <span class="mask-line"
+          ><span class="text-accent">and proves it.</span></span
+        >
+      </Reveal>
+
+      <div class="mx-auto mt-12 w-full max-w-[var(--shell)] px-5 md:px-8">
+        <div class="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end">
+          <Reveal delay={280}>
+            <p class="max-w-2xl text-lg text-ink/85 md:text-xl">
+              I build clean, fast websites in two weeks, then set them up so
+              you can see whether they're actually working. You get
+              <em class="not-italic text-accent"
+                >a site that does its job and shows you it's doing it.</em
+              >
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-5">
+              <CtaButton ctaId="hero_audit" ctaLocation="hero" />
+              <a
+                href="/services"
+                class="link-underline font-mono text-xs font-medium uppercase tracking-[0.08em]"
+                data-cta-id="hero_services"
+                data-cta-location="hero"
+              >
+                See what is included
+              </a>
+            </div>
+          </Reveal>
+          <Reveal delay={360} class="lg:justify-self-end">
+            <p class="max-w-sm border-l-2 border-accent/50 pl-4 text-sm text-muted">
+              {SITE.years} years measuring websites for enterprises in
+              hospitality and manufacturing. Now the same setup goes to
+              businesses across McKinney and Dallas-Fort Worth.
+            </p>
+          </Reveal>
+        </div>
+      </div>
+    </div>
+
+    <p
+      id="hero-heat-note"
+      class="pointer-events-none absolute bottom-3 right-4 z-0 hidden font-mono text-[0.62rem] uppercase tracking-[0.08em] text-muted/70"
+      aria-hidden="true"
+    >
+      cursor telemetry: rendered locally · never sent
+    </p>
+  </section>
+
+  <!-- ============================================= SCROLL-LINKED RAILS -->
+  <div class="border-y border-line py-8 md:py-10" aria-hidden="true">
+    <div class="scrollline" data-scrollline data-speed="0.45">
+      <div class="scrollline__track">
+        {
+          [0, 1].map(() =>
+            railA.map((item, i) => (
+              <>
+                <span
+                  class:list={[
+                    "scrollline__item",
+                    i % 2 === 1 && "scrollline__item--green",
+                  ]}
+                >
+                  {item}
+                </span>
+                <span class="scrollline__sep">◆</span>
+              </>
+            )),
+          )
+        }
+      </div>
+    </div>
+    <div class="scrollline mt-4" data-scrollline data-speed="-0.3">
+      <div class="scrollline__track">
+        {
+          [0, 1].map(() =>
+            railB.map((item, i) => (
+              <>
+                <span
+                  class:list={[
+                    "scrollline__item",
+                    i % 2 === 0 && "scrollline__item--outline",
+                  ]}
+                >
+                  {item}
+                </span>
+                <span class="scrollline__sep">◆</span>
+              </>
+            )),
+          )
+        }
+      </div>
+    </div>
   </div>
 
+  <!-- ======================================================== MANIFESTO -->
+  <!-- Cream editorial band: manifesto and the stat row. -->
+  <div class="theme-paper">
+  <Section id="manifesto" class="py-20 md:py-32">
+    <Eyebrow event="section_view" value="the_point" />
+    <p
+      class="manifesto display mt-8 max-w-5xl text-[clamp(1.7rem,3.6vw,3.3rem)] leading-[1.12]"
+      data-manifesto
+    >
+      {
+        manifesto.split(" ").map((word) => (
+          <>
+            <span class:list={["w", accentWords.has(word) && "w-accent"]}>
+              {word}
+            </span>{" "}
+          </>
+        ))
+      }
+    </p>
+  </Section>
+
   <!-- =================================================== STAT TELEMETRY -->
-  <Section class="py-14 md:py-20">
-    <div class="grid grid-cols-1 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+  <Section class="pb-16 pt-0 md:pb-28 md:pt-0">
+    <div class="grid grid-cols-1 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
       {
         stats.map((s, i) => (
-          <Reveal
-            delay={i * 80}
-            class="border-t-2 border-accent pt-4 sm:pr-6"
-          >
-            <p class="display text-5xl md:text-6xl" data-count={String(s.value)}>
+          <Reveal delay={i * 80} class="border-t border-line pt-5 sm:pr-8">
+            <p class="font-mono text-[0.65rem] uppercase tracking-[0.08em] text-accent/70">
+              /{String(i + 1).padStart(2, "0")}
+            </p>
+            <p
+              class="display mt-3 text-[clamp(4rem,8vw,7.5rem)]"
+              data-count={String(s.value)}
+            >
               {s.value}{s.suffix}
             </p>
-            <p class="mt-3 max-w-[16ch] text-sm text-muted">{s.label}</p>
+            <p class="mt-4 max-w-[18ch] text-sm text-muted">{s.label}</p>
           </Reveal>
         ))
       }
+    </div>
+  </Section>
+  </div>
+
+  <!-- ==================================================== LIVE TELEMETRY -->
+  <Section id="telemetry" class="py-12 md:py-20">
+    <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <Reveal class="lg:sticky lg:top-28 lg:self-start">
+        <Eyebrow event="section_view" value="live_proof" />
+        <h2 class="display mt-6 text-[length:var(--text-section)]">
+          This site measures itself in the open.
+        </h2>
+        <p class="mt-6 max-w-md text-muted">
+          The panel on the right prints your visit's events as they happen.
+          Until you accept the cookie banner, they stay queued and nothing
+          leaves your browser. Every client site gets this same setup.
+        </p>
+        <a
+          class="link-underline mt-6 inline-block font-mono text-xs uppercase tracking-[0.08em]"
+          href="/how-this-site-is-measured"
+          data-cta-id="telemetry_measured"
+          data-cta-location="telemetry"
+        >
+          Read the full tracking plan
+        </a>
+      </Reveal>
+      <Reveal delay={120} class="min-w-0">
+        <ConsoleMotif />
+      </Reveal>
     </div>
   </Section>
 
@@ -180,15 +306,14 @@ const included = [
     <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-16">
       <Reveal>
         <Eyebrow event="section_view" value="who_i_build_for" />
-        <h2 class="mt-5 text-[length:var(--text-section)]">
+        <h2 class="display mt-6 text-[length:var(--text-section)]">
           The work is for real places.<br />And the people who run them.
         </h2>
       </Reveal>
       <Reveal delay={80}>
         <p class="max-w-xl text-muted lg:text-lg">
-          A bakery at first light, a barber's chair, a workshop full of makers.
-          This is who the work is for, and the kind of warmth I want your site
-          to carry.
+          Local shops and small teams doing real work. That is who these sites
+          are for, and the kind of warmth I want your site to carry.
         </p>
       </Reveal>
     </div>
@@ -210,9 +335,9 @@ const included = [
           </div>
         </div>
         <figcaption class="mt-3 flex items-baseline gap-3 font-mono text-xs">
-          <span class="text-accent">{plates[0].no}</span>
+          <span class="text-signal">{plates[0].no}</span>
           <span class="text-ink/70">{plates[0].title}</span>
-          <span class="ml-auto text-muted">— who I build for</span>
+          <span class="ml-auto text-muted">who I build for</span>
         </figcaption>
       </Reveal>
 
@@ -234,7 +359,7 @@ const included = [
                 </div>
               </div>
               <figcaption class="mt-3 flex items-baseline gap-3 font-mono text-xs">
-                <span class="text-accent">{p.no}</span>
+                <span class="text-signal">{p.no}</span>
                 <span class="text-ink/70">{p.title}</span>
               </figcaption>
             </Reveal>
@@ -245,99 +370,115 @@ const included = [
   </Section>
 
   <!-- ========================================================= THE PAIN -->
-  <Section id="pain" class="py-12 md:py-20">
-    <div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
-      <Reveal class="lg:sticky lg:top-28 lg:self-start">
-        <Eyebrow event="section_view" value="broken_attribution" />
-        <h2 class="mt-5 text-[length:var(--text-section)]">
-          Most websites look fine and quietly do nothing.
-        </h2>
-        <p class="mt-6 max-w-md text-muted">
-          A site can look great and still not bring you a single customer, or
-          tell you why. Here are three ways that happens. I find at least one on
-          almost every site I check, and none of them show up in how it looks.
-        </p>
-      </Reveal>
-
-      <ol class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line">
-        {
-          failures.map((f, i) => (
-            <Reveal as="li" delay={i * 80} class="card bg-paper p-7 md:p-9">
-              <div class="flex items-baseline justify-between gap-4">
-                <span class="index-num text-2xl">0{i + 1}</span>
-                <span class="font-mono text-xs text-accent">{f.key}</span>
-              </div>
-              <h3 class="mt-4 text-xl font-semibold">{f.title}</h3>
-              <p class="mt-3 text-muted">{f.body}</p>
-            </Reveal>
-          ))
-        }
-      </ol>
-    </div>
-  </Section>
-
-  <!-- ======================================================== THE OFFER -->
-  <Section id="offer" class="py-12 md:py-20">
-    <Reveal class="grid gap-6 border-b border-line pb-10 md:grid-cols-[1fr_auto] md:items-end">
-      <div>
-        <Eyebrow event="section_view" value="package" />
-        <h2 class="mt-5 text-[length:var(--text-section)]">
-          One package. Five pages.<br class="hidden md:block" /> Two weeks.
-        </h2>
-      </div>
-      <p class="max-w-sm text-muted md:text-right">
-        No hourly billing and no surprise phase two. You know the pages, the
-        price, and the date before we start. Five pages is the default scope,
-        not a wall; need more, and we scope it the same honest way. At the end
-        everything is yours, with a guide anyone can follow, so you're never
-        dependent on me.
+  <Section id="pain" class="py-12 md:py-24">
+    <Reveal class="max-w-3xl">
+      <Eyebrow event="section_view" value="broken_attribution" />
+      <h2 class="display mt-6 text-[length:var(--text-section)]">
+        Most websites look fine and quietly do nothing.
+      </h2>
+      <p class="mt-6 max-w-xl text-muted">
+        A site can look great and still not bring you a single customer, or
+        tell you why. Here are three ways that happens. I find at least one on
+        almost every site I check.
       </p>
     </Reveal>
 
-    <div class="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
-      <ul class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
-        {
-          included.map(([h, b], i) => (
-            <Reveal as="li" delay={i * 50} class="bg-paper p-6">
-              <div class="flex items-center gap-2.5">
-                <span class="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
-                <p class="font-medium">{h}</p>
+    <ol class="mt-14 border-t border-line">
+      {
+        failures.map((f, i) => (
+          <Reveal
+            as="li"
+            delay={i * 80}
+            class="ledger-row border-b border-line"
+          >
+            <div class="grid gap-4 px-2 py-9 md:grid-cols-[7rem_minmax(0,1fr)_minmax(0,1.1fr)_3rem] md:items-start md:gap-8 md:px-4 md:py-12">
+              <span class="index-num text-5xl md:text-6xl">0{i + 1}</span>
+              <div>
+                <h3 class="text-2xl font-semibold md:text-[2rem] md:leading-[1.05]">
+                  {f.title}
+                </h3>
+                <p class="mt-2.5 font-mono text-xs text-accent/70">{f.key}</p>
               </div>
-              <p class="mt-2 text-sm text-muted">{b}</p>
-            </Reveal>
-          ))
-        }
-      </ul>
+              <p class="ledger-body text-muted">{f.body}</p>
+              <span
+                class="ledger-arrow hidden self-center text-3xl md:block"
+                aria-hidden="true"
+              >
+                →
+              </span>
+            </div>
+          </Reveal>
+        ))
+      }
+    </ol>
+  </Section>
 
-      <Reveal delay={120} class="flex flex-col justify-between rounded-2xl bg-console p-8 text-white md:p-10">
+  <!-- ======================================================== THE OFFER -->
+  <!-- Full-bleed signal slam: the price, unmissable. -->
+  <div class="theme-signal" id="offer">
+    <Section class="py-16 md:py-28">
+      <Reveal class="flex flex-wrap items-end justify-between gap-6 border-b border-line pb-8">
         <div>
-          <p class="font-mono text-xs text-signal">founding_price</p>
-          <p class="display mt-4 text-6xl md:text-7xl">{SITE.price}</p>
-          <p class="mt-4 max-w-xs text-sm text-white/60">
-            Flat, for my first two clients — the same scope agencies quote at
-            $5,000 and up. In exchange: a testimonial and a public case study
-            once you've watched it work. After that, the price moves toward
-            market rate.
-          </p>
+          <Eyebrow event="section_view" value="package" />
+          <h2 class="display mt-6 text-[length:var(--text-section)]">
+            One package: five pages in two weeks.
+          </h2>
         </div>
-        <div class="mt-10">
+        <p class="max-w-sm text-sm text-muted">
+          No hourly billing and no surprise second phase. You agree on the
+          scope and the price before we start, and at the end everything
+          belongs to you, with a guide anyone can follow.
+        </p>
+      </Reveal>
+
+      <Reveal class="border-b border-line py-8 md:py-12">
+        <p class="font-mono text-xs uppercase tracking-[0.08em] text-muted">
+          founding_price: first two clients
+        </p>
+        <p class="display-giant mt-2 text-[clamp(5rem,17vw,15rem)]">
+          {SITE.price}
+        </p>
+        <div class="mt-4 flex flex-wrap items-center gap-x-10 gap-y-2">
+          <p class="max-w-md text-sm text-muted">
+            The founding price covers the first two builds, in exchange for a
+            testimonial and a public case study. It is the same scope agencies
+            quote at $5,000 and up, and it moves toward market rate after
+            that.
+          </p>
           <CtaButton
             ctaId="offer_services"
             ctaLocation="offer"
             href="/services"
             label="See the full package"
-            class="bg-signal text-console hover:bg-white"
           />
         </div>
       </Reveal>
-    </div>
-  </Section>
+
+      <ul class="grid sm:grid-cols-2 lg:grid-cols-3">
+        {
+          included.map(([h, b], i) => (
+            <Reveal
+              as="li"
+              delay={i * 50}
+              class="border-b border-line p-6 sm:[&:nth-child(odd)]:border-r lg:[&:nth-child(3n)]:border-r-0 lg:[&:nth-child(3n+1)]:border-r lg:[&:nth-child(3n+2)]:border-r"
+            >
+              <p class="font-mono text-[0.65rem] uppercase tracking-[0.08em] text-muted">
+                0{i + 1}
+              </p>
+              <p class="mt-2.5 font-semibold">{h}</p>
+              <p class="mt-2 text-sm text-muted">{b}</p>
+            </Reveal>
+          ))
+        }
+      </ul>
+    </Section>
+  </div>
 
   <!-- ===================================================== HOW IT WORKS -->
-  <Section id="how" class="py-12 md:py-20">
+  <Section id="how" class="py-12 md:py-24">
     <Reveal>
       <Eyebrow event="section_view" value="how_it_works" />
-      <h2 class="mt-5 max-w-2xl text-[length:var(--text-section)]">
+      <h2 class="display mt-6 max-w-2xl text-[length:var(--text-section)]">
         Three steps, always in this order.
       </h2>
     </Reveal>
@@ -346,8 +487,8 @@ const included = [
       {
         steps.map((s, i) => (
           <Reveal as="li" delay={i * 90} class="group">
-            <div class="flex items-center justify-between border-t-2 border-accent pt-5">
-              <span class="index-num text-5xl md:text-6xl">{s.n}</span>
+            <div class="flex items-baseline justify-between border-t border-line pt-5 transition-colors group-hover:border-signal">
+              <span class="index-num text-6xl md:text-7xl">{s.n}</span>
               <span class="font-mono text-xs text-muted">{s.key}</span>
             </div>
             <h3 class="mt-6 text-2xl font-semibold">{s.title}</h3>
@@ -360,20 +501,22 @@ const included = [
 
   <!-- ===================================================== ABOUT TEASER -->
   <Section id="about-teaser" class="py-12 md:py-20">
-    <Reveal class="relative overflow-hidden rounded-3xl bg-console px-6 py-14 text-white md:px-14 md:py-20">
+    <Reveal
+      class="relative overflow-hidden bg-deep px-6 py-14 text-[#f6f4ef] md:px-14 md:py-20"
+    >
       <div
-        class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full opacity-20 blur-3xl"
-        style="background:var(--color-signal)"
+        class="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full opacity-25 blur-3xl"
+        style="background:#34d399"
         aria-hidden="true"
       >
       </div>
-      <p class="font-mono text-xs text-signal" data-section-view="who_i_am">
+      <p class="font-mono text-xs uppercase tracking-[0.08em] text-[#34d399]" data-section-view="who_i_am">
         section_view: who_i_am
       </p>
-      <h2 class="mt-5 max-w-3xl text-[length:var(--text-section)] text-white">
+      <h2 class="display mt-6 max-w-3xl text-[length:var(--text-section)]">
         I do the design and the tech. Usually those are two different people.
       </h2>
-      <p class="mt-6 max-w-2xl text-white/70">
+      <p class="mt-6 max-w-2xl text-[#f6f4ef]/70">
         On most projects the designer and the tech person never really talk, and
         the important stuff falls through the crack between them. I handle both
         ends myself, so your site looks right and actually works.
@@ -381,7 +524,7 @@ const included = [
       <div class="mt-9 flex flex-wrap gap-4">
         <a
           href="/about"
-          class="btn border border-white/30 bg-white/10 text-white hover:border-signal hover:bg-white/20"
+          class="btn border border-[#f6f4ef]/30 text-[#f6f4ef] hover:text-[#0b4232]"
           data-cta-id="about_read"
           data-cta-location="about_teaser"
         >
@@ -392,15 +535,15 @@ const included = [
           ctaId="about_teaser_audit"
           ctaLocation="about_teaser"
           label={CTA_LABEL}
-          class="bg-signal text-console hover:bg-white"
+          class="bg-[#34d399] text-[#06281d] hover:text-[#06281d]"
         />
       </div>
     </Reveal>
   </Section>
 </BaseLayout>
 
-<!-- Count-up animation for the stat telemetry row. -->
 <script>
+  // ---------------------------------------------------------- count-up ---
   const nums = document.querySelectorAll<HTMLElement>("[data-count]");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const run = (el: HTMLElement) => {
@@ -435,5 +578,119 @@ const included = [
     nums.forEach((n) => io.observe(n));
   } else {
     nums.forEach(run);
+  }
+
+  // --------------------------------------------------------- hero clock ---
+  const clock = document.getElementById("hero-clock");
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Chicago",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    });
+    const tickClock = () => {
+      clock.textContent = fmt.format(new Date());
+    };
+    tickClock();
+    setInterval(tickClock, 1000);
+  }
+
+  // ---------------------------------------------------- hero crosshair ---
+  // A local inspector: hairlines + coordinates chip following the pointer.
+  // Nothing is recorded or sent; the label in the corner says so.
+  const hero = document.getElementById("hero");
+  const chX = document.getElementById("ch-x");
+  const chY = document.getElementById("ch-y");
+  const chip = document.getElementById("ch-chip");
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (hero && chX && chY && chip && fine && !reduce) {
+    hero.addEventListener(
+      "pointermove",
+      (e) => {
+        const r = hero.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        chX.style.top = `${y}px`;
+        chY.style.left = `${x}px`;
+        chip.style.left = `${Math.min(x, r.width - 150)}px`;
+        chip.style.top = `${Math.min(y, r.height - 40)}px`;
+        chip.textContent = `x: ${((x / r.width) * 100).toFixed(1)}% · y: ${(
+          (y / r.height) *
+          100
+        ).toFixed(1)}%`;
+        hero.classList.add("crosshair-on");
+      },
+      { passive: true },
+    );
+    hero.addEventListener("pointerleave", () =>
+      hero.classList.remove("crosshair-on"),
+    );
+  }
+
+  // ------------------------------------------------ scroll-linked rails ---
+  // Two counter-moving lines of poster type, position tied to scroll.
+  const rails = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-scrollline]"),
+  );
+  if (rails.length && !reduce) {
+    const tracks = rails.map((rail) => ({
+      el: rail.querySelector<HTMLElement>(".scrollline__track")!,
+      speed: Number(rail.getAttribute("data-speed") || "0.4"),
+    }));
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      for (const t of tracks) {
+        if (!t.el) continue;
+        const half = t.el.scrollWidth / 2;
+        if (half <= 0) continue;
+        let x = (-window.scrollY * t.speed) % half;
+        if (x > 0) x -= half;
+        t.el.style.transform = `translate3d(${x}px,0,0)`;
+      }
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    update();
+  }
+
+  // ------------------------------------------------- manifesto lighting ---
+  // Words ink up as the block travels the middle band of the viewport.
+  const mani = document.querySelector<HTMLElement>("[data-manifesto]");
+  if (mani) {
+    const words = Array.from(mani.querySelectorAll<HTMLElement>(".w"));
+    if (reduce || !("IntersectionObserver" in window)) {
+      mani.classList.add("all-lit");
+    } else {
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        const r = mani.getBoundingClientRect();
+        const vh = window.innerHeight;
+        // progress 0 → 1 while the block moves from 85% to 35% of viewport
+        const p = Math.min(
+          1,
+          Math.max(0, (vh * 0.85 - r.top) / (vh * 0.5)),
+        );
+        const lit = Math.round(p * words.length);
+        words.forEach((w, i) => w.classList.toggle("lit", i < lit));
+      };
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      update();
+    }
   }
 </script>

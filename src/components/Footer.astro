@@ -1,60 +1,79 @@
 ---
 import { SITE, NAV, CTA_LABEL } from "../lib/site";
+
+interface Props {
+  /** Hide the closing CTA block on conversion pages (/audit, /thanks),
+      where sending the visitor back into the funnel makes no sense. */
+  cta?: boolean;
+}
+const { cta = true } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="relative mt-28 overflow-hidden bg-console text-white">
-  <div class="mx-auto max-w-[var(--shell)] px-5 pt-16 md:px-8 md:pt-24">
-    <!-- Closing CTA -->
-    <div
-      class="flex flex-col gap-8 border-b border-white/12 pb-14 md:flex-row md:items-end md:justify-between"
-    >
-      <div data-reveal>
-        <p class="eyebrow" style="color:rgba(255,255,255,0.55)">
-          next_step: <b style="color:var(--color-signal)">start</b>
-        </p>
-        <h2
-          class="display mt-5 max-w-2xl text-[clamp(2rem,4.4vw,3.4rem)] text-white"
-        >
-          Let's build you a website that works, and proves it.
-        </h2>
-      </div>
-      <a
-        href="/audit"
-        class="btn shrink-0 bg-signal text-console hover:bg-white"
-        data-cta-id="footer_audit"
-        data-cta-location="footer"
-      >
-        <span class="btn-dot" aria-hidden="true"></span>
-        {CTA_LABEL}
-      </a>
-    </div>
+<footer class="relative mt-28 overflow-hidden border-t border-line bg-console text-ink">
+  <div class="relative z-10 mx-auto max-w-[var(--shell)] px-5 pt-16 md:px-8 md:pt-24">
+    <!-- Closing CTA (hidden on conversion pages) -->
+    {
+      cta && (
+        <div data-reveal class="border-b border-line pb-14 md:pb-20">
+          <p class="eyebrow">
+            next_step: <b>start</b>
+          </p>
+          <h2 class="display-giant mt-8 text-[clamp(2.6rem,8vw,7.5rem)]">
+            <span class="mask-line">
+              <span>Let's build a site</span>
+            </span>
+            <span class="mask-line">
+              <span>
+                that <span class="text-accent">proves itself.</span>
+              </span>
+            </span>
+          </h2>
+          <div class="mt-10 flex flex-wrap items-center gap-6">
+            <a
+              href="/audit"
+              class="btn btn-primary"
+              data-cta-id="footer_audit"
+              data-cta-location="footer"
+            >
+              <span class="btn-dot" aria-hidden="true" />
+              {CTA_LABEL}
+            </a>
+            <a
+              class="font-mono text-sm text-muted transition-colors hover:text-signal"
+              href={`mailto:${SITE.email}`}
+            >
+              {SITE.email}
+            </a>
+          </div>
+        </div>
+      )
+    }
 
     <!-- Columns -->
     <div class="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
       <div class="max-w-xs">
         <p class="font-semibold tracking-tight">{SITE.name}</p>
-        <p class="mt-3 text-sm text-white/55">
-          A web design and marketing studio in McKinney, TX. Websites that
-          work, and prove it — designed, built, and measured, in two weeks.
+        <p class="mt-3 text-sm text-muted">
+          A web design and marketing studio in McKinney, TX. I build websites
+          that show you they're working.
         </p>
       </div>
 
       <nav aria-label="Footer" class="text-sm">
-        <p class="eyebrow mb-4" style="color:rgba(255,255,255,0.5)">
-          site_map: <b style="color:var(--color-signal)">links</b>
-        </p>
+        <p class="meta-line mb-4">site_map: <b>links</b></p>
         <ul class="space-y-2.5">
           <li>
-            <a class="text-white/65 transition-colors hover:text-signal" href="/"
-              >Home</a
+            <a
+              class="text-muted transition-colors hover:text-signal"
+              href="/">Home</a
             >
           </li>
           {
             NAV.map((item) => (
               <li>
                 <a
-                  class="text-white/65 transition-colors hover:text-signal"
+                  class="text-muted transition-colors hover:text-signal"
                   href={item.href}
                 >
                   {item.label}
@@ -66,47 +85,42 @@ const year = new Date().getFullYear();
       </nav>
 
       <div class="text-sm">
-        <p class="eyebrow mb-4" style="color:rgba(255,255,255,0.5)">
-          contact: <b style="color:var(--color-signal)">open</b>
-        </p>
+        <p class="meta-line mb-4">contact: <b>open</b></p>
         <a
-          class="font-mono text-white/80 transition-colors hover:text-signal"
+          class="font-mono text-ink/80 transition-colors hover:text-signal"
           href={`mailto:${SITE.email}`}>{SITE.email}</a
         >
-        <p class="mt-3 text-white/55">Based in {SITE.city}</p>
-        <p class="text-white/55">
+        <p class="mt-3 text-muted">Based in {SITE.city}</p>
+        <p class="text-muted">
           Serving Dallas, Fort Worth &amp; the DFW metroplex
         </p>
       </div>
 
       <div class="text-sm">
-        <p class="eyebrow mb-4" style="color:rgba(255,255,255,0.5)">
-          status: <b style="color:var(--color-signal)">live</b>
-        </p>
-        <p class="font-mono text-white/60">
+        <p class="meta-line mb-4">status: <b>live</b></p>
+        <p class="font-mono text-muted">
           <span id="footer-uptime" class="text-signal">measuring</span> this
           visit
         </p>
         <a
-          class="mt-3 inline-block font-mono text-white/60 transition-colors hover:text-signal"
+          class="mt-3 inline-block font-mono text-muted transition-colors hover:text-signal"
           href="/how-this-site-is-measured">how this site is measured →</a
         >
       </div>
     </div>
   </div>
 
-  <!-- Oversized wordmark. Rendered as pseudo-element content, not a DOM text
-       node: it is a 6%-opacity decoration, and real text at that contrast
-       (rightly) fails automated contrast checks even when aria-hidden. -->
+  <!-- Oversized hollow wordmark. Pseudo-element content, not a DOM text node:
+       decoration at this contrast would (rightly) fail automated checks. -->
   <div
     class="footer-watermark pointer-events-none select-none px-5 md:px-8"
     aria-hidden="true"
   >
   </div>
 
-  <div class="border-t border-white/12">
+  <div class="relative z-10 border-t border-line">
     <div
-      class="mx-auto flex max-w-[var(--shell)] flex-col gap-2 px-5 py-6 font-mono text-xs text-white/60 md:flex-row md:items-center md:justify-between md:px-8"
+      class="mx-auto flex max-w-[var(--shell)] flex-col gap-2 px-5 py-6 font-mono text-xs text-muted md:flex-row md:items-center md:justify-between md:px-8"
     >
       <p>&copy; {year} {SITE.name}. Built and measured by hand.</p>
       <p>McKinney, TX · 33.1976° N, 96.6153° W</p>
@@ -118,13 +132,21 @@ const year = new Date().getFullYear();
   .footer-watermark::after {
     content: "Forrest Blade";
     display: block;
-    font-weight: 600;
-    letter-spacing: -0.035em;
+    font-weight: 680;
+    text-transform: uppercase;
+    letter-spacing: -0.025em;
     line-height: 1;
     white-space: nowrap;
-    font-size: clamp(4rem, 17vw, 15rem);
-    color: rgba(255, 255, 255, 0.06);
-    margin-bottom: -0.12em;
+    font-size: clamp(4rem, 16.5vw, 15rem);
+    color: var(--color-console);
+    -webkit-text-stroke: 2px rgba(246, 244, 239, 0.12);
+    paint-order: stroke fill;
+    margin-bottom: -0.14em;
+  }
+  @supports not (-webkit-text-stroke: 1px black) {
+    .footer-watermark::after {
+      color: rgba(246, 244, 239, 0.06);
+    }
   }
 </style>
 

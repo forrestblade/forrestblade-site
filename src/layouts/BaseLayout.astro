@@ -11,6 +11,8 @@ interface Props {
   ogImage?: string;
   noindex?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Set false on conversion pages to hide the footer's closing CTA. */
+  footerCta?: boolean;
 }
 
 const {
@@ -19,12 +21,13 @@ const {
   ogImage = "/og/default.png",
   noindex = false,
   jsonLd,
+  footerCta = true,
 } = Astro.props;
 
 const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const canonical = new URL(pathname, SITE.origin).href;
 const ogUrl = new URL(ogImage, SITE.origin).href;
-const ogAlt = `${SITE.name} — ${title}`;
+const ogAlt = `${SITE.name} - ${title}`;
 const gtmId = SITE.gtmId;
 
 // Breadcrumbs for non-home pages (helps search engines understand structure).
@@ -122,7 +125,7 @@ const baseGraph = {
         longitude: SITE.geo.lng,
       },
       areaServed: [
-        { "@type": "AdministrativeArea", name: "Dallas\u2013Fort Worth metroplex" },
+        { "@type": "AdministrativeArea", name: "Dallas-Fort Worth metroplex" },
         { "@type": "AdministrativeArea", name: "North Texas" },
         ...SITE.serviceAreas.map((c) => ({ "@type": "City", name: `${c}, TX` })),
       ],
@@ -182,7 +185,7 @@ const extraJsonLd = jsonLd
     <meta name="geo.position" content="33.1976;-96.6153" />
     <meta name="ICBM" content="33.1976, -96.6153" />
 
-    <meta name="theme-color" content="#f6f4ef" />
+    <meta name="theme-color" content="#272c31" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
@@ -336,14 +339,126 @@ const extraJsonLd = jsonLd
          JS, and under basic consent mode nothing may load before consent. -->
     <a class="skip-link" href="#main">Skip to content</a>
 
+    <!-- Session-once boot sequence. Removed instantly for repeat views,
+         reduced-motion, and no-JS (display gated on .reveal-ready). -->
+    <div id="boot" aria-hidden="true">
+      <div class="boot-inner">
+        <p>forrestblade.com</p>
+        <p>consent_default: <b>denied</b></p>
+        <p>third_party_before_consent: <b>0</b></p>
+        <p>status: <b>measuring</b></p>
+      </div>
+    </div>
+    <script is:inline>
+      (function () {
+        var el = document.getElementById("boot");
+        if (!el) return;
+        var reduce = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        var seen = false;
+        try {
+          seen = sessionStorage.getItem("fb_boot") === "1";
+        } catch (e) {}
+        if (reduce || seen) {
+          el.remove();
+          return;
+        }
+        try {
+          sessionStorage.setItem("fb_boot", "1");
+        } catch (e) {}
+        var lines = el.querySelectorAll("p");
+        for (var i = 0; i < lines.length; i++) {
+          (function (p, i) {
+            setTimeout(function () {
+              p.classList.add("on");
+            }, 60 + i * 130);
+          })(lines[i], i);
+        }
+        setTimeout(function () {
+          el.classList.add("done");
+          setTimeout(function () {
+            el.remove();
+          }, 650);
+        }, 900);
+      })();
+    </script>
+
+    <!-- Blueprint hairline columns + scroll-depth instrument (decoration;
+         the 50/90 ticks mirror the real scroll_depth thresholds). -->
+    <div class="grid-overlay" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="depth-bar" aria-hidden="true">
+      <span class="depth-fill" id="depth-fill"></span>
+      <span class="depth-tick" data-depth="50" style="left:50%"></span>
+      <span class="depth-tick" data-depth="90" style="left:90%"></span>
+    </div>
+
     <Nav />
 
     <main id="main" tabindex="-1">
       <slot />
     </main>
 
-    <Footer />
+    <Footer cta={footerCta} />
     <ConsentBanner />
+
+    <!-- Cursor follower (fine pointers only; native cursor stays). -->
+    <span class="cursor-dot" aria-hidden="true"></span>
+    <span class="cursor-ring" aria-hidden="true"></span>
+
+    <!-- Live telemetry dock: the visitor's last dataLayer event, printed
+         site-wide. Links to the public tracking plan. -->
+    <a
+      id="telemetry-dock"
+      class="dock"
+      href="/how-this-site-is-measured"
+      aria-label="Live event log. Read how this site is measured"
+    >
+      <span class="dock-pulse" aria-hidden="true"></span>
+      <span class="dock-event" id="dock-event">listening…</span>
+    </a>
+    <script is:inline>
+      (function () {
+        var dock = document.getElementById("telemetry-dock");
+        var out = document.getElementById("dock-event");
+        if (!dock || !out) return;
+        var shown = false;
+        function show() {
+          if (!shown) {
+            shown = true;
+            dock.classList.add("on");
+          }
+        }
+        function label(item) {
+          if (!item || !item.event) return "";
+          var detail =
+            item.section_id || item.cta_id || item.form_id ||
+            (item.percent ? item.percent + "%" : "") ||
+            item.consent_state || "";
+          return item.event + (detail ? " · " + detail : "");
+        }
+        // Replay the last mirrored event from this session, then live-update.
+        try {
+          var prev = (window.__fbEvents || [])[
+            (window.__fbEvents || []).length - 1
+          ];
+          if (prev) {
+            out.textContent = label(prev);
+            show();
+          }
+        } catch (e) {}
+        window.addEventListener("fb:event", function (e) {
+          var text = label(e.detail);
+          if (text) {
+            out.textContent = text;
+            show();
+          }
+        });
+        // Even with no events yet (consent pending, no scroll), surface the
+        // dock after a beat so the chrome reads as alive.
+        setTimeout(show, 2500);
+      })();
+    </script>
 
     <!-- Scroll reveal. Inline (no module deps) so it always runs; falls back
          to fully visible if IntersectionObserver is missing. -->
@@ -406,6 +521,83 @@ const extraJsonLd = jsonLd
         window.addEventListener("scroll", onScroll, { passive: true });
         window.addEventListener("resize", onScroll, { passive: true });
         update();
+      })();
+    </script>
+
+    <!-- Scroll-depth instrument bar. rAF-throttled, passive. -->
+    <script is:inline>
+      (function () {
+        var fill = document.getElementById("depth-fill");
+        if (!fill) return;
+        var ticks = document.querySelectorAll(".depth-tick");
+        var ticking = false;
+        function update() {
+          ticking = false;
+          var doc = document.documentElement;
+          var scrollable = doc.scrollHeight - window.innerHeight;
+          var pct =
+            scrollable > 0 ? Math.min(100, (window.scrollY / scrollable) * 100) : 0;
+          fill.style.width = pct + "%";
+          for (var i = 0; i < ticks.length; i++) {
+            var t = Number(ticks[i].getAttribute("data-depth"));
+            ticks[i].classList.toggle("hit", pct >= t);
+          }
+        }
+        function onScroll() {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+          }
+        }
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll, { passive: true });
+        update();
+      })();
+    </script>
+
+    <!-- Cursor follower: instant dot + lerped ring, blend-difference.
+         Fine pointers with hover only; skipped under reduced motion. -->
+    <script is:inline>
+      (function () {
+        var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var dot = document.querySelector(".cursor-dot");
+        var ring = document.querySelector(".cursor-ring");
+        if (!fine || reduce || !dot || !ring) {
+          if (dot) dot.remove();
+          if (ring) ring.remove();
+          return;
+        }
+        var x = -100, y = -100, rx = -100, ry = -100;
+        var raf = 0;
+        function loop() {
+          rx += (x - rx) * 0.18;
+          ry += (y - ry) * 0.18;
+          ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0)";
+          if (Math.abs(x - rx) + Math.abs(y - ry) > 0.2) {
+            raf = requestAnimationFrame(loop);
+          } else {
+            raf = 0;
+          }
+        }
+        document.addEventListener(
+          "pointermove",
+          function (e) {
+            x = e.clientX;
+            y = e.clientY;
+            dot.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+            document.body.classList.add("cursor-on");
+            var over = e.target && e.target.closest
+              ? e.target.closest("a, button, summary, [data-cursor]")
+              : null;
+            ring.classList.toggle("is-active", !!over);
+            if (!raf) raf = requestAnimationFrame(loop);
+          },
+          { passive: true },
+        );
+        document.addEventListener("pointerleave", function () {
+          document.body.classList.remove("cursor-on");
+        });
       })();
     </script>
 

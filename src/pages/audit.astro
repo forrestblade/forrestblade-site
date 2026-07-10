@@ -10,7 +10,8 @@ const description =
   "Free 5-minute website check for McKinney and Dallas-Fort Worth businesses. Send your site, or just tell me about your business, and get an honest, plain-English read on what's working and what isn't.";
 
 const field =
-  "mt-1.5 w-full rounded-xl border border-muted/70 bg-white/70 px-4 py-3 text-ink placeholder:text-muted transition-colors focus-visible:border-accent";
+  "mt-2 w-full border border-line bg-white/[0.05] px-4 py-3 text-ink placeholder:text-muted transition-colors focus-visible:border-accent";
+const label = "font-mono text-[0.68rem] font-medium uppercase tracking-[0.08em] text-muted";
 
 // First-touch attribution, captured by analytics.ts on landing and submitted
 // with the lead so its source travels to HubSpot and the notification email.
@@ -25,51 +26,81 @@ const attribFields = [
   "gclid",
 ] as const;
 
-const promises = [
-  "A plain-English read on what's working and what isn't",
-  "Whether people can find you and get in touch",
-  "No jargon, no obligation, usually within one business day",
+// The funnel, stated plainly: what happens after the form is sent.
+const steps = [
+  {
+    h: "Send",
+    b: "Share the site, or a few lines about the business if there isn't one yet.",
+  },
+  {
+    h: "Review",
+    b: "I look at how the site performs, whether people can find it, and where enquiries get lost.",
+  },
+  {
+    h: "Reply",
+    b: "A plain-English reply lands within one business day, with no obligation attached.",
+  },
 ];
 ---
 
-<BaseLayout title={title} description={description} ogImage="/og/audit.png">
-  <Section class="pt-12 md:pt-16">
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage="/og/audit.png"
+  footerCta={false}
+>
+  <Section class="pt-8 md:pt-10">
+    <Reveal class="mb-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4">
+      <p class="meta-line">page: <b>/audit</b></p>
+      <p class="meta-line">cost: <b>$0</b></p>
+      <p class="meta-line">reply: <b>one business day</b></p>
+    </Reveal>
     <div class="grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
       <!-- Pitch -->
       <Reveal class="lg:sticky lg:top-28 lg:self-start">
         <Eyebrow event="section_view" value="audit" />
-        <h1 class="display mt-6 text-[length:var(--text-display)]">
-          Get a free 5-minute website check
+        <h1 class="display-giant mt-6 text-[clamp(2.2rem,5vw,4.5rem)]">
+          <span class="mask-line"><span>Get a free</span></span>
+          <span class="mask-line"
+            ><span class="text-accent">website check.</span></span
+          >
         </h1>
         <p class="mt-6 max-w-lg text-lg text-muted">
-          Send me your site, or just tell me about your business if you don't
-          have one yet. I'll take a quick, honest look and reply in plain words:
-          what's working, what isn't, and whether it's actually bringing you
-          customers.
+          An honest read on whether a website is doing its job, in plain
+          words. It takes about a minute to request.
         </p>
-        <ul class="mt-8 grid gap-3">
+        <ol class="mt-10 border-t border-line">
           {
-            promises.map((p) => (
-              <li class="flex items-start gap-3 text-sm">
-                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-signal" aria-hidden="true" />
-                {p}
+            steps.map((s, i) => (
+              <li class="grid grid-cols-[3.5rem_minmax(0,1fr)] items-baseline gap-4 border-b border-line py-5">
+                <span class="index-num text-2xl">0{i + 1}</span>
+                <div>
+                  <h2 class="text-base font-semibold">{s.h}</h2>
+                  <p class="mt-1 text-sm text-muted">{s.b}</p>
+                </div>
               </li>
             ))
           }
-        </ul>
+        </ol>
       </Reveal>
 
       <!-- Form card -->
-      <Reveal delay={120} class="rounded-3xl border border-line bg-white/50 p-6 md:p-9">
+      <Reveal delay={120} class="border border-line bg-console">
+        <div class="flex items-center justify-between border-b border-line px-6 py-4 md:px-9">
+          <p class="font-mono text-xs text-accent">audit_request</p>
+          <p class="font-mono text-[0.65rem] uppercase tracking-[0.08em] text-muted">
+            ~1 minute
+          </p>
+        </div>
         <form
           id="audit-form"
           method="POST"
           action="/api/audit"
-          class="grid gap-5"
+          class="grid gap-5 p-6 md:p-9"
           novalidate
         >
           <div>
-            <label for="name" class="text-sm font-medium">Name</label>
+            <label for="name" class={label}>Name</label>
             <input
               id="name"
               name="name"
@@ -81,7 +112,7 @@ const promises = [
           </div>
 
           <div>
-            <label for="email" class="text-sm font-medium">Email</label>
+            <label for="email" class={label}>Email</label>
             <input
               id="email"
               name="email"
@@ -93,7 +124,7 @@ const promises = [
           </div>
 
           <div>
-            <label for="company" class="text-sm font-medium">Business name</label>
+            <label for="company" class={label}>Business name</label>
             <input
               id="company"
               name="company"
@@ -105,8 +136,8 @@ const promises = [
           </div>
 
           <div>
-            <label for="website" class="text-sm font-medium">
-              Website <span class="font-normal text-muted">(if you have one)</span>
+            <label for="website" class={label}>
+              Website <span class="normal-case text-muted/70">(if you have one)</span>
             </label>
             <input
               id="website"
@@ -118,14 +149,14 @@ const promises = [
               class={field}
             />
             <p class="mt-1.5 text-xs text-muted">
-              No website yet? Leave this blank and tell me about your business
+              No website yet? Leave this blank and describe the business
               below.
             </p>
           </div>
 
           <div>
-            <label for="message" class="text-sm font-medium">
-              Message <span class="font-normal text-muted">(optional)</span>
+            <label for="message" class={label}>
+              Message <span class="normal-case text-muted/70">(optional)</span>
             </label>
             <textarea id="message" name="message" rows="4" class={field}></textarea>
           </div>
@@ -139,7 +170,7 @@ const promises = [
           <div
             class="cf-turnstile"
             data-sitekey={SITE.turnstileSiteKey}
-            data-theme="light"
+            data-theme="dark"
           >
           </div>
 
@@ -150,20 +181,20 @@ const promises = [
             </p>
           </noscript>
 
-          <p id="form-error" role="alert" hidden class="text-sm text-[#b3261e]">
+          <p id="form-error" role="alert" hidden class="text-sm text-[#ff9e8f]">
           </p>
 
-          <button type="submit" class="btn btn-primary mt-1 w-fit">
+          <button type="submit" class="btn btn-primary mt-1 w-full justify-center sm:w-fit">
             <span class="btn-dot" aria-hidden="true"></span>
-            Send my audit request
+            Send the request
           </button>
 
           <p class="text-xs text-muted">
-            I use your details only to reply and to add you to my contacts,
-            along with a note of which page brought you here. Nothing else. See
+            Your details are used only to reply and to file the enquiry, with
+            a note of the page that brought you here. Nothing else. The
             <a class="link-underline" href="/how-this-site-is-measured"
-              >exactly what this site does</a
-            >.
+              >tracking plan</a
+            > lists everything this site does.
           </p>
         </form>
       </Reveal>

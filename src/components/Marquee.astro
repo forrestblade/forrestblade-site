@@ -2,25 +2,50 @@
 /**
  * Infinite ticker. Two identical tracks sit side by side; both translateX(-100%)
  * so the loop is seamless. Pauses on hover, disabled under reduced-motion.
+ *
+ * variant="giant" renders the poster register: enormous uppercase items
+ * alternating solid / hollow, separated by signal diamonds.
  */
 interface Props {
   items: string[];
   class?: string;
+  variant?: "default" | "giant";
 }
-const { items, class: cls = "" } = Astro.props;
+const { items, class: cls = "", variant = "default" } = Astro.props;
 ---
 
-<div class:list={["marquee", cls]} aria-hidden="true">
+<div
+  class:list={["marquee", variant === "giant" && "marquee--giant", cls]}
+  aria-hidden="true"
+>
   {
-    [0, 1].map(() => (
-      <div class="marquee__track">
-        {items.map((item) => (
-          <span class="flex items-center gap-2.5 font-mono text-sm tracking-tight text-ink/70">
-            <span class="text-accent">◆</span>
-            {item}
-          </span>
-        ))}
-      </div>
-    ))
+    [0, 1].map(() =>
+      variant === "giant" ? (
+        <div class="marquee__track">
+          {items.map((item, i) => (
+            <>
+              <span
+                class:list={[
+                  "marquee__item",
+                  i % 2 === 1 && "marquee__item--outline",
+                ]}
+              >
+                {item}
+              </span>
+              <span class="marquee__sep">◆</span>
+            </>
+          ))}
+        </div>
+      ) : (
+        <div class="marquee__track">
+          {items.map((item) => (
+            <span class="flex items-center gap-2.5 font-mono text-sm tracking-tight text-ink/70">
+              <span class="text-accent">◆</span>
+              {item}
+            </span>
+          ))}
+        </div>
+      ),
+    )
   }
 </div>

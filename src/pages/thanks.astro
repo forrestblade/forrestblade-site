@@ -7,33 +7,63 @@ import { SITE } from "../lib/site";
 const title = "Request received | Forrest Blade";
 const description =
   "Your website check request is in. I reply within one business day.";
+
+const next = [
+  {
+    h: "Now",
+    b: "The request is in my inbox and filed in the CRM, with a note of the page that sent it.",
+  },
+  {
+    h: "Within one business day",
+    b: "A plain-English reply arrives with an honest read on how the site is doing.",
+  },
+];
 ---
 
-<BaseLayout title={title} description={description} noindex={true}>
-  <Section width="narrow" class="pt-20 md:pt-28">
+<BaseLayout
+  title={title}
+  description={description}
+  noindex={true}
+  footerCta={false}
+>
+  <Section width="narrow" class="pt-8 md:pt-12">
+    <Reveal class="mb-10 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4">
+      <p class="meta-line">page: <b>/thanks</b></p>
+      <p class="meta-line">status: <b>received</b></p>
+    </Reveal>
+
     <Reveal>
       <p class="font-mono text-sm text-accent">
         form_submit → generate_lead → pushed
       </p>
-      <h1 class="display mt-5 text-[length:var(--text-display)]">
-        Request received.
+      <h1 class="display-giant mt-5 text-[clamp(2.4rem,6vw,5.5rem)]">
+        Request <span class="text-accent">received.</span>
       </h1>
-      <p class="mt-6 text-lg text-muted">
-        Thank you. Your request came through and I have it. I reply within one
-        business day, usually sooner, with a short and honest read in plain words:
-        what's working, what isn't, and whether your site is bringing you
-        customers.
+    </Reveal>
+
+    <Reveal delay={100}>
+      <ol class="mt-10 border-t border-line">
+        {
+          next.map((s, i) => (
+            <li class="grid grid-cols-[3.5rem_minmax(0,1fr)] items-baseline gap-4 border-b border-line py-6">
+              <span class="index-num text-2xl">0{i + 1}</span>
+              <div>
+                <h2 class="text-base font-semibold">{s.h}</h2>
+                <p class="mt-1 text-sm text-muted">{s.b}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-6 text-sm text-muted">
+        Nothing else is needed. If it's urgent, email
+        <a class="link-underline" href={`mailto:${SITE.email}`}>{SITE.email}</a
+        > directly.
       </p>
     </Reveal>
-    <Reveal delay={100} class="mt-8 rounded-2xl border border-line bg-white/40 p-6">
-      <p class="text-sm text-muted">
-        Nothing else is needed from you right now. If it is urgent, email me
-        directly at
-        <a class="link-underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.
-      </p>
-    </Reveal>
+
     <Reveal delay={160} class="mt-10 flex flex-wrap gap-6 text-sm">
-      <a href="/" class="link-underline font-medium">Back to home</a>
+      <a href="/proof" class="link-underline font-medium">Read case study 001 while you wait</a>
       <a href="/how-this-site-is-measured" class="link-underline font-medium"
         >See how this site is measured</a
       >
