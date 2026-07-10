@@ -28,12 +28,12 @@ const fonts = [
     style: "normal",
   }));
 
-const PAPER = "#F6F7F5";
-const INK = "#17181A";
-const MUTED = "#5C6166";
-const ACCENT = "#0A5C4A";
-const CONSOLE = "#101214";
-const SIGNAL = "#3ECF8E";
+const PAPER = "#f2f2ec";
+const INK = "#0e100f";
+const MUTED = "#63685f";
+const ACCENT = "#0a5c4a";
+const CONSOLE = "#0b0d0c";
+const SIGNAL = "#43e08b";
 
 const pages = [
   {
@@ -130,11 +130,29 @@ function template({ eyebrow, title }) {
                 type: "div",
                 props: {
                   style: {
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "12px",
                     fontFamily: mono,
                     fontSize: "22px",
                     color: ACCENT,
                   },
-                  children: eyebrow,
+                  children: [
+                    {
+                      type: "div",
+                      props: {
+                        style: {
+                          display: "flex",
+                          width: "12px",
+                          height: "12px",
+                          borderRadius: "999px",
+                          backgroundColor: SIGNAL,
+                        },
+                        children: "",
+                      },
+                    },
+                    { type: "div", props: { children: eyebrow } },
+                  ],
                 },
               },
               {
@@ -144,11 +162,24 @@ function template({ eyebrow, title }) {
                     color: INK,
                     fontSize: "64px",
                     fontWeight: 700,
-                    lineHeight: 1.05,
-                    letterSpacing: "-0.02em",
+                    lineHeight: 1.04,
+                    letterSpacing: "-0.03em",
                     maxWidth: "1000px",
                   },
                   children: title,
+                },
+              },
+              {
+                type: "div",
+                props: {
+                  style: {
+                    display: "flex",
+                    width: "120px",
+                    height: "6px",
+                    borderRadius: "999px",
+                    backgroundColor: SIGNAL,
+                  },
+                  children: "",
                 },
               },
             ],

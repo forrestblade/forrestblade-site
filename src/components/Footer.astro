@@ -1,55 +1,140 @@
 ---
-import { SITE, NAV } from "../lib/site";
+import { SITE, NAV, CTA_LABEL } from "../lib/site";
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-24 border-t border-line">
-  <div
-    class="mx-auto flex max-w-[1200px] flex-col gap-8 px-5 py-12 md:flex-row md:justify-between md:px-8"
-  >
-    <div class="max-w-sm">
-      <p class="font-semibold tracking-tight">{SITE.name}</p>
-      <p class="mt-2 text-sm text-muted">
-        Marketing sites that measure themselves. Design, build, and
-        instrumentation in two weeks. Based in {SITE.city}, works remote.
-      </p>
-      <p class="mt-4 font-mono text-xs text-muted">
-        <a class="hover:text-accent" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-      </p>
+<footer class="relative mt-28 overflow-hidden bg-console text-white">
+  <div class="mx-auto max-w-[var(--shell)] px-5 pt-16 md:px-8 md:pt-24">
+    <!-- Closing CTA -->
+    <div
+      class="flex flex-col gap-8 border-b border-white/12 pb-14 md:flex-row md:items-end md:justify-between"
+    >
+      <div data-reveal>
+        <p class="eyebrow" style="color:rgba(255,255,255,0.55)">
+          next_step: <b style="color:var(--color-signal)">start</b>
+        </p>
+        <h2
+          class="display mt-5 max-w-2xl text-[clamp(2rem,4.4vw,3.4rem)] text-white"
+        >
+          Let's find out what your site isn't telling you.
+        </h2>
+      </div>
+      <a
+        href="/audit"
+        class="btn shrink-0 bg-signal text-console hover:bg-white"
+        data-cta-id="footer_audit"
+        data-cta-location="footer"
+      >
+        <span class="btn-dot" aria-hidden="true"></span>
+        {CTA_LABEL}
+      </a>
     </div>
 
-    <nav aria-label="Footer" class="text-sm">
-      <p class="eyebrow mb-3">site_map: <b>links</b></p>
-      <ul class="space-y-2">
-        <li><a class="text-muted hover:text-accent" href="/">Home</a></li>
-        {
-          NAV.map((item) => (
-            <li>
-              <a class="text-muted hover:text-accent" href={item.href}>
-                {item.label}
-              </a>
-            </li>
-          ))
-        }
-        <li>
-          <a class="text-muted hover:text-accent" href="/audit"
-            >Get a free 5-minute tracking audit</a
-          >
-        </li>
-      </ul>
-    </nav>
+    <!-- Columns -->
+    <div class="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="max-w-xs">
+        <p class="font-semibold tracking-tight">{SITE.name}</p>
+        <p class="mt-3 text-sm text-white/55">
+          Marketing sites that measure themselves. Design, build, and
+          instrumentation in two weeks.
+        </p>
+      </div>
+
+      <nav aria-label="Footer" class="text-sm">
+        <p class="eyebrow mb-4" style="color:rgba(255,255,255,0.5)">
+          site_map: <b style="color:var(--color-signal)">links</b>
+        </p>
+        <ul class="space-y-2.5">
+          <li>
+            <a class="text-white/65 transition-colors hover:text-signal" href="/"
+              >Home</a
+            >
+          </li>
+          {
+            NAV.map((item) => (
+              <li>
+                <a
+                  class="text-white/65 transition-colors hover:text-signal"
+                  href={item.href}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="text-sm">
+        <p class="eyebrow mb-4" style="color:rgba(255,255,255,0.5)">
+          contact: <b style="color:var(--color-signal)">open</b>
+        </p>
+        <a
+          class="font-mono text-white/80 transition-colors hover:text-signal"
+          href={`mailto:${SITE.email}`}>{SITE.email}</a
+        >
+        <p class="mt-3 text-white/55">{SITE.city}</p>
+        <p class="text-white/55">Works remote, US time zones</p>
+      </div>
+
+      <div class="text-sm">
+        <p class="eyebrow mb-4" style="color:rgba(255,255,255,0.5)">
+          status: <b style="color:var(--color-signal)">live</b>
+        </p>
+        <p class="font-mono text-white/60">
+          <span id="footer-uptime" class="text-signal">measuring</span> this
+          visit
+        </p>
+        <a
+          class="mt-3 inline-block font-mono text-white/60 transition-colors hover:text-signal"
+          href="/how-this-site-is-measured">how this site is measured →</a
+        >
+      </div>
+    </div>
   </div>
 
-  <div class="border-t border-line">
+  <!-- Oversized wordmark -->
+  <div
+    class="pointer-events-none select-none px-5 md:px-8"
+    aria-hidden="true"
+  >
+    <p
+      class="display -mb-[0.12em] whitespace-nowrap text-[clamp(4rem,17vw,15rem)] leading-none text-white/[0.06]"
+    >
+      Forrest Blade
+    </p>
+  </div>
+
+  <div class="border-t border-white/12">
     <div
-      class="mx-auto flex max-w-[1200px] flex-col gap-2 px-5 py-6 text-xs text-muted md:flex-row md:items-center md:justify-between md:px-8"
+      class="mx-auto flex max-w-[var(--shell)] flex-col gap-2 px-5 py-6 font-mono text-xs text-white/45 md:flex-row md:items-center md:justify-between md:px-8"
     >
       <p>&copy; {year} {SITE.name}. Built and instrumented by hand.</p>
-      <p class="font-mono">
-        <a class="hover:text-accent" href="/how-this-site-is-measured"
-          >How this site is measured</a
-        >
-      </p>
+      <p>McKinney, TX · 33.1976° N, 96.6153° W</p>
     </div>
   </div>
 </footer>
+
+<script>
+  // Tiny "measuring" ticker in the footer status — counts seconds across the
+  // whole visit. The start time is persisted in sessionStorage so a full-page
+  // navigation does not reset it.
+  const el = document.getElementById("footer-uptime");
+  if (el) {
+    const KEY = "fb_visit_start";
+    let start = Number(sessionStorage.getItem(KEY));
+    if (!start || Number.isNaN(start)) {
+      start = Date.now();
+      try {
+        sessionStorage.setItem(KEY, String(start));
+      } catch (e) {}
+    }
+    const render = () => {
+      el.textContent = `${Math.floor((Date.now() - start) / 1000)}s`;
+    };
+    render();
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setInterval(render, 1000);
+    }
+  }
+</script>

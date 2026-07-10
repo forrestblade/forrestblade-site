@@ -4,6 +4,7 @@ import Section from "../components/Section.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import EventTable from "../components/EventTable.astro";
 import CtaButton from "../components/CtaButton.astro";
+import Reveal from "../components/Reveal.astro";
 import { NOT_COLLECTED } from "../lib/eventSpec";
 import { SITE } from "../lib/site";
 
@@ -32,31 +33,38 @@ const tools = [
 ---
 
 <BaseLayout title={title} description={description} ogImage="/og/measured.png">
-  <Section width="narrow" class="pt-14 md:pt-20">
-    <p class="font-mono text-sm text-accent">
-      Every client gets a document like this.
-    </p>
-    <h1 class="mt-4 text-4xl font-semibold md:text-5xl">
+  <Section width="narrow" class="pt-12 md:pt-16">
+    <Reveal>
+      <p class="font-mono text-sm text-accent">
+        Every client gets a document like this.
+      </p>
+    </Reveal>
+    <Reveal as="h1" delay={80} class="display mt-5 text-[length:var(--text-display)]">
       How this site is measured
-    </h1>
-    <p class="mt-6 text-lg text-muted">
-      This is the tracking plan for this site, published in full. It is the same
-      document I write for every client, in the same format. If a marketing page
-      is going to measure itself, it should be willing to show its work.
-    </p>
+    </Reveal>
+    <Reveal delay={140}>
+      <p class="mt-6 text-lg text-muted">
+        This is the tracking plan for this site, published in full. It is the
+        same document I write for every client, in the same format. If a
+        marketing page is going to measure itself, it should be willing to show
+        its work.
+      </p>
+    </Reveal>
   </Section>
 
   <Section width="narrow" class="py-8">
-    <Eyebrow event="section_view" value="event_spec" />
-    <h2 class="mt-4 text-3xl">The event spec</h2>
-    <p class="mt-4 text-muted">
-      Every event fired on this site, what triggers it, the parameters it
-      carries, and the GA4 event it maps to. The console panel on the home page
-      prints these live as you browse.
-    </p>
-    <div class="mt-8">
+    <Reveal>
+      <Eyebrow event="section_view" value="event_spec" />
+      <h2 class="mt-4 text-[length:var(--text-section)]">The event spec</h2>
+      <p class="mt-4 text-muted">
+        Every event fired on this site, what triggers it, the parameters it
+        carries, and the GA4 event it maps to. The console panel on the home
+        page prints these live as you browse.
+      </p>
+    </Reveal>
+    <Reveal delay={80} class="mt-8 rounded-2xl border border-line bg-white/40 p-4 md:p-6">
       <EventTable />
-    </div>
+    </Reveal>
     <p class="mt-4 font-mono text-xs text-muted">
       form_submit maps to <b class="text-accent">generate_lead</b>, marked as a
       key event in GA4.
@@ -64,60 +72,66 @@ const tools = [
   </Section>
 
   <Section width="narrow" class="py-8">
-    <Eyebrow event="section_view" value="consent" />
-    <h2 class="mt-4 text-3xl">The consent approach, in plain language</h2>
-    <div class="prose mt-4">
-      <p>
-        Before you choose anything, nothing is sent. Consent Mode v2 loads with
-        every storage type set to denied, so Google's tags hold back and no
-        analytics or advertising cookies are set. That happens before Google Tag
-        Manager even finishes loading.
-      </p>
-      <p>
-        You get a small banner, not a wall you have to fight through. Two
-        buttons, Accept and Decline, both real. If you accept, I update consent
-        to granted and analytics starts. If you decline, it stays off and the
-        site works exactly the same. Your choice is stored in a first-party
-        cookie for twelve months so you are not asked again.
-      </p>
-      <p>
-        The console panel on the home page shows this honestly. Before you
-        accept, events read <code>queued: consent pending</code>. After you
-        accept, they read <code>pushed</code>. Nothing is hidden and nothing
-        fires early.
-      </p>
-    </div>
+    <Reveal>
+      <Eyebrow event="section_view" value="consent" />
+      <h2 class="mt-4 text-[length:var(--text-section)]">
+        The consent approach, in plain language
+      </h2>
+      <div class="prose mt-4">
+        <p>
+          Before you choose anything, nothing is sent. Consent Mode v2 loads
+          with every storage type set to denied, so Google's tags hold back and
+          no analytics or advertising cookies are set. That happens before
+          Google Tag Manager even finishes loading.
+        </p>
+        <p>
+          You get a small banner, not a wall you have to fight through. Two
+          buttons, Accept and Decline, both real. If you accept, I update
+          consent to granted and analytics starts. If you decline, it stays off
+          and the site works exactly the same. Your choice is stored in a
+          first-party cookie for twelve months so you are not asked again.
+        </p>
+        <p>
+          The console panel on the home page shows this honestly. Before you
+          accept, events read <code>queued: consent pending</code>. After you
+          accept, they read <code>pushed</code>. Nothing is hidden and nothing
+          fires early.
+        </p>
+      </div>
+    </Reveal>
   </Section>
 
   <Section width="narrow" class="py-8">
-    <Eyebrow event="section_view" value="tools" />
-    <h2 class="mt-4 text-3xl">The tools</h2>
-    <div class="mt-8 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
+    <Reveal>
+      <Eyebrow event="section_view" value="tools" />
+      <h2 class="mt-4 text-[length:var(--text-section)]">The tools</h2>
+    </Reveal>
+    <div class="mt-8 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
       {
-        tools.map((t) => (
-          <div class="bg-paper p-6">
+        tools.map((t, i) => (
+          <Reveal as="div" delay={(i % 2) * 60} class="card bg-paper p-6">
             <p class="font-mono text-sm font-medium text-accent">{t.name}</p>
             <p class="mt-2 text-sm text-muted">{t.role}</p>
-          </div>
+          </Reveal>
         ))
       }
     </div>
   </Section>
 
   <Section width="narrow" class="py-8">
-    <Eyebrow event="section_view" value="not_collected" />
-    <h2 class="mt-4 text-3xl">What is not collected</h2>
-    <ul class="prose mt-4">
-      {NOT_COLLECTED.map((line) => <li>{line}</li>)}
-    </ul>
-    <p class="mt-6 text-sm text-muted">
-      Questions about any of this go to
-      <a class="text-accent hover:underline" href={`mailto:${SITE.email}`}
-        >{SITE.email}</a
-      >.
-    </p>
-    <div class="mt-8">
-      <CtaButton ctaId="measured_audit" ctaLocation="measured" />
-    </div>
+    <Reveal>
+      <Eyebrow event="section_view" value="not_collected" />
+      <h2 class="mt-4 text-[length:var(--text-section)]">What is not collected</h2>
+      <ul class="prose mt-4">
+        {NOT_COLLECTED.map((line) => <li>{line}</li>)}
+      </ul>
+      <p class="mt-6 text-sm text-muted">
+        Questions about any of this go to
+        <a class="link-underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+      </p>
+      <div class="mt-8">
+        <CtaButton ctaId="measured_audit" ctaLocation="measured" />
+      </div>
+    </Reveal>
   </Section>
 </BaseLayout>

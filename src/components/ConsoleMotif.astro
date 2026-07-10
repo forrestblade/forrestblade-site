@@ -1,9 +1,9 @@
 ---
-// Signature element (hero only). A dark console panel that prints the
-// visitor's OWN dataLayer events in real time. Before consent, events show a
-// "queued: consent pending" suffix and nothing is sent anywhere. After
-// consent they show "pushed". This makes the consent implementation visible
-// and honest. Vanilla JS, capped at the last 6 events, reduced-motion aware.
+// Signature element. A dark console panel that prints the visitor's OWN
+// dataLayer events in real time. Before consent, events show a
+// "queued: consent pending" suffix and nothing is sent anywhere. After consent
+// they show "pushed". This makes the consent implementation visible and honest.
+// Vanilla JS, capped at the last 6 events, reduced-motion aware.
 ---
 
 <figure
@@ -12,20 +12,23 @@
   role="group"
 >
   <figcaption class="console-bar">
-    <span class="console-dot" aria-hidden="true"></span>
+    <span class="console-traffic" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
     <span class="console-title">dataLayer.stream</span>
     <span id="console-state" class="console-badge">consent: denied</span>
   </figcaption>
 
   <p class="sr-only">
     This panel demonstrates the site's own analytics. It lists the dataLayer
-    events fired during your visit. Nothing is sent until you accept the
-    consent banner.
+    events fired during your visit. Nothing is sent until you accept the consent
+    banner.
   </p>
 
   <ol id="console-lines" class="console-lines" aria-hidden="true"></ol>
 
   <p class="console-foot">
+    <span class="console-cursor" aria-hidden="true"></span>
     These are your events, printed as they fire. Until you accept, they are
     queued and nothing leaves your browser.
   </p>
@@ -41,42 +44,45 @@
     margin: 0;
     width: 100%;
     max-width: 100%;
-    background: var(--color-console);
-    border: 1px solid rgba(62, 207, 142, 0.18);
-    border-radius: 10px;
+    position: relative;
+    background:
+      radial-gradient(
+        120% 100% at 100% 0%,
+        rgba(67, 224, 139, 0.08),
+        transparent 60%
+      ),
+      var(--color-console);
+    border: 1px solid rgba(67, 224, 139, 0.2);
+    border-radius: 14px;
     overflow: hidden;
     font-family: var(--font-mono);
-    box-shadow: 0 24px 60px -30px rgba(16, 18, 20, 0.55);
+    box-shadow: 0 40px 80px -40px rgba(11, 13, 12, 0.7);
   }
   .console-bar {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
-    padding: 0.7rem 0.9rem;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    gap: 0.7rem;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.02);
   }
-  .console-dot {
-    width: 0.55rem;
-    height: 0.55rem;
+  .console-traffic {
+    display: inline-flex;
+    gap: 0.35rem;
+  }
+  .console-traffic span {
+    width: 0.6rem;
+    height: 0.6rem;
     border-radius: 50%;
-    background: var(--color-signal);
-    box-shadow: 0 0 0 0 rgba(62, 207, 142, 0.6);
-    animation: pulse 2.4s ease-out infinite;
+    background: rgba(255, 255, 255, 0.16);
   }
-  @keyframes pulse {
-    0% {
-      box-shadow: 0 0 0 0 rgba(62, 207, 142, 0.5);
-    }
-    70% {
-      box-shadow: 0 0 0 7px rgba(62, 207, 142, 0);
-    }
-    100% {
-      box-shadow: 0 0 0 0 rgba(62, 207, 142, 0);
-    }
+  .console-traffic span:first-child {
+    background: var(--color-signal);
+    box-shadow: 0 0 8px rgba(67, 224, 139, 0.7);
   }
   .console-title {
     color: #cfd3d6;
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: 500;
     letter-spacing: 0.02em;
   }
@@ -84,33 +90,36 @@
     margin-left: auto;
     color: #aeb3b7;
     font-size: 0.72rem;
+    padding: 0.15rem 0.55rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 999px;
   }
   .console-lines {
     list-style: none;
     margin: 0;
-    padding: 0.9rem;
-    min-height: 12.5rem;
+    padding: 1rem 1.1rem;
+    min-height: 15rem;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    gap: 0.35rem;
-    font-size: 0.78rem;
+    gap: 0.4rem;
+    font-size: 0.8rem;
     line-height: 1.5;
     overflow: hidden;
   }
   @media (max-width: 640px) {
     .console-bar,
     .console-foot {
-      padding-left: 0.75rem;
-      padding-right: 0.75rem;
+      padding-left: 0.8rem;
+      padding-right: 0.8rem;
     }
     .console-lines {
-      padding: 0.75rem;
-      min-height: 9.5rem;
-      font-size: 0.7rem;
+      padding: 0.8rem;
+      min-height: 11rem;
+      font-size: 0.72rem;
     }
     .console-title {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
     }
     .console-badge {
       font-size: 0.66rem;
@@ -121,6 +130,24 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    opacity: 0;
+    animation: consoleIn 0.4s var(--ease-out) forwards;
+  }
+  @keyframes consoleIn {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .console-lines li {
+      animation: none;
+      opacity: 1;
+    }
   }
   .console-time {
     color: #8b9299;
@@ -133,18 +160,43 @@
     color: #9aa0a6;
   }
   .console-suffix-queued {
-    color: #d9a441;
+    color: #e0b341;
   }
   .console-suffix-pushed {
     color: var(--color-signal);
   }
   .console-foot {
     margin: 0;
-    padding: 0.7rem 0.9rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.8rem 1.1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
     color: #8b9096;
     font-size: 0.72rem;
     line-height: 1.5;
+  }
+  .console-cursor {
+    width: 0.5rem;
+    height: 0.9rem;
+    flex-shrink: 0;
+    background: var(--color-signal);
+    animation: blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink {
+    0%,
+    50% {
+      opacity: 1;
+    }
+    50.01%,
+    100% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .console-cursor {
+      animation: none;
+    }
   }
   .sr-only {
     position: absolute;

@@ -1,0 +1,26 @@
+---
+/**
+ * Infinite ticker. Two identical tracks sit side by side; both translateX(-100%)
+ * so the loop is seamless. Pauses on hover, disabled under reduced-motion.
+ */
+interface Props {
+  items: string[];
+  class?: string;
+}
+const { items, class: cls = "" } = Astro.props;
+---
+
+<div class:list={["marquee", cls]} aria-hidden="true">
+  {
+    [0, 1].map(() => (
+      <div class="marquee__track">
+        {items.map((item) => (
+          <span class="flex items-center gap-2.5 font-mono text-sm tracking-tight text-ink/70">
+            <span class="text-signal">◆</span>
+            {item}
+          </span>
+        ))}
+      </div>
+    ))
+  }
+</div>

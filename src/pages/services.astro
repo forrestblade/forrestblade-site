@@ -4,6 +4,7 @@ import Section from "../components/Section.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import CtaButton from "../components/CtaButton.astro";
 import Faq from "../components/Faq.astro";
+import Reveal from "../components/Reveal.astro";
 import { SITE } from "../lib/site";
 
 const title = "Services | Forrest Blade";
@@ -62,72 +63,96 @@ const faqs = [
 ---
 
 <BaseLayout title={title} description={description} ogImage="/og/services.png">
-  <Section class="pt-14 md:pt-20">
-    <Eyebrow event="section_view" value="services" />
-    <h1 class="mt-4 max-w-3xl text-4xl font-semibold md:text-5xl">
+  <!-- Hero -->
+  <Section class="pt-12 md:pt-16">
+    <Reveal>
+      <Eyebrow event="section_view" value="services" />
+    </Reveal>
+    <Reveal as="h1" delay={80} class="display mt-6 max-w-4xl text-[length:var(--text-display)]">
       Five pages, two weeks, measured from the first commit.
-    </h1>
-    <p class="mt-6 max-w-2xl text-lg text-muted">
-      One package, one price, decided before we start. Here is exactly what is in
-      it and what it costs.
-    </p>
-    <div class="mt-8">
+    </Reveal>
+    <Reveal delay={140} class="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <p class="max-w-xl text-lg text-muted">
+        One package, one price, decided before we start. Here is exactly what is
+        in it and what it costs.
+      </p>
       <CtaButton ctaId="services_hero_audit" ctaLocation="services_hero" />
-    </div>
+    </Reveal>
   </Section>
 
-  <Section class="py-8 md:py-12">
-    <Eyebrow event="section_view" value="whats_included" />
-    <h2 class="mt-4 text-3xl md:text-4xl">What is included</h2>
-    <div class="mt-10 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-2">
+  <!-- What's included -->
+  <Section class="py-8 md:py-14">
+    <Reveal class="flex items-baseline gap-4 border-b border-line pb-6">
+      <Eyebrow event="section_view" value="whats_included" />
+    </Reveal>
+    <h2 class="sr-only">What is included</h2>
+    <div class="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-2">
       {
-        included.map((item) => (
-          <div class="bg-paper p-6">
-            <h3 class="text-lg font-semibold">{item.h}</h3>
-            <p class="mt-2 text-sm text-muted">{item.b}</p>
-          </div>
+        included.map((item, i) => (
+          <Reveal as="div" delay={(i % 2) * 60} class="card bg-paper p-7 md:p-9">
+            <div class="flex items-baseline justify-between">
+              <span class="index-num text-2xl">0{i + 1}</span>
+              <span class="h-2 w-2 rounded-full bg-signal" aria-hidden="true" />
+            </div>
+            <h3 class="mt-5 text-xl font-semibold">{item.h}</h3>
+            <p class="mt-2.5 text-muted">{item.b}</p>
+          </Reveal>
         ))
       }
     </div>
   </Section>
 
-  <!-- Founding pricing, stated plainly -->
-  <Section class="py-8 md:py-12">
-    <div class="rounded-lg border border-accent/30 bg-white/50 p-8 md:p-12">
-      <Eyebrow event="section_view" value="founding_pricing" />
-      <h2 class="mt-4 text-3xl md:text-4xl">Founding pricing</h2>
-      <p class="mt-5 max-w-2xl text-muted">
-        My first two clients pay
-        <span class="font-semibold text-ink">{SITE.price}</span> for the whole
-        package. In return I ask for a written testimonial once the site is live
-        and you have watched it work. After those two, the price goes up. That is
-        the entire offer.
-      </p>
-      <ul class="mt-6 grid gap-3 text-sm md:grid-cols-3">
-        <li class="rounded border border-line p-4">
-          <p class="font-mono text-xs text-accent">price</p>
-          <p class="mt-1 text-lg font-semibold">{SITE.price} flat</p>
-        </li>
-        <li class="rounded border border-line p-4">
-          <p class="font-mono text-xs text-accent">timeline</p>
-          <p class="mt-1 text-lg font-semibold">Two weeks</p>
-        </li>
-        <li class="rounded border border-line p-4">
-          <p class="font-mono text-xs text-accent">spots</p>
-          <p class="mt-1 text-lg font-semibold">First two clients</p>
-        </li>
-      </ul>
-      <div class="mt-8">
-        <CtaButton ctaId="pricing_audit" ctaLocation="pricing" />
+  <!-- Founding pricing -->
+  <Section class="py-8 md:py-14">
+    <Reveal class="grid gap-10 overflow-hidden rounded-3xl bg-console p-8 text-white md:grid-cols-[1fr_0.9fr] md:p-14">
+      <div>
+        <p class="font-mono text-xs text-signal">section_view: founding_pricing</p>
+        <h2 class="display mt-5 text-[length:var(--text-display)] text-white">
+          Founding pricing
+        </h2>
+        <p class="mt-6 max-w-md text-white/70">
+          My first two clients pay
+          <span class="font-semibold text-signal">{SITE.price}</span> for the
+          whole package. In return I ask for a written testimonial once the site
+          is live and you have watched it work. After those two, the price goes
+          up. That is the entire offer.
+        </p>
+        <div class="mt-9">
+          <CtaButton
+            ctaId="pricing_audit"
+            ctaLocation="pricing"
+            class="bg-signal text-console hover:bg-white"
+          />
+        </div>
       </div>
-    </div>
+
+      <ul class="grid content-start gap-4">
+        {
+          [
+            ["price", `${SITE.price} flat`],
+            ["timeline", "Two weeks"],
+            ["spots", "First two clients"],
+          ].map(([k, v]) => (
+            <li class="flex items-center justify-between border-b border-white/12 pb-4">
+              <span class="font-mono text-xs text-white/50">{k}</span>
+              <span class="display text-2xl md:text-3xl">{v}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </Reveal>
   </Section>
 
-  <Section class="py-8 md:py-12">
-    <Eyebrow event="section_view" value="faq" />
-    <h2 class="mt-4 text-3xl md:text-4xl">Short FAQ</h2>
-    <div class="mt-8 max-w-3xl">
-      <Faq items={faqs} />
+  <!-- FAQ -->
+  <Section class="py-8 md:py-14">
+    <div class="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+      <Reveal>
+        <Eyebrow event="section_view" value="faq" />
+        <h2 class="mt-5 text-[length:var(--text-section)]">Short FAQ</h2>
+      </Reveal>
+      <Reveal delay={100} class="max-w-3xl">
+        <Faq items={faqs} />
+      </Reveal>
     </div>
   </Section>
 </BaseLayout>

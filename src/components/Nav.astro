@@ -4,14 +4,21 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isActive = (href: string) => path === href || path.startsWith(href + "/");
 ---
 
-<header class="border-b border-line">
+<header
+  id="site-header"
+  class="sticky top-0 z-40 border-b border-transparent transition-colors duration-300"
+>
   <nav
-    class="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-5 py-4 md:px-8"
+    class="mx-auto flex max-w-[var(--shell)] items-center justify-between gap-4 px-5 py-3.5 md:px-8"
     aria-label="Primary"
   >
-    <a href="/" class="group flex items-center gap-2.5" aria-label="Forrest Blade, home">
+    <a
+      href="/"
+      class="group flex items-center gap-2.5"
+      aria-label="Forrest Blade, home"
+    >
       <span
-        class="grid h-7 w-7 place-items-center rounded bg-console font-mono text-[0.7rem] font-semibold text-signal"
+        class="grid h-8 w-8 place-items-center rounded-md bg-console font-mono text-[0.72rem] font-semibold text-signal transition-transform duration-300 group-hover:rotate-6"
         aria-hidden="true">fb</span
       >
       <span class="font-semibold tracking-tight">{SITE.name}</span>
@@ -20,7 +27,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
     <button
       type="button"
       id="nav-toggle"
-      class="inline-flex items-center gap-2 rounded border border-line px-3 py-2 font-mono text-xs sm:hidden"
+      class="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-2 font-mono text-xs sm:hidden"
       aria-expanded="false"
       aria-controls="nav-menu"
     >
@@ -29,19 +36,22 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
 
     <ul
       id="nav-menu"
-      class="hidden w-full flex-col gap-1 py-2 sm:flex sm:w-auto sm:flex-row sm:items-center sm:gap-6 sm:py-0"
+      class="hidden w-full flex-col gap-1 py-2 sm:flex sm:w-auto sm:flex-row sm:items-center sm:gap-7 sm:py-0"
     >
       {
-        NAV.map((item) => (
+        NAV.map((item, i) => (
           <li>
             <a
               href={item.href}
               class:list={[
-                "block rounded px-1 py-2 text-sm hover:text-accent sm:py-0",
-                isActive(item.href) ? "text-accent" : "text-muted",
+                "group flex items-center gap-2 rounded px-1 py-2 text-sm transition-colors hover:text-ink sm:py-0",
+                isActive(item.href) ? "text-ink" : "text-muted",
               ]}
               aria-current={isActive(item.href) ? "page" : undefined}
             >
+              <span class="font-mono text-[0.65rem] text-accent/70">
+                0{i + 1}
+              </span>
               {item.label}
             </a>
           </li>
@@ -50,10 +60,11 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
       <li class="pt-2 sm:pt-0">
         <a
           href={CTA_HREF}
-          class="inline-flex rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-ink"
+          class="btn btn-primary text-sm"
           data-cta-id="nav_audit"
           data-cta-location="nav"
         >
+          <span class="btn-dot" aria-hidden="true"></span>
           {CTA_LABEL}
         </a>
       </li>
@@ -64,8 +75,22 @@ const isActive = (href: string) => path === href || path.startsWith(href + "/");
 <script>
   const toggle = document.getElementById("nav-toggle");
   const menu = document.getElementById("nav-menu");
+  const header = document.getElementById("site-header");
+
   toggle?.addEventListener("click", () => {
     const open = menu?.classList.toggle("hidden") === false;
     toggle.setAttribute("aria-expanded", String(open));
   });
+
+  // Scroll state: solidify the header once the page moves.
+  const onScroll = () => {
+    if (!header) return;
+    if (window.scrollY > 8) {
+      header.classList.add("border-line", "bg-paper/80", "backdrop-blur-md");
+    } else {
+      header.classList.remove("border-line", "bg-paper/80", "backdrop-blur-md");
+    }
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
 </script>

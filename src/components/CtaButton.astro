@@ -20,19 +20,15 @@ const {
   class: className = "",
 } = Astro.props;
 
-const base =
-  "inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-[0.95rem] font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2";
-const styles =
-  variant === "primary"
-    ? "bg-accent text-white hover:bg-accent-ink"
-    : "border border-line text-ink hover:border-accent hover:text-accent";
+const styles = variant === "primary" ? "btn-primary" : "btn-secondary";
 ---
 
 <a
   href={href}
-  class:list={[base, styles, className]}
+  class:list={["btn", styles, className]}
   data-cta-id={ctaId}
   data-cta-location={ctaLocation}
 >
+  <span class="btn-dot" aria-hidden="true"></span>
   {label}
 </a>

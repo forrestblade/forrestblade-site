@@ -2,33 +2,45 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
 import CtaButton from "../components/CtaButton.astro";
+import Reveal from "../components/Reveal.astro";
 
 const title = "Page not found | Forrest Blade";
 const description = "That page does not exist. Here is the way back.";
+
+const links = [
+  ["/", "Home"],
+  ["/services", "Services"],
+  ["/about", "About"],
+  ["/how-this-site-is-measured", "How this site is measured"],
+];
 ---
 
 <BaseLayout title={title} description={description} noindex={true}>
-  <Section width="narrow" class="pt-20 md:pt-28">
-    <p class="font-mono text-sm text-accent">status: 404</p>
-    <h1 class="mt-4 text-4xl font-semibold md:text-5xl">
-      This page is not here.
-    </h1>
-    <p class="mt-6 text-lg text-muted">
-      The link is broken or the page moved. Nothing tragic. Here is the way back
-      to the parts that work.
-    </p>
-    <ul class="mt-8 grid gap-2 text-sm">
-      <li><a class="font-medium text-accent hover:underline" href="/">Home</a></li>
-      <li><a class="font-medium text-accent hover:underline" href="/services">Services</a></li>
-      <li><a class="font-medium text-accent hover:underline" href="/about">About</a></li>
-      <li>
-        <a class="font-medium text-accent hover:underline" href="/how-this-site-is-measured"
-          >How this site is measured</a
-        >
-      </li>
-    </ul>
-    <div class="mt-10">
+  <Section width="narrow" class="pt-16 md:pt-24">
+    <Reveal>
+      <p class="font-mono text-sm text-accent">status: 404</p>
+      <p class="display mt-4 text-[clamp(5rem,20vw,12rem)] leading-none text-accent/15">
+        404
+      </p>
+      <h1 class="display mt-2 text-[length:var(--text-display)]">
+        This page is not here.
+      </h1>
+      <p class="mt-6 text-lg text-muted">
+        The link is broken or the page moved. Nothing tragic. Here is the way
+        back to the parts that work.
+      </p>
+    </Reveal>
+    <Reveal delay={100} class="mt-8 grid gap-2 text-sm">
+      {
+        links.map(([href, label]) => (
+          <a class="link-underline w-fit font-medium" href={href}>
+            {label}
+          </a>
+        ))
+      }
+    </Reveal>
+    <Reveal delay={160} class="mt-10">
       <CtaButton ctaId="notfound_audit" ctaLocation="404" />
-    </div>
+    </Reveal>
   </Section>
 </BaseLayout>

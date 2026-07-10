@@ -1,0 +1,19 @@
+---
+/**
+ * Scroll-reveal wrapper. Adds [data-reveal]; a global IntersectionObserver in
+ * BaseLayout toggles .is-visible. Falls back to visible if JS is off (gated on
+ * html.reveal-ready) and is disabled under prefers-reduced-motion.
+ */
+interface Props {
+  as?: string;
+  delay?: number;
+  class?: string;
+}
+const { as = "div", delay = 0, class: cls = "" } = Astro.props;
+const Tag = as as any;
+const style = delay ? `transition-delay:${delay}ms` : undefined;
+---
+
+<Tag data-reveal class={cls} style={style}>
+  <slot />
+</Tag>

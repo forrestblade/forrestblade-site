@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
 import Eyebrow from "../components/Eyebrow.astro";
+import Reveal from "../components/Reveal.astro";
 import { SITE } from "../lib/site";
 
 const title = "Get a free 5-minute tracking audit | Forrest Blade";
@@ -9,122 +10,140 @@ const description =
   "Tell me your site and I will send back a short, honest look at what your current setup does and does not track. No pitch deck, no obligation.";
 
 const field =
-  "mt-1.5 w-full rounded-md border border-line bg-white/60 px-3.5 py-2.5 text-ink placeholder:text-muted/70 focus-visible:border-accent";
+  "mt-1.5 w-full rounded-xl border border-line bg-white/60 px-4 py-3 text-ink placeholder:text-muted/70 transition-colors focus-visible:border-accent";
+
+const promises = [
+  "A plain-language read on what fires and what does not",
+  "Where you are losing attribution today",
+  "No deck, no obligation, usually within one business day",
+];
 ---
 
 <BaseLayout title={title} description={description} ogImage="/og/audit.png">
-  <Section width="narrow" class="pt-14 md:pt-20">
-    <Eyebrow event="section_view" value="audit" />
-    <h1 class="mt-4 text-4xl font-semibold md:text-5xl">
-      Get a free 5-minute tracking audit
-    </h1>
-    <p class="mt-6 max-w-2xl text-lg text-muted">
-      Send me your site. I will look at what fires, what does not, and where
-      you are losing attribution, then reply with the short version in plain
-      language. No deck, no obligation, usually within one business day.
-    </p>
-
-    <form
-      id="audit-form"
-      method="POST"
-      action="/api/audit"
-      class="mt-10 grid max-w-xl gap-5"
-      novalidate
-    >
-      <div>
-        <label for="name" class="text-sm font-medium">Name</label>
-        <input
-          id="name"
-          name="name"
-          type="text"
-          required
-          autocomplete="name"
-          class={field}
-        />
-      </div>
-
-      <div>
-        <label for="email" class="text-sm font-medium">Email</label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          required
-          autocomplete="email"
-          class={field}
-        />
-      </div>
-
-      <div>
-        <label for="company" class="text-sm font-medium">Company</label>
-        <input
-          id="company"
-          name="company"
-          type="text"
-          required
-          autocomplete="organization"
-          class={field}
-        />
-      </div>
-
-      <div>
-        <label for="website" class="text-sm font-medium">Website URL</label>
-        <input
-          id="website"
-          name="website"
-          type="url"
-          required
-          inputmode="url"
-          placeholder="https://"
-          autocomplete="url"
-          class={field}
-        />
-      </div>
-
-      <div>
-        <label for="message" class="text-sm font-medium">
-          Message <span class="font-normal text-muted">(optional)</span>
-        </label>
-        <textarea id="message" name="message" rows="4" class={field}></textarea>
-      </div>
-
-      <!-- Cloudflare Turnstile. Loaded only on this page. -->
-      <div
-        class="cf-turnstile"
-        data-sitekey={SITE.turnstileSiteKey}
-        data-theme="light"
-      >
-      </div>
-
-      <noscript>
-        <p class="text-sm text-muted">
-          This form needs JavaScript for spam protection. You can also email me
-          directly at {SITE.email}.
+  <Section class="pt-12 md:pt-16">
+    <div class="grid gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+      <!-- Pitch -->
+      <Reveal class="lg:sticky lg:top-28 lg:self-start">
+        <Eyebrow event="section_view" value="audit" />
+        <h1 class="display mt-6 text-[length:var(--text-display)]">
+          Get a free 5-minute tracking audit
+        </h1>
+        <p class="mt-6 max-w-lg text-lg text-muted">
+          Send me your site. I will look at what fires, what does not, and where
+          you are losing attribution, then reply with the short version in plain
+          language.
         </p>
-      </noscript>
+        <ul class="mt-8 grid gap-3">
+          {
+            promises.map((p) => (
+              <li class="flex items-start gap-3 text-sm">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-signal" aria-hidden="true" />
+                {p}
+              </li>
+            ))
+          }
+        </ul>
+      </Reveal>
 
-      <p
-        id="form-error"
-        role="alert"
-        hidden
-        class="text-sm text-[#b3261e]"
-      >
-      </p>
+      <!-- Form card -->
+      <Reveal delay={120} class="rounded-3xl border border-line bg-white/50 p-6 md:p-9">
+        <form
+          id="audit-form"
+          method="POST"
+          action="/api/audit"
+          class="grid gap-5"
+          novalidate
+        >
+          <div>
+            <label for="name" class="text-sm font-medium">Name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              required
+              autocomplete="name"
+              class={field}
+            />
+          </div>
 
-      <button
-        type="submit"
-        class="mt-1 inline-flex w-fit items-center justify-center rounded-md bg-accent px-5 py-3 font-medium text-white hover:bg-accent-ink"
-      >
-        Send my audit request
-      </button>
+          <div>
+            <label for="email" class="text-sm font-medium">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              class={field}
+            />
+          </div>
 
-      <p class="text-xs text-muted">
-        I use your details only to reply and to create your contact in my CRM.
-        See <a class="text-accent hover:underline" href="/how-this-site-is-measured"
-          >how this site is measured</a
-        >.
-      </p>
-    </form>
+          <div>
+            <label for="company" class="text-sm font-medium">Company</label>
+            <input
+              id="company"
+              name="company"
+              type="text"
+              required
+              autocomplete="organization"
+              class={field}
+            />
+          </div>
+
+          <div>
+            <label for="website" class="text-sm font-medium">Website URL</label>
+            <input
+              id="website"
+              name="website"
+              type="url"
+              required
+              inputmode="url"
+              placeholder="https://"
+              autocomplete="url"
+              class={field}
+            />
+          </div>
+
+          <div>
+            <label for="message" class="text-sm font-medium">
+              Message <span class="font-normal text-muted">(optional)</span>
+            </label>
+            <textarea id="message" name="message" rows="4" class={field}></textarea>
+          </div>
+
+          <!-- Cloudflare Turnstile. Loaded only on this page. -->
+          <div
+            class="cf-turnstile"
+            data-sitekey={SITE.turnstileSiteKey}
+            data-theme="light"
+          >
+          </div>
+
+          <noscript>
+            <p class="text-sm text-muted">
+              This form needs JavaScript for spam protection. You can also email
+              me directly at {SITE.email}.
+            </p>
+          </noscript>
+
+          <p id="form-error" role="alert" hidden class="text-sm text-[#b3261e]">
+          </p>
+
+          <button type="submit" class="btn btn-primary mt-1 w-fit">
+            <span class="btn-dot" aria-hidden="true"></span>
+            Send my audit request
+          </button>
+
+          <p class="text-xs text-muted">
+            I use your details only to reply and to create your contact in my
+            CRM. See
+            <a class="link-underline" href="/how-this-site-is-measured"
+              >how this site is measured</a
+            >.
+          </p>
+        </form>
+      </Reveal>
+    </div>
   </Section>
 
   <script

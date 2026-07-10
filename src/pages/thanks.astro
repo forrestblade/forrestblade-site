@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
+import Reveal from "../components/Reveal.astro";
 import { SITE } from "../lib/site";
 
 const title = "Request received | Forrest Blade";
@@ -10,28 +11,32 @@ const description =
 
 <BaseLayout title={title} description={description} noindex={true}>
   <Section width="narrow" class="pt-20 md:pt-28">
-    <p class="font-mono text-sm text-accent">form_submit: generate_lead</p>
-    <h1 class="mt-4 text-4xl font-semibold md:text-5xl">Request received.</h1>
-    <p class="mt-6 text-lg text-muted">
-      Thank you. Your audit request came through and I have it. I reply within
-      one business day, usually sooner, with a short and honest read on what your
-      current setup tracks and where it is leaking attribution.
-    </p>
-    <div class="mt-8 rounded-lg border border-line bg-white/40 p-6">
+    <Reveal>
+      <p class="font-mono text-sm text-signal">
+        <span class="text-accent">form_submit</span> → generate_lead → pushed
+      </p>
+      <h1 class="display mt-5 text-[length:var(--text-display)]">
+        Request received.
+      </h1>
+      <p class="mt-6 text-lg text-muted">
+        Thank you. Your audit request came through and I have it. I reply within
+        one business day, usually sooner, with a short and honest read on what
+        your current setup tracks and where it is leaking attribution.
+      </p>
+    </Reveal>
+    <Reveal delay={100} class="mt-8 rounded-2xl border border-line bg-white/40 p-6">
       <p class="text-sm text-muted">
         Nothing else is needed from you right now. If it is urgent, email me
         directly at
-        <a class="text-accent hover:underline" href={`mailto:${SITE.email}`}
-          >{SITE.email}</a
-        >.
+        <a class="link-underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.
       </p>
-    </div>
-    <div class="mt-10 flex flex-wrap gap-4 text-sm">
-      <a href="/" class="font-medium text-accent hover:underline">Back to home</a>
-      <a href="/how-this-site-is-measured" class="font-medium text-accent hover:underline"
+    </Reveal>
+    <Reveal delay={160} class="mt-10 flex flex-wrap gap-6 text-sm">
+      <a href="/" class="link-underline font-medium">Back to home</a>
+      <a href="/how-this-site-is-measured" class="link-underline font-medium"
         >See how this site is measured</a
       >
-    </div>
+    </Reveal>
   </Section>
 
   <!-- Fires form_submit exactly once on the thanks page load after a submit. -->

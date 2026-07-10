@@ -4,6 +4,8 @@ import Section from "../components/Section.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import CtaButton from "../components/CtaButton.astro";
 import ConsoleMotif from "../components/ConsoleMotif.astro";
+import Marquee from "../components/Marquee.astro";
+import Reveal from "../components/Reveal.astro";
 import { SITE, CTA_LABEL } from "../lib/site";
 
 const title = "Forrest Blade | Marketing sites that measure themselves";
@@ -48,18 +50,49 @@ const steps = [
     body: "You get the site, the code, the accounts, and the tracking plan, all in your name. If we never talk again, nothing breaks and nothing is tied to me.",
   },
 ];
+
+const stats = [
+  { value: SITE.years, suffix: "", label: "years in martech + frontend" },
+  { value: 5, suffix: "", label: "pages, hand-built" },
+  { value: 2, suffix: "wk", label: "from kickoff to handoff" },
+  { value: 6, suffix: "", label: "events tracked, all documented" },
+];
+
+const ticker = [
+  "consent_default: denied",
+  "cta_click",
+  "GA4 through GTM",
+  "scroll_depth: 50",
+  "Consent Mode v2",
+  "form_submit → generate_lead",
+  "outbound_click",
+  "CRM-connected forms",
+  "tracking plan handoff",
+];
+
+const included = [
+  ["Design and build", "Five pages, hand-built for your business. No page builder to untangle later."],
+  ["GA4 through GTM", "One container runs everything. No stray snippets left on the page."],
+  ["Consent Mode v2", "Nothing loads until a visitor opts in. Their choice sticks for a year."],
+  ["CRM-connected forms", "Checked on the server, spam-filtered, written into your CRM with the message."],
+  ["SEO basics", "Titles, descriptions, canonicals, sitemap, structured data. No ranking promises."],
+  ["Tracking plan handoff", "A short doc listing every event and what it means. It is yours."],
+];
 ---
 
 <BaseLayout title={title} description={description} ogImage="/og/home.png">
-  <!-- Hero -->
-  <Section id="hero" class="pt-12 md:pt-16">
-    <div class="grid items-start gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-      <div>
-        <Eyebrow event="section_view" value="the_offer" />
-        <h1 class="mt-4 text-[length:var(--text-hero)] font-semibold leading-[1.04]">
-          Marketing sites that measure themselves.
-        </h1>
-        <p class="mt-6 max-w-xl text-lg text-ink/85">
+  <!-- ============================================================ HERO -->
+  <Section id="hero" class="pt-10 md:pt-14">
+    <Reveal>
+      <Eyebrow event="section_view" value="the_offer" />
+    </Reveal>
+    <Reveal as="h1" delay={80} class="display mt-6 text-[length:var(--text-hero)]">
+      Marketing sites that <span class="hl">measure themselves</span>.
+    </Reveal>
+
+    <div class="mt-12 grid items-start gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+      <Reveal delay={120}>
+        <p class="max-w-xl text-lg text-ink/80 md:text-xl">
           I build five-page marketing sites in two weeks, then wire the tracking
           myself so your forms, GA4, and CRM report the same numbers. You get a
           plan that spells out every event, so anyone can pick it up later.
@@ -68,138 +101,234 @@ const steps = [
           <CtaButton ctaId="hero_audit" ctaLocation="hero" />
           <a
             href="/services"
-            class="text-sm font-medium text-accent underline-offset-4 hover:underline"
+            class="link-underline text-sm font-medium"
             data-cta-id="hero_services"
             data-cta-location="hero"
           >
             See what is included
           </a>
         </div>
-        <p class="mt-8 max-w-xl border-l-2 border-line pl-4 text-sm text-muted">
+        <p class="mt-9 max-w-xl border-l-2 border-accent/40 pl-4 text-sm text-muted">
           {SITE.years} years in martech and frontend, in-house at large companies
           in hospitality and manufacturing. I have been the client on these
           projects too, so I know how they go sideways.
         </p>
-      </div>
+      </Reveal>
 
-      <div class="lg:pt-10">
+      <Reveal delay={180} class="lg:pt-2">
         <ConsoleMotif />
-      </div>
+      </Reveal>
     </div>
   </Section>
 
-  <!-- Pain: pretty sites with broken attribution -->
-  <Section id="pain" class="py-12 md:py-20">
-    <Eyebrow event="section_view" value="broken_attribution" />
-    <h2 class="mt-4 max-w-3xl text-3xl md:text-4xl">
-      Most marketing sites look fine and measure nothing.
-    </h2>
-    <p class="mt-5 max-w-2xl text-muted">
-      A site can win the design review and still not tell you which page brought
-      in a lead. Here are three ways that happens. I find at least one of them on
-      almost every site I audit, and none of them show up in a mockup.
-    </p>
+  <!-- Ticker -->
+  <div class="border-y border-line py-4">
+    <Marquee items={ticker} />
+  </div>
 
-    <div class="mt-12 grid gap-6 md:grid-cols-3">
+  <!-- =================================================== STAT TELEMETRY -->
+  <Section class="py-14 md:py-20">
+    <div class="grid gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
       {
-        failures.map((f) => (
-          <article class="rounded-lg border border-line bg-white/40 p-6">
-            <p class="font-mono text-xs text-accent">{f.key}</p>
-            <h3 class="mt-3 text-lg font-semibold">{f.title}</h3>
-            <p class="mt-3 text-sm text-muted">{f.body}</p>
-          </article>
+        stats.map((s, i) => (
+          <Reveal
+            delay={i * 80}
+            class="border-t-2 border-accent pt-4 sm:pr-6"
+          >
+            <p class="display text-5xl md:text-6xl" data-count={String(s.value)}>
+              0{s.suffix}
+            </p>
+            <p class="mt-3 max-w-[16ch] text-sm text-muted">{s.label}</p>
+          </Reveal>
         ))
       }
     </div>
   </Section>
 
-  <!-- Package summary -->
+  <!-- ========================================================= THE PAIN -->
+  <Section id="pain" class="py-12 md:py-20">
+    <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <Reveal class="lg:sticky lg:top-28 lg:self-start">
+        <Eyebrow event="section_view" value="broken_attribution" />
+        <h2 class="mt-5 text-[length:var(--text-section)]">
+          Most marketing sites look fine and measure nothing.
+        </h2>
+        <p class="mt-6 max-w-md text-muted">
+          A site can win the design review and still not tell you which page
+          brought in a lead. Here are three ways that happens. I find at least
+          one on almost every site I audit, and none of them show up in a mockup.
+        </p>
+      </Reveal>
+
+      <ol class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line">
+        {
+          failures.map((f, i) => (
+            <Reveal as="li" delay={i * 80} class="card bg-paper p-7 md:p-9">
+              <div class="flex items-baseline justify-between gap-4">
+                <span class="index-num text-2xl">0{i + 1}</span>
+                <span class="font-mono text-xs text-accent">{f.key}</span>
+              </div>
+              <h3 class="mt-4 text-xl font-semibold">{f.title}</h3>
+              <p class="mt-3 text-muted">{f.body}</p>
+            </Reveal>
+          ))
+        }
+      </ol>
+    </div>
+  </Section>
+
+  <!-- ======================================================== THE OFFER -->
   <Section id="offer" class="py-12 md:py-20">
-    <div class="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+    <Reveal class="grid gap-6 border-b border-line pb-10 md:grid-cols-[1fr_auto] md:items-end">
       <div>
         <Eyebrow event="section_view" value="package" />
-        <h2 class="mt-4 text-3xl md:text-4xl">One package. Five pages. Two weeks.</h2>
-        <p class="mt-5 max-w-md text-muted">
-          No hourly billing and no phase-two surprise. You know the pages, the
-          price, and the delivery date before we start. At the end you get the
-          documentation to run it without me.
-        </p>
-        <div class="mt-8">
+        <h2 class="mt-5 text-[length:var(--text-section)]">
+          One package. Five pages.<br class="hidden md:block" /> Two weeks.
+        </h2>
+      </div>
+      <p class="max-w-sm text-muted md:text-right">
+        No hourly billing and no phase-two surprise. You know the pages, the
+        price, and the date before we start. At the end you get the docs to run
+        it without me.
+      </p>
+    </Reveal>
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+      <ul class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+        {
+          included.map(([h, b], i) => (
+            <Reveal as="li" delay={i * 50} class="bg-paper p-6">
+              <div class="flex items-center gap-2.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true" />
+                <p class="font-medium">{h}</p>
+              </div>
+              <p class="mt-2 text-sm text-muted">{b}</p>
+            </Reveal>
+          ))
+        }
+      </ul>
+
+      <Reveal delay={120} class="flex flex-col justify-between rounded-2xl bg-console p-8 text-white md:p-10">
+        <div>
+          <p class="font-mono text-xs text-signal">founding_price</p>
+          <p class="display mt-4 text-6xl md:text-7xl">{SITE.price}</p>
+          <p class="mt-4 max-w-xs text-sm text-white/60">
+            Flat, for my first two clients, in exchange for a testimonial once
+            you have watched it work. After that, the price goes up.
+          </p>
+        </div>
+        <div class="mt-10">
           <CtaButton
             ctaId="offer_services"
             ctaLocation="offer"
             href="/services"
             label="See the full package"
-            variant="secondary"
+            class="bg-signal text-console hover:bg-white"
           />
         </div>
-      </div>
-
-      <ul class="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
-        {
-          [
-            ["Design and build", "Five pages, hand-built for your business. No page builder to untangle later."],
-            ["GA4 through GTM", "One container runs everything. No stray snippets left on the page."],
-            ["Consent Mode v2", "Nothing loads until a visitor opts in. Their choice sticks for a year."],
-            ["CRM-connected forms", "Checked on the server, spam-filtered, written into your CRM with the message."],
-            ["SEO basics", "Titles, descriptions, canonicals, sitemap, structured data. No ranking promises."],
-            ["Tracking plan handoff", "A short doc listing every event and what it means. It is yours."],
-          ].map(([h, b]) => (
-            <li class="bg-paper p-5">
-              <p class="font-medium">{h}</p>
-              <p class="mt-1.5 text-sm text-muted">{b}</p>
-            </li>
-          ))
-        }
-      </ul>
+      </Reveal>
     </div>
   </Section>
 
-  <!-- How it works: real sequence, numbering is appropriate -->
+  <!-- ===================================================== HOW IT WORKS -->
   <Section id="how" class="py-12 md:py-20">
-    <Eyebrow event="section_view" value="how_it_works" />
-    <h2 class="mt-4 max-w-2xl text-3xl md:text-4xl">
-      Three steps, always in this order.
-    </h2>
+    <Reveal>
+      <Eyebrow event="section_view" value="how_it_works" />
+      <h2 class="mt-5 max-w-2xl text-[length:var(--text-section)]">
+        Three steps, always in this order.
+      </h2>
+    </Reveal>
 
-    <ol class="mt-12 grid gap-8 md:grid-cols-3">
+    <ol class="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
       {
-        steps.map((s) => (
-          <li class="border-t-2 border-accent pt-5">
-            <div class="flex items-baseline gap-3">
-              <span class="font-mono text-sm text-accent">{s.n}</span>
-              <h3 class="text-xl font-semibold">{s.title}</h3>
+        steps.map((s, i) => (
+          <Reveal as="li" delay={i * 90} class="group">
+            <div class="flex items-center justify-between border-t-2 border-accent pt-5">
+              <span class="index-num text-5xl md:text-6xl">{s.n}</span>
+              <span class="font-mono text-xs text-muted">{s.key}</span>
             </div>
-            <p class="mt-3 text-sm text-muted">{s.body}</p>
-          </li>
+            <h3 class="mt-6 text-2xl font-semibold">{s.title}</h3>
+            <p class="mt-3 text-muted">{s.body}</p>
+          </Reveal>
         ))
       }
     </ol>
   </Section>
 
-  <!-- About teaser -->
+  <!-- ===================================================== ABOUT TEASER -->
   <Section id="about-teaser" class="py-12 md:py-20">
-    <div class="rounded-lg border border-line bg-console px-6 py-10 md:px-12 md:py-14">
+    <Reveal class="relative overflow-hidden rounded-3xl bg-console px-6 py-14 text-white md:px-14 md:py-20">
+      <div
+        class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full opacity-20 blur-3xl"
+        style="background:var(--color-signal)"
+        aria-hidden="true"
+      >
+      </div>
       <p class="font-mono text-xs text-signal">section_view: who_i_am</p>
-      <h2 class="mt-4 max-w-3xl text-2xl text-white md:text-3xl">
+      <h2 class="mt-5 max-w-3xl text-[length:var(--text-section)] text-white">
         I do the design and the plumbing. Usually those are two different people.
       </h2>
-      <p class="mt-5 max-w-2xl text-sm text-white/70">
-        On most projects the designer and the analytics person never really talk,
-        and the tracking falls through the crack between them. I handle both
-        ends, so it does not.
+      <p class="mt-6 max-w-2xl text-white/70">
+        On most projects the designer and the analytics person never really
+        talk, and the tracking falls through the crack between them. I handle
+        both ends, so it does not.
       </p>
-      <div class="mt-8 flex flex-wrap gap-4">
+      <div class="mt-9 flex flex-wrap gap-4">
         <a
           href="/about"
-          class="inline-flex rounded-md border border-white/25 px-4 py-2 text-sm font-medium text-white hover:border-signal hover:text-signal"
+          class="btn btn-secondary border-white/25 text-white hover:border-signal hover:text-signal"
           data-cta-id="about_read"
           data-cta-location="about_teaser"
         >
+          <span class="btn-dot" aria-hidden="true"></span>
           More about how I work
         </a>
-        <CtaButton ctaId="about_teaser_audit" ctaLocation="about_teaser" label={CTA_LABEL} />
+        <CtaButton
+          ctaId="about_teaser_audit"
+          ctaLocation="about_teaser"
+          label={CTA_LABEL}
+          class="bg-signal text-console hover:bg-white"
+        />
       </div>
-    </div>
+    </Reveal>
   </Section>
 </BaseLayout>
+
+<!-- Count-up animation for the stat telemetry row. -->
+<script>
+  const nums = document.querySelectorAll<HTMLElement>("[data-count]");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const run = (el: HTMLElement) => {
+    const target = Number(el.getAttribute("data-count") || "0");
+    const suffix = el.textContent?.replace(/[0-9]/g, "").trim() || "";
+    if (reduce) {
+      el.textContent = `${target}${suffix}`;
+      return;
+    }
+    const dur = 1100;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const p = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = `${Math.round(target * eased)}${suffix}`;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  if ("IntersectionObserver" in window && nums.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            run(e.target as HTMLElement);
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.5 },
+    );
+    nums.forEach((n) => io.observe(n));
+  } else {
+    nums.forEach(run);
+  }
+</script>
