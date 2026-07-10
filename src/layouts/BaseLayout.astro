@@ -320,7 +320,10 @@ const extraJsonLd = jsonLd
         // display metadata, filtered out of the params column).
         item.__ts = Date.now();
         window.__fbEvents.push(item);
-        if (window.__fbEvents.length > 6) window.__fbEvents.shift();
+        // Keep the whole recent session: the ledger holds 40 rows, and a
+        // cta_click fired right before navigation must survive the next
+        // page's section_view burst instead of being evicted.
+        if (window.__fbEvents.length > 40) window.__fbEvents.shift();
         try {
           sessionStorage.setItem("fb_events", JSON.stringify(window.__fbEvents));
         } catch (e) {}

@@ -157,26 +157,27 @@ export function initConsole(): void {
     setTally();
   };
 
-  // Opening entry: the default that applied before anything else ran.
+  // Initial render: the consent default (timestamped at session start —
+  // it has applied since before anything else ran) plus every buffered
+  // event from this session, sorted by time so the column reads strictly
+  // newest-first from top to bottom.
   setBadge();
-  append(
-    {
-      event: "consent_default",
-      analytics_storage: consent(),
-      __ts: Date.now(),
-    },
-    false,
-  );
-
-  // Replay events that fired before this script mounted (same session).
-  // Note: the head mirror only buffers the last few, so a fresh page keeps
-  // recent history and the live stream fills in from there.
+  const initial: Record<string, unknown>[] = [
+    { event: "consent_default", analytics_storage: consent(), __ts: start },
+  ];
   const buffer = window.__fbEvents;
   if (Array.isArray(buffer)) {
     for (const item of buffer.slice(-MAX_ROWS)) {
-      if (SPEC_EVENTS.has(String(item.event))) append(item, false);
+      if (SPEC_EVENTS.has(String(item.event))) initial.push(item);
     }
   }
+  initial
+    .sort(
+      (a, b) =>
+        (typeof a.__ts === "number" ? (a.__ts as number) : 0) -
+        (typeof b.__ts === "number" ? (b.__ts as number) : 0),
+    )
+    .forEach((item) => append(item, false));
 
   window.addEventListener("fb:event", (e) => {
     const detail = (e as CustomEvent<Record<string, unknown>>).detail;
