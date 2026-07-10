@@ -10,7 +10,7 @@ const { cta = true } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="relative mt-28 overflow-hidden border-t border-line bg-console text-ink">
+<footer class="theme-paper relative mt-28 overflow-hidden border-t border-line">
   <div class="relative z-10 mx-auto max-w-[var(--shell)] px-5 pt-16 md:px-8 md:pt-24">
     <!-- Closing CTA (hidden on conversion pages) -->
     {
@@ -21,10 +21,10 @@ const year = new Date().getFullYear();
           </p>
           <h2 class="display-giant mt-8 text-[clamp(2.6rem,8vw,7.5rem)]">
             <span class="mask-line">
-              <span>Let's build a site</span>
+              <span class="chars" data-titlefx="drop">Let's build a site</span>
             </span>
             <span class="mask-line">
-              <span>
+              <span class="chars" data-titlefx="drop">
                 that <span class="text-accent">proves itself.</span>
               </span>
             </span>
@@ -61,9 +61,7 @@ const year = new Date().getFullYear();
           that show you they're working.
         </p>
         <p class="mt-4 text-sm text-muted">
-          <span class="font-mono text-signal" id="grove-leaves">0</span>
-          leaves have grown during your visit.<br />
-          Click anywhere — things grow here.
+          This page obeys gravity. Click a block — it will react.
         </p>
       </div>
 
@@ -146,14 +144,14 @@ const year = new Date().getFullYear();
     line-height: 1;
     white-space: nowrap;
     font-size: clamp(4rem, 16.5vw, 15rem);
-    color: var(--color-console);
-    -webkit-text-stroke: 2px rgba(246, 244, 239, 0.12);
+    color: var(--color-paper);
+    -webkit-text-stroke: 2px color-mix(in srgb, var(--color-ink) 22%, transparent);
     paint-order: stroke fill;
     margin-bottom: -0.14em;
   }
   @supports not (-webkit-text-stroke: 1px black) {
     .footer-watermark::after {
-      color: rgba(246, 244, 239, 0.06);
+      color: color-mix(in srgb, var(--color-ink) 10%, transparent);
     }
   }
 </style>

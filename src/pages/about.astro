@@ -32,9 +32,13 @@ const tools = [
     <Reveal class="mt-10 md:mt-14">
       <Eyebrow event="section_view" value="about" />
       <h1 class="display-giant mt-6 max-w-6xl text-[clamp(2.3rem,7vw,7rem)]">
-        <span class="mask-line"><span>A designer who builds,</span></span>
         <span class="mask-line"
-          ><span
+          ><span class="chars" data-titlefx="swing"
+            >A designer who builds,</span
+          ></span
+        >
+        <span class="mask-line"
+          ><span class="chars" data-titlefx="swing"
             >and handles <span class="text-accent">the tech.</span></span
           ></span
         >
@@ -63,7 +67,7 @@ const tools = [
           class="h-36 w-36 shrink-0 object-cover sm:h-44 sm:w-44"
         />
         <span
-          class="absolute -bottom-2 -right-2 border border-[#34d399]/30 bg-[#2f353b] px-3 py-1 font-mono text-[0.65rem] text-[#34d399]"
+          class="absolute -bottom-2 -right-2 border border-line bg-paper px-3 py-1 font-mono text-[0.65rem] text-accent"
           >online</span
         >
       </Reveal>

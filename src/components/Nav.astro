@@ -28,9 +28,10 @@ const onAudit = path === CTA_HREF;
       >
         <polygon
           points="260,760 260,355 585,160 585,465 445,555 445,760"
-          fill="#34d399"></polygon>
-        <polygon points="445,760 445,590 665,450 665,760" fill="#f6f4ef"
-        ></polygon>
+          style="fill: var(--color-accent)"></polygon>
+        <polygon
+          points="445,760 445,590 665,450 665,760"
+          style="fill: var(--color-ink)"></polygon>
       </svg>
       <span class="font-semibold tracking-tight max-[419px]:hidden"
         >{SITE.name}</span
@@ -108,7 +109,7 @@ const onAudit = path === CTA_HREF;
       <button
         type="button"
         id="nav-toggle"
-        class="inline-flex items-center gap-2 border border-line px-3.5 py-2.5 font-mono text-[0.7rem] uppercase tracking-[0.08em] transition-colors hover:border-ink lg:hidden"
+        class="inline-flex items-center gap-2 border-2 border-line px-3.5 py-2.5 font-mono text-[0.7rem] font-semibold uppercase tracking-[0.08em] transition-colors hover:bg-ink hover:text-paper lg:hidden"
         aria-expanded="false"
         aria-controls="nav-overlay"
       >
@@ -166,12 +167,13 @@ const onAudit = path === CTA_HREF;
   const isOpen = () => overlay?.hidden === false;
 
   // Solidify the header once the page moves, or while the menu is open.
+  // Solid paper and a hard hairline: no glass, no blur.
   const applyChrome = () => {
     if (!header) return;
     if (window.scrollY > 8 || isOpen()) {
-      header.classList.add("border-line", "bg-paper/85", "backdrop-blur-md");
+      header.classList.add("border-line", "bg-paper");
     } else {
-      header.classList.remove("border-line", "bg-paper/85", "backdrop-blur-md");
+      header.classList.remove("border-line", "bg-paper");
     }
   };
 

@@ -60,9 +60,13 @@ const steps = [
       <Reveal class="lg:sticky lg:top-28 lg:self-start">
         <Eyebrow event="section_view" value="audit" />
         <h1 class="display-giant mt-6 text-[clamp(2.2rem,5vw,4.5rem)]">
-          <span class="mask-line"><span>Get a free</span></span>
           <span class="mask-line"
-            ><span class="text-accent">website check.</span></span
+            ><span class="chars" data-titlefx="rise">Get a free</span></span
+          >
+          <span class="mask-line"
+            ><span class="chars text-accent" data-titlefx="rise"
+              >website check.</span
+            ></span
           >
         </h1>
         <p class="mt-6 max-w-lg text-lg text-muted">
@@ -85,7 +89,7 @@ const steps = [
       </Reveal>
 
       <!-- Form card -->
-      <Reveal delay={120} class="border border-line bg-console">
+      <Reveal delay={120} fx="rise" class="theme-paper border border-line">
         <div class="flex items-center justify-between border-b border-line px-6 py-4 md:px-9">
           <p class="font-mono text-xs text-accent">audit_request</p>
           <p

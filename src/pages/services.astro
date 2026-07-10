@@ -140,7 +140,9 @@ const serviceJsonLd = {
     <Reveal class="mt-10 md:mt-14">
       <Eyebrow event="section_view" value="services" />
       <h1 class="display-giant mt-6 text-[clamp(2.8rem,9.5vw,9.5rem)]">
-        <span class="mask-line"><span>The package.</span></span>
+        <span class="mask-line"
+          ><span class="chars" data-titlefx="stamp">The package.</span></span
+        >
       </h1>
     </Reveal>
 
@@ -178,7 +180,7 @@ const serviceJsonLd = {
           <Reveal
             as="div"
             delay={(i % 3) * 60}
-            class="group bg-paper p-7 transition-colors duration-300 hover:bg-console md:p-8"
+            class="group bg-paper p-7 transition-colors duration-300 hover:bg-ink/[0.05] md:p-8"
           >
             <div class="flex items-baseline justify-between">
               <span class="index-num text-xl">0{i + 1}</span>
@@ -186,8 +188,10 @@ const serviceJsonLd = {
                 {item.key}
               </span>
             </div>
-            <h3 class="mt-6 text-xl font-semibold">{item.h}</h3>
-            <p class="mt-2.5 text-sm leading-relaxed text-muted">{item.b}</p>
+            <h3 class="mt-6 text-xl font-semibold transition-colors duration-300 group-hover:text-accent">
+              {item.h}
+            </h3>
+            <p class="mt-2.5 text-[0.95rem] leading-relaxed text-muted">{item.b}</p>
           </Reveal>
         ))
       }

@@ -3,7 +3,6 @@ import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import ConsentBanner from "../components/ConsentBanner.astro";
-import Grove from "../components/Grove.astro";
 import { SITE } from "../lib/site";
 
 interface Props {
@@ -186,7 +185,7 @@ const extraJsonLd = jsonLd
     <meta name="geo.position" content="33.1976;-96.6153" />
     <meta name="ICBM" content="33.1976, -96.6153" />
 
-    <meta name="theme-color" content="#272c31" />
+    <meta name="theme-color" content="#ece8dd" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
@@ -340,54 +339,8 @@ const extraJsonLd = jsonLd
          JS, and under basic consent mode nothing may load before consent. -->
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Session-once boot sequence. Removed instantly for repeat views,
-         reduced-motion, and no-JS (display gated on .reveal-ready). -->
-    <div id="boot" aria-hidden="true">
-      <div class="boot-inner">
-        <p>forrestblade.com</p>
-        <p>consent_default: <b>denied</b></p>
-        <p>third_party_before_consent: <b>0</b></p>
-        <p>status: <b>measuring</b></p>
-      </div>
-    </div>
-    <script is:inline>
-      (function () {
-        var el = document.getElementById("boot");
-        if (!el) return;
-        var reduce = window.matchMedia(
-          "(prefers-reduced-motion: reduce)",
-        ).matches;
-        var seen = false;
-        try {
-          seen = sessionStorage.getItem("fb_boot") === "1";
-        } catch (e) {}
-        if (reduce || seen) {
-          el.remove();
-          return;
-        }
-        try {
-          sessionStorage.setItem("fb_boot", "1");
-        } catch (e) {}
-        var lines = el.querySelectorAll("p");
-        for (var i = 0; i < lines.length; i++) {
-          (function (p, i) {
-            setTimeout(function () {
-              p.classList.add("on");
-            }, 60 + i * 130);
-          })(lines[i], i);
-        }
-        setTimeout(function () {
-          el.classList.add("done");
-          setTimeout(function () {
-            el.remove();
-          }, 650);
-        }, 900);
-      })();
-    </script>
-
-    <!-- Blueprint hairline columns + scroll-depth instrument (decoration;
-         the 50/90 ticks mirror the real scroll_depth thresholds). -->
-    <div class="grid-overlay" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <!-- Scroll-depth instrument (the 50/90 ticks mirror the real
+         scroll_depth thresholds this site fires). -->
     <div class="depth-bar" aria-hidden="true">
       <span class="depth-fill" id="depth-fill"></span>
       <span class="depth-tick" data-depth="50" style="left:50%"></span>
@@ -402,17 +355,6 @@ const extraJsonLd = jsonLd
 
     <Footer cta={footerCta} />
     <ConsentBanner />
-
-    <!-- The living layer: generative ivy, fireflies, and click-blooms.
-         Drawn locally on every page; sends nothing, tracks nothing. -->
-    <Grove />
-
-    <!-- Cursor follower (fine pointers only; native cursor stays). -->
-    <span class="cursor-dot" aria-hidden="true"></span>
-    <span class="cursor-ring" aria-hidden="true"></span>
-
-    <!-- Exit curtain for internal navigation (reduced-motion: never used). -->
-    <div class="curtain" id="page-curtain" aria-hidden="true"></div>
 
     <!-- Live telemetry dock: the visitor's last dataLayer event, printed
          site-wide. Links to the public tracking plan. -->
@@ -466,30 +408,310 @@ const extraJsonLd = jsonLd
       })();
     </script>
 
-    <!-- Scroll reveal. Inline (no module deps) so it always runs; falls back
-         to fully visible if IntersectionObserver is missing. -->
+    <!-- Scroll reveal: a real gravity integrator, not an easing curve.
+         Every [data-reveal] element is a body with its own drop height,
+         gravity, restitution and angular momentum. It falls, bounces on
+         its baseline, takes an angular kick on every impact, and settles
+         slightly crooked (wide blocks nearly level, small chips visibly
+         tilted). Type containers (.mask-line / .chars) skip the body drop
+         and let their inner lines/letters do the falling instead.
+         Falls back to fully visible if IntersectionObserver is missing;
+         skipped entirely under reduced motion. -->
     <script is:inline>
       (function () {
         var els = document.querySelectorAll("[data-reveal]");
-        if (!("IntersectionObserver" in window) || !els.length) {
+        if (!els.length) return;
+        var reduce = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        if (!("IntersectionObserver" in window) || reduce) {
           els.forEach(function (el) {
             el.classList.add("is-visible");
           });
           return;
         }
+
+        // Shared frame harness: run frame(dt) until it returns false.
+        function run(el, delay, frame) {
+          var last = null;
+          function loop(now) {
+            if (last === null) last = now;
+            var dt = Math.min((now - last) / 1000, 0.032);
+            last = now;
+            if (frame(dt)) requestAnimationFrame(loop);
+          }
+          window.setTimeout(function () {
+            requestAnimationFrame(loop);
+          }, delay);
+        }
+
+        // Containers fly crooked but ALWAYS land dead level: body copy,
+        // tables, and cards must be perfectly readable at rest. The
+        // permanent skew of the page lives in display type only.
+        function begin(el) {
+          el.style.willChange = "transform, opacity";
+          el.setAttribute("data-entering", "1");
+          el.style.opacity = "0";
+        }
+
+        function settle(el) {
+          el.style.opacity = "1";
+          el.style.transform = "none";
+          el.style.willChange = "auto";
+          el.removeAttribute("data-entering");
+        }
+
+        /* DROP: falls from above, one honest bounce, lands level. */
+        function drop(el, delay) {
+          var h0 = 46 + Math.random() * 110;
+          var g = 4200 + Math.random() * 2600;
+          var rest = 0.26 + Math.random() * 0.3;
+          var y = -h0;
+          var v = 0;
+          var rot = Math.random() * 8 - 4;
+          var rv = 0;
+          var bounces = 0;
+          begin(el);
+          run(el, delay, function (dt) {
+            v += g * dt;
+            y += v * dt;
+            if (y >= 0) {
+              y = 0;
+              var impact = Math.abs(v);
+              if (impact > 160 && bounces < 2) {
+                v = -impact * rest;
+                bounces++;
+                rv += (Math.random() - 0.5) * 180 * (impact / 900 + 0.2);
+              } else {
+                v = 0;
+              }
+            }
+            rv += -rot * 80 * dt - rv * 8.5 * dt;
+            rot += rv * dt;
+            el.style.opacity = Math.min(1, (h0 + y) / (h0 * 0.35)).toFixed(3);
+            el.style.transform =
+              "translateY(" + y.toFixed(2) + "px) rotate(" + rot.toFixed(3) + "deg)";
+            if (
+              y === 0 &&
+              v === 0 &&
+              Math.abs(rot) < 0.05 &&
+              Math.abs(rv) < 0.5
+            ) {
+              settle(el);
+              return false;
+            }
+            return true;
+          });
+        }
+
+        /* RISE: launched from below, overshoots, springs back to the line. */
+        function rise(el, delay) {
+          var y = 46 + Math.random() * 80;
+          var y0 = y;
+          var v = 0;
+          var k = 110 + Math.random() * 70;
+          var c = 8 + Math.random() * 3;
+          var rot = Math.random() * 4 - 2;
+          var rv = 0;
+          begin(el);
+          run(el, delay, function (dt) {
+            v += -k * y * dt - c * v * dt;
+            y += v * dt;
+            rv += -rot * 90 * dt - rv * 8 * dt;
+            rot += rv * dt;
+            el.style.opacity = Math.min(1, Math.max(0, 1 - y / y0)).toFixed(3);
+            el.style.transform =
+              "translateY(" + y.toFixed(2) + "px) rotate(" + rot.toFixed(3) + "deg)";
+            if (Math.abs(y) < 0.4 && Math.abs(v) < 6 && Math.abs(rot) < 0.05) {
+              settle(el);
+              return false;
+            }
+            return true;
+          });
+        }
+
+        /* SLIDE: skids in sideways, leans with the braking, snaps level. */
+        function slide(el, delay, dir) {
+          var x = dir * (70 + Math.random() * 90);
+          var x0 = Math.abs(x);
+          var v = 0;
+          var k = 90 + Math.random() * 50;
+          var c = 8 + Math.random() * 2.5;
+          begin(el);
+          run(el, delay, function (dt) {
+            v += -k * x * dt - c * v * dt;
+            x += v * dt;
+            var skew = Math.max(-10, Math.min(10, -v * 0.012));
+            el.style.opacity = Math.min(
+              1,
+              Math.max(0.05, 1 - Math.abs(x) / x0),
+            ).toFixed(3);
+            el.style.transform =
+              "translateX(" + x.toFixed(2) + "px) skewX(" + skew.toFixed(2) + "deg)";
+            if (Math.abs(x) < 0.4 && Math.abs(v) < 6) {
+              settle(el);
+              return false;
+            }
+            return true;
+          });
+        }
+
+        /* TIP: stood up from a lean, pivoting on one bottom corner. */
+        function tip(el, delay) {
+          var rot = -(7 + Math.random() * 8);
+          var rv = 0;
+          var rest = 0.2 + Math.random() * 0.2;
+          var G = 260 + Math.random() * 140;
+          var o = 0;
+          el.style.transformOrigin =
+            Math.random() > 0.5 ? "8% 100%" : "92% 100%";
+          begin(el);
+          run(el, delay, function (dt) {
+            rv += G * dt;
+            rot += rv * dt;
+            if (rot >= 0) {
+              rot = 0;
+              if (Math.abs(rv) > 8) rv = -rv * rest;
+              else rv = 0;
+            }
+            o = Math.min(1, o + dt * 6);
+            el.style.opacity = o.toFixed(3);
+            el.style.transform = "rotate(" + rot.toFixed(3) + "deg)";
+            if (rot === 0 && rv === 0) {
+              settle(el);
+              return false;
+            }
+            return true;
+          });
+        }
+
+        /* FADE: no body, just ink. */
+        function fade(el, delay) {
+          var o = 0;
+          var speed = 3 + Math.random() * 3;
+          begin(el);
+          run(el, delay, function (dt) {
+            o = Math.min(1, o + dt * speed);
+            el.style.opacity = o.toFixed(3);
+            if (o >= 1) {
+              settle(el);
+              return false;
+            }
+            return true;
+          });
+        }
+
+        var FX = {
+          drop: drop,
+          rise: rise,
+          tip: tip,
+          fade: fade,
+          "slide-l": function (el, d) {
+            slide(el, d, -1);
+          },
+          "slide-r": function (el, d) {
+            slide(el, d, 1);
+          },
+        };
+
         var io = new IntersectionObserver(
           function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                io.unobserve(entry.target);
+            entries.forEach(function (entry, k) {
+              if (!entry.isIntersecting) return;
+              io.unobserve(entry.target);
+              var el = entry.target;
+              // Poster type animates per-line / per-letter instead.
+              if (el.querySelector(".mask-line, .chars")) {
+                el.classList.add("is-visible");
+                el.style.opacity = "1";
+                return;
               }
+              el.classList.add("is-visible");
+              // Authored stagger (Reveal delay prop) + random jitter, so
+              // batched elements never enter in unison — and each section
+              // declares its own physics via data-reveal="variant".
+              var base = parseFloat(el.style.transitionDelay) || 0;
+              var fx = FX[el.getAttribute("data-reveal")] || drop;
+              fx(el, base + k * 55 + Math.random() * 160);
             });
           },
           { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
         );
         els.forEach(function (el) {
           io.observe(el);
+        });
+      })();
+    </script>
+
+    <!-- Click physics: containers are tactile. Clicking any block (never a
+         button, link, or form field — that's user space) squashes it at
+         the click point and tips it around the lever arm; springs bring it
+         back. Skipped under reduced motion. -->
+    <script is:inline>
+      (function () {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+          return;
+        document.addEventListener("click", function (e) {
+          var t = e.target;
+          if (!t || !t.closest) return;
+          if (
+            t.closest(
+              "a, button, input, textarea, select, label, summary, [role='button'], #nav-overlay",
+            )
+          )
+            return;
+          try {
+            if (String(window.getSelection())) return;
+          } catch (err) {}
+          var el = t.closest("[data-reveal], .art-frame, .console-panel");
+          if (!el || el.hasAttribute("data-bouncing")) return;
+          // Never fight the entrance physics for the same transform.
+          if (el.hasAttribute("data-entering")) return;
+          el.setAttribute("data-bouncing", "1");
+          var r = el.getBoundingClientRect();
+          var px = ((e.clientX - r.left) / r.width) * 100;
+          var py = ((e.clientY - r.top) / r.height) * 100;
+          var lever = (e.clientX - r.left) / r.width - 0.5;
+          var base = el.style.transform || "";
+          var origin = el.style.transformOrigin || "";
+          // Squash happens around the click point; the tip pivots on the
+          // lever arm (click an edge and it tips, click dead centre and it
+          // just compresses).
+          el.style.transformOrigin = px.toFixed(1) + "% " + py.toFixed(1) + "%";
+          var s = 0;
+          var sv = -0.9; // impact: compress first
+          var rot = 0;
+          var rv = -lever * (18 + Math.random() * 14);
+          var last = null;
+          function frame(now) {
+            if (last === null) last = now;
+            var dt = Math.min((now - last) / 1000, 0.032);
+            last = now;
+            sv += -s * 240 * dt - sv * 10 * dt;
+            s += sv * dt;
+            rv += -rot * 260 * dt - rv * 11 * dt;
+            rot += rv * dt;
+            el.style.transform =
+              base +
+              " scale(" +
+              (1 + s).toFixed(4) +
+              ") rotate(" +
+              rot.toFixed(3) +
+              "deg)";
+            if (
+              Math.abs(s) > 0.002 ||
+              Math.abs(sv) > 0.02 ||
+              Math.abs(rot) > 0.02 ||
+              Math.abs(rv) > 0.4
+            ) {
+              requestAnimationFrame(frame);
+            } else {
+              el.style.transform = base;
+              el.style.transformOrigin = origin;
+              el.removeAttribute("data-bouncing");
+            }
+          }
+          requestAnimationFrame(frame);
         });
       })();
     </script>
@@ -561,174 +783,10 @@ const extraJsonLd = jsonLd
       })();
     </script>
 
-    <!-- Cursor follower: instant dot + lerped ring, blend-difference.
-         Fine pointers with hover only; skipped under reduced motion. -->
+    <!-- Shared enhancements: page vitals measured in this browser and a
+         note for whoever opens the console. Progressive; never critical. -->
     <script is:inline>
       (function () {
-        var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-        var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var dot = document.querySelector(".cursor-dot");
-        var ring = document.querySelector(".cursor-ring");
-        if (!fine || reduce || !dot || !ring) {
-          if (dot) dot.remove();
-          if (ring) ring.remove();
-          return;
-        }
-        var x = -100, y = -100, rx = -100, ry = -100;
-        var raf = 0;
-        function loop() {
-          rx += (x - rx) * 0.18;
-          ry += (y - ry) * 0.18;
-          ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0)";
-          if (Math.abs(x - rx) + Math.abs(y - ry) > 0.2) {
-            raf = requestAnimationFrame(loop);
-          } else {
-            raf = 0;
-          }
-        }
-        document.addEventListener(
-          "pointermove",
-          function (e) {
-            x = e.clientX;
-            y = e.clientY;
-            dot.style.transform = "translate3d(" + x + "px," + y + "px,0)";
-            document.body.classList.add("cursor-on");
-            var over = e.target && e.target.closest
-              ? e.target.closest("a, button, summary, [data-cursor]")
-              : null;
-            ring.classList.toggle("is-active", !!over);
-            if (!raf) raf = requestAnimationFrame(loop);
-          },
-          { passive: true },
-        );
-        document.addEventListener("pointerleave", function () {
-          document.body.classList.remove("cursor-on");
-        });
-      })();
-    </script>
-
-    <!-- Shared enhancements: scramble-decode labels, magnetic buttons,
-         inspect overlays with live px dimensions, the exit curtain, page
-         vitals measured in this browser, and a note for whoever opens the
-         console. All progressive; all reduced-motion aware. -->
-    <script is:inline>
-      (function () {
-        var reduce = window.matchMedia(
-          "(prefers-reduced-motion: reduce)",
-        ).matches;
-        var fine = window.matchMedia(
-          "(hover: hover) and (pointer: fine)",
-        ).matches;
-
-        /* ---- scramble-decode: mono labels resolve like telemetry ---- */
-        if (!reduce && "IntersectionObserver" in window) {
-          var CH = "!<>-_/[]{}=+*^?#______";
-          var scrambleRun = function (el) {
-            var final = el.textContent || "";
-            var len = final.length;
-            if (!len || len > 64) return;
-            var frame = 0;
-            var total = Math.max(12, Math.min(30, Math.round(len * 1.6)));
-            var tick = function () {
-              var solved = Math.floor((frame / total) * len);
-              var out = "";
-              for (var i = 0; i < len; i++) {
-                out +=
-                  i < solved || final[i] === " "
-                    ? final[i]
-                    : CH[(Math.random() * CH.length) | 0];
-              }
-              el.textContent = out;
-              if (++frame <= total) requestAnimationFrame(tick);
-              else el.textContent = final;
-            };
-            tick();
-          };
-          var sEls = document.querySelectorAll(".eyebrow b, [data-scramble]");
-          var sIo = new IntersectionObserver(
-            function (entries) {
-              entries.forEach(function (en) {
-                if (en.isIntersecting) {
-                  sIo.unobserve(en.target);
-                  scrambleRun(en.target);
-                }
-              });
-            },
-            { threshold: 0.5 },
-          );
-          sEls.forEach(function (el) {
-            sIo.observe(el);
-          });
-        }
-
-        /* ---- magnetic buttons: slab CTAs lean toward the cursor ---- */
-        if (fine && !reduce) {
-          document.querySelectorAll(".btn").forEach(function (btn) {
-            btn.addEventListener(
-              "pointermove",
-              function (e) {
-                var r = btn.getBoundingClientRect();
-                var dx = e.clientX - (r.left + r.width / 2);
-                var dy = e.clientY - (r.top + r.height / 2);
-                btn.style.transform =
-                  "translate(" +
-                  (dx * 0.22).toFixed(1) +
-                  "px," +
-                  (dy * 0.22).toFixed(1) +
-                  "px)";
-              },
-              { passive: true },
-            );
-            btn.addEventListener("pointerleave", function () {
-              btn.style.transform = "";
-            });
-          });
-        }
-
-        /* ---- exit curtain on internal links ---- */
-        /* Desktop only. On touch devices, intercepting taps and navigating
-           manually after a delay reads as broken taps on a busy main
-           thread, so mobile keeps native, instant navigation. */
-        var curtain = document.getElementById("page-curtain");
-        if (curtain && !reduce && fine) {
-          document.addEventListener("click", function (e) {
-            if (
-              e.defaultPrevented ||
-              e.button !== 0 ||
-              e.metaKey ||
-              e.ctrlKey ||
-              e.shiftKey ||
-              e.altKey
-            )
-              return;
-            var a =
-              e.target && e.target.closest
-                ? e.target.closest("a[href]")
-                : null;
-            if (!a) return;
-            if (a.target && a.target !== "_self") return;
-            if (a.hasAttribute("download") || a.hasAttribute("data-no-curtain"))
-              return;
-            var url;
-            try {
-              url = new URL(a.href, location.href);
-            } catch (err) {
-              return;
-            }
-            if (url.origin !== location.origin) return;
-            if (url.protocol !== "http:" && url.protocol !== "https:") return;
-            if (url.pathname === location.pathname && url.hash) return;
-            e.preventDefault();
-            curtain.classList.add("on");
-            setTimeout(function () {
-              location.href = url.href;
-            }, 320);
-          });
-          window.addEventListener("pageshow", function (e) {
-            if (e.persisted) curtain.classList.remove("on");
-          });
-        }
-
         /* ---- page vitals, measured locally in this browser ---- */
         window.addEventListener("load", function () {
           setTimeout(function () {
@@ -768,14 +826,14 @@ const extraJsonLd = jsonLd
         /* ---- for whoever opens the console ---- */
         try {
           console.log(
-            "%c\u25c6 forrestblade.com",
-            "color:#34d399;font-weight:700;font-size:14px;font-family:monospace",
+            "%c\u25a0 forrestblade.com",
+            "color:#0c6b3d;font-weight:700;font-size:14px;font-family:monospace",
           );
           console.log(
             "%cYou opened the console. Respect.\n" +
               "The tracking plan is public: https://forrestblade.com/how-this-site-is-measured\n" +
               "consent_default: denied \u00b7 nothing loads before you say yes.",
-            "color:#a9aea6;font-family:monospace",
+            "color:#676253;font-family:monospace",
           );
         } catch (err) {}
       })();
@@ -783,6 +841,8 @@ const extraJsonLd = jsonLd
 
     <script>
       import { initAutoTracking, trackCta } from "../lib/analytics";
+      import { initTitleFx } from "../lib/titlefx";
+      initTitleFx();
       initAutoTracking();
       document.addEventListener(
         "click",

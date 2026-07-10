@@ -5,7 +5,6 @@ import Eyebrow from "../components/Eyebrow.astro";
 import CtaButton from "../components/CtaButton.astro";
 import ConsoleMotif from "../components/ConsoleMotif.astro";
 import Odometer from "../components/Odometer.astro";
-import HeroHeat from "../components/HeroHeat.astro";
 import Reveal from "../components/Reveal.astro";
 import { Image } from "astro:assets";
 import bakery from "../assets/photos/bakery.jpg";
@@ -138,19 +137,13 @@ const included = [
     id="hero"
     class="relative isolate flex min-h-[calc(100svh-3.75rem)] flex-col overflow-hidden"
   >
-    <HeroHeat />
-    <!-- Cursor crosshair inspector (fine pointers only, local, honest). -->
-    <span class="crosshair-x" id="ch-x" aria-hidden="true"></span>
-    <span class="crosshair-y" id="ch-y" aria-hidden="true"></span>
-    <span class="crosshair-chip" id="ch-chip" aria-hidden="true"></span>
-
     <div class="mx-auto w-full max-w-[var(--shell)] px-5 md:px-8">
       <Reveal class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4 pt-8">
-        <p class="meta-line" data-scramble>33.1976°N / 96.6153°W · McKinney, TX</p>
+        <p class="meta-line">33.1976°N / 96.6153°W · McKinney, TX</p>
         <p class="meta-line hidden sm:block">
           local_time: <b><span id="hero-clock">--:--:--</span> CT</b>
         </p>
-        <p class="meta-line">status: <b data-scramble>measuring</b></p>
+        <p class="meta-line">status: <b>measuring</b></p>
       </Reveal>
     </div>
 
@@ -160,7 +153,11 @@ const included = [
           <Eyebrow event="section_view" value="the_offer" />
         </Reveal>
       </div>
-      <Reveal as="h1" class="display-giant mt-5 w-full px-3 text-[clamp(2.8rem,10.6vw,11rem)] leading-[0.86] md:px-5">
+      <Reveal
+        as="h1"
+        class="display-giant mt-5 w-full px-3 text-[clamp(2.8rem,10.6vw,11rem)] leading-[0.86] md:px-5"
+        data-title-repel
+      >
         {
           heroLines.map((line, li) => (
             <span class="mask-line">
@@ -225,27 +222,19 @@ const included = [
     </div>
 
     <!-- Hero footer strip: this page's real vitals, measured in the
-         visitor's own browser after load, next to the heat-canvas honesty
-         label. Functional chrome, not decoration. -->
+         visitor's own browser after load. Functional chrome, not
+         decoration. -->
     <div class="relative z-[1] mx-auto w-full max-w-[var(--shell)] px-5 pb-4 md:px-8">
       <div
         class="flex min-h-[1.05rem] flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-line pt-3"
       >
         <p class="meta-line" hidden data-vitals></p>
-        <p
-          id="hero-heat-note"
-          class="meta-line hidden text-muted/70"
-          aria-hidden="true"
-        >
-          cursor telemetry: rendered locally · never sent
-        </p>
       </div>
     </div>
   </section>
 
   <!-- ============================================= SCROLL-LINKED RAILS -->
-  <div class="rails border-y border-line py-8 md:py-10" aria-hidden="true">
-    <div class="rails-tilt">
+  <div class="rails border-y-2 border-line py-8 md:py-10" aria-hidden="true">
     <div class="scrollline" data-scrollline data-speed="0.45">
       <div class="scrollline__track">
         {
@@ -260,7 +249,7 @@ const included = [
                 >
                   {item}
                 </span>
-                <span class="scrollline__sep">◆</span>
+                <span class="scrollline__sep">■</span>
               </>
             )),
           )
@@ -281,20 +270,37 @@ const included = [
                 >
                   {item}
                 </span>
-                <span class="scrollline__sep">◆</span>
+                <span class="scrollline__sep">■</span>
               </>
             )),
           )
         }
       </div>
     </div>
-    </div>
   </div>
 
   <!-- ======================================================== MANIFESTO -->
-  <!-- Cream editorial band: manifesto and the stat row. -->
+  <!-- Ink slam band: scroll-scrubbed gravity type, manifesto, stat row. -->
   <div class="theme-paper">
   <Section id="manifesto" class="py-20 md:py-32">
+    <!-- PROOF. — each letter's fall is tied to the scrollbar. Scroll down
+         and they drop and bounce into place; scroll up and they lift away.
+         Decoration: the manifesto below carries the meaning. -->
+    <div
+      class="gravity-word display-giant mb-16 text-[clamp(4.5rem,17vw,16rem)] md:mb-24"
+      data-gravity
+      aria-hidden="true"
+    >
+      {
+        "PROOF.".split("").map((ch, i) => (
+          <span
+            class:list={["gw", i % 2 === 1 && "outline-text", i === 5 && "text-accent"]}
+          >
+            {ch}
+          </span>
+        ))
+      }
+    </div>
     <Eyebrow event="section_view" value="the_point" />
     <p
       class="manifesto display mt-8 max-w-5xl text-[clamp(1.7rem,3.6vw,3.3rem)] leading-[1.12]"
@@ -317,7 +323,7 @@ const included = [
     <div class="grid grid-cols-1 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
       {
         stats.map((s, i) => (
-          <Reveal delay={i * 80} class="border-t border-line pt-5 sm:pr-8">
+          <Reveal fx="rise" delay={i * 80} class="border-t border-line pt-5 sm:pr-8">
             <p class="font-mono text-[0.65rem] uppercase tracking-[0.08em] text-accent/70">
               /{String(i + 1).padStart(2, "0")}
             </p>
@@ -338,9 +344,9 @@ const included = [
   <!-- ==================================================== LIVE TELEMETRY -->
   <Section id="telemetry" class="py-12 md:py-20">
     <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-      <Reveal class="lg:sticky lg:top-28 lg:self-start">
+      <Reveal fx="slide-l" class="lg:sticky lg:top-28 lg:self-start">
         <Eyebrow event="section_view" value="live_proof" />
-        <h2 class="display mt-6 text-[length:var(--text-section)]">
+        <h2 class="display mt-6 text-[length:var(--text-section)]" data-repel>
           This site measures itself in the open.
         </h2>
         <p class="mt-6 max-w-md text-muted">
@@ -357,7 +363,7 @@ const included = [
           Read the full tracking plan
         </a>
       </Reveal>
-      <Reveal delay={120} class="min-w-0">
+      <Reveal fx="slide-r" delay={120} class="min-w-0">
         <ConsoleMotif />
       </Reveal>
     </div>
@@ -368,7 +374,7 @@ const included = [
     <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-16">
       <Reveal>
         <Eyebrow event="section_view" value="who_i_build_for" />
-        <h2 class="display mt-6 text-[length:var(--text-section)]">
+        <h2 class="display mt-6 text-[length:var(--text-section)]" data-repel>
           The work is for real places.<br />And the people who run them.
         </h2>
       </Reveal>
@@ -382,7 +388,7 @@ const included = [
 
     <div class="mt-12 grid gap-x-6 gap-y-10 md:mt-16 md:grid-cols-2 lg:gap-x-10">
       <!-- tall feature -->
-      <Reveal as="figure" class="group">
+      <Reveal as="figure" fx="tip" class="group">
         <div class="art-frame aspect-[4/5]">
           <div class="art-parallax" data-parallax>
             <Image
@@ -406,7 +412,7 @@ const included = [
       <div class="flex flex-col gap-y-10 md:mt-24">
         {
           plates.slice(1).map((p, i) => (
-            <Reveal as="figure" delay={(i + 1) * 100} class="group">
+            <Reveal as="figure" fx="tip" delay={(i + 1) * 100} class="group">
               <div class="art-frame aspect-[3/2]">
                 <div class="art-parallax" data-parallax>
                   <Image
@@ -435,7 +441,7 @@ const included = [
   <Section id="pain" class="py-12 md:py-24">
     <Reveal class="max-w-3xl">
       <Eyebrow event="section_view" value="broken_attribution" />
-      <h2 class="display mt-6 text-[length:var(--text-section)]">
+      <h2 class="display mt-6 text-[length:var(--text-section)]" data-repel>
         Most websites look fine and quietly do nothing.
       </h2>
       <p class="mt-6 max-w-xl text-muted">
@@ -450,6 +456,7 @@ const included = [
         failures.map((f, i) => (
           <Reveal
             as="li"
+            fx="slide-l"
             delay={i * 80}
             class="ledger-row border-b border-line"
           >
@@ -482,7 +489,7 @@ const included = [
       <Reveal class="flex flex-wrap items-end justify-between gap-6 border-b border-line pb-8">
         <div>
           <Eyebrow event="section_view" value="package" />
-          <h2 class="display mt-6 text-[length:var(--text-section)]">
+          <h2 class="display mt-6 text-[length:var(--text-section)]" data-repel>
             One package: five pages in two weeks.
           </h2>
         </div>
@@ -493,7 +500,7 @@ const included = [
         </p>
       </Reveal>
 
-      <Reveal class="border-b border-line py-8 md:py-12">
+      <Reveal fx="rise" class="border-b border-line py-8 md:py-12">
         <p class="font-mono text-xs uppercase tracking-[0.08em] text-muted">
           founding_price: first two clients
         </p>
@@ -522,6 +529,7 @@ const included = [
           included.map(([h, b], i) => (
             <Reveal
               as="li"
+              fx="tip"
               delay={i * 50}
               class="border-b border-line p-6 transition-colors duration-300 hover:bg-ink/[0.06] sm:[&:nth-child(odd)]:border-r lg:[&:nth-child(3n)]:border-r-0 lg:[&:nth-child(3n+1)]:border-r lg:[&:nth-child(3n+2)]:border-r"
             >
@@ -541,7 +549,7 @@ const included = [
   <Section id="how" class="py-12 md:py-24">
     <Reveal>
       <Eyebrow event="section_view" value="how_it_works" />
-      <h2 class="display mt-6 max-w-2xl text-[length:var(--text-section)]">
+      <h2 class="display mt-6 max-w-2xl text-[length:var(--text-section)]" data-repel>
         Three steps, always in this order.
       </h2>
     </Reveal>
@@ -549,7 +557,7 @@ const included = [
     <ol class="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
       {
         steps.map((s, i) => (
-          <Reveal as="li" delay={i * 90} class="group">
+          <Reveal as="li" fx="slide-r" delay={i * 90} class="group">
             <div class="flex items-baseline justify-between border-t border-line pt-5 transition-colors group-hover:border-signal">
               <span class="index-num text-6xl md:text-7xl">{s.n}</span>
               <span class="font-mono text-xs text-muted">{s.key}</span>
@@ -565,21 +573,14 @@ const included = [
   <!-- ===================================================== ABOUT TEASER -->
   <Section id="about-teaser" class="py-12 md:py-20">
     <Reveal
-      class="relative overflow-hidden bg-deep px-6 py-14 text-[#f6f4ef] md:px-14 md:py-20"
+      fx="rise"
+      class="theme-signal relative px-6 py-14 md:px-14 md:py-20"
     >
-      <div
-        class="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full opacity-25 blur-3xl"
-        style="background:#34d399"
-        aria-hidden="true"
-      >
-      </div>
-      <p class="font-mono text-xs uppercase tracking-[0.08em] text-[#34d399]" data-section-view="who_i_am">
-        section_view: who_i_am
-      </p>
-      <h2 class="display mt-6 max-w-3xl text-[length:var(--text-section)]">
+      <Eyebrow event="section_view" value="who_i_am" />
+      <h2 class="display mt-6 max-w-3xl text-[length:var(--text-section)]" data-repel>
         I do the design and the tech. Usually those are two different people.
       </h2>
-      <p class="mt-6 max-w-2xl text-[#f6f4ef]/70">
+      <p class="mt-6 max-w-2xl text-muted">
         On most projects the designer and the tech person never really talk, and
         the important stuff falls through the crack between them. I handle both
         ends myself, so your site looks right and actually works.
@@ -587,7 +588,7 @@ const included = [
       <div class="mt-9 flex flex-wrap gap-4">
         <a
           href="/about"
-          class="btn border border-[#f6f4ef]/30 text-[#f6f4ef] hover:text-[#0b4232]"
+          class="btn btn-secondary"
           data-cta-id="about_read"
           data-cta-location="about_teaser"
         >
@@ -598,7 +599,6 @@ const included = [
           ctaId="about_teaser_audit"
           ctaLocation="about_teaser"
           label={CTA_LABEL}
-          class="bg-[#34d399] text-[#06281d] hover:text-[#06281d]"
         />
       </div>
     </Reveal>
@@ -616,7 +616,8 @@ const included = [
       el.textContent = `${target}${suffix}`;
       return;
     }
-    const dur = 1100;
+    // Every counter runs at its own speed — nothing on this page syncs.
+    const dur = 900 + Math.random() * 700;
     const start = performance.now();
     const tick = (now: number) => {
       const p = Math.min(1, (now - start) / dur);
@@ -643,52 +644,302 @@ const included = [
     nums.forEach(run);
   }
 
+  // ------------------------------------------------ hero letter physics ---
+  // One rigid-body integrator drives the whole headline: the initial
+  // title, the cycling verb's entrance, AND its exit. Each letter falls
+  // under its own gravity, squashes on impact, rebounds, and hands an
+  // impulse to the letters beside it — a chain of small collisions
+  // instead of a shared curve.
+  interface LetterBody {
+    el: HTMLElement;
+    y: number; // % of own height; negative = above baseline
+    v: number; // %/s
+    rot: number;
+    rv: number;
+    restTilt: number;
+    squash: number;
+    sqv: number; // squash velocity — squish is a spring, not a snap
+    g: number;
+    rest: number;
+    bounces: number;
+    start: number; // ms after its sim boots
+    live: boolean;
+    done: boolean;
+  }
+
+  const mkBody = (el: HTMLElement, startMs: number): LetterBody => {
+    el.style.opacity = "0";
+    // Promote to a compositor layer only while in flight; cleared on
+    // settle so hundreds of glyph layers never pile up (that was the
+    // jitter).
+    el.style.willChange = "transform";
+    return {
+      el,
+      y: -(112 + Math.random() * 46),
+      v: 0,
+      rot: Math.random() * 10 - 5,
+      rv: 0,
+      restTilt: (Math.random() * 2 - 1) * 0.9,
+      squash: 0,
+      sqv: 0,
+      // Slower gravity + livelier restitution: the fall has hang time and
+      // the rebound is tall enough to actually read.
+      g: 1150 + Math.random() * 450,
+      rest: 0.34 + Math.random() * 0.2,
+      bounces: 0,
+      start: startMs,
+      live: false,
+      done: false,
+    };
+  };
+
+  // Advance one body by dt. Returns true while it still needs frames.
+  const updateBody = (
+    b: LetterBody,
+    i: number,
+    line: LetterBody[],
+    t: number,
+    dt: number,
+  ): boolean => {
+    if (b.done) return false;
+    if (!b.live) {
+      if (t < b.start) return true;
+      b.live = true;
+      b.el.style.opacity = "1";
+    }
+    b.v += b.g * dt;
+    b.y += b.v * dt;
+    if (b.y >= 0) {
+      b.y = 0;
+      const impact = Math.abs(b.v);
+      // One or two honest bounces above a real threshold — no floor
+      // vibration at the end of the fall.
+      if (impact > 150 && b.bounces < 2) {
+        b.v = -impact * b.rest;
+        b.bounces++;
+        // Impact feeds the squash SPRING: the letter compresses over a few
+        // frames, recoils past neutral into a stretch, and relaxes — a
+        // squish with follow-through instead of a single-frame pop.
+        b.sqv += Math.min(6, impact / 260);
+        b.rv += (Math.random() - 0.5) * 150 * (impact / 1200);
+        // Collision: a hard landing shoves the neighbours. They hop,
+        // tip, and settle again — the impulse travels down the line.
+        if (impact > 700) {
+          [line[i - 1], line[i + 1]].forEach((n) => {
+            if (!n || !n.live || n.y < -2 || n.bounces > 2) return;
+            n.done = false;
+            n.bounces++;
+            n.v = -(25 + Math.random() * 45) * (impact / 1200);
+            n.rv += (Math.random() - 0.5) * 110 * (impact / 1200);
+            n.sqv += impact / 1500;
+          });
+        }
+      } else {
+        b.v = 0;
+        // Soft final touch still thuds a little — but only a REAL arrival.
+        // Resting contact re-accrues g·dt of velocity every frame (≤53),
+        // so anything below that is noise, not an impact; injecting it
+        // would pump the squash spring forever and the letter would never
+        // settle (which also starved the hover repulsion).
+        if (impact > 60) b.sqv += impact / 420;
+      }
+    }
+    // Underdamped squash spring: compress → overshoot into stretch → settle.
+    b.sqv += (-b.squash * 180 - b.sqv * 13) * dt;
+    b.squash += b.sqv * dt;
+    if (b.squash > 0.45) b.squash = 0.45;
+    if (b.squash < -0.25) b.squash = -0.25;
+    // Gently damped angular spring toward a slightly crooked rest pose —
+    // soft enough that letters do not shimmer while falling.
+    b.rv += (b.restTilt - b.rot) * 85 * dt - b.rv * 9 * dt;
+    b.rot += b.rv * dt;
+    // Airborne stretch blends WITH the squash spring so takeoff has no
+    // scale discontinuity — the lamp jump, continuous.
+    let st = 0;
+    if (b.y < -0.5) st = Math.min(0.24, Math.abs(b.v) / 2200);
+    const sx = 1 + b.squash - st * 0.7;
+    const sy = 1 - b.squash + st;
+    b.el.style.transform = `translateY(${b.y.toFixed(2)}%) rotate(${b.rot.toFixed(
+      2,
+    )}deg) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
+    b.done =
+      b.y === 0 &&
+      b.v === 0 &&
+      Math.abs(b.squash) < 0.004 &&
+      Math.abs(b.sqv) < 0.06 &&
+      Math.abs(b.rot - b.restTilt) < 0.06 &&
+      Math.abs(b.rv) < 0.8;
+    if (b.done) {
+      // Remember the crooked rest pose so a later knock-out can resume
+      // from exactly this attitude, and demote the layer.
+      b.el.dataset.tilt = b.restTilt.toFixed(2);
+      b.el.style.willChange = "auto";
+      b.el.style.transform =
+        Math.abs(b.restTilt) > 0.05
+          ? `rotate(${b.restTilt.toFixed(2)}deg)`
+          : "none";
+      return false;
+    }
+    return true;
+  };
+
+  // Run one line of bodies to rest (hard cap 6s), then call onDone.
+  const simulate = (line: LetterBody[], onDone?: () => void) => {
+    let t0: number | null = null;
+    let lastT = 0;
+    const step = (now: number) => {
+      if (t0 === null) {
+        t0 = now;
+        lastT = now;
+      }
+      const t = now - t0;
+      const dt = Math.min((now - lastT) / 1000, 0.032);
+      lastT = now;
+      let busy = false;
+      line.forEach((b, i) => {
+        if (updateBody(b, i, line, t, dt)) busy = true;
+      });
+      if (busy && t < 6000) {
+        requestAnimationFrame(step);
+      } else {
+        line.forEach((b) => {
+          if (!b.done) {
+            b.el.style.transform = "none";
+            b.el.style.opacity = "1";
+            b.el.style.willChange = "auto";
+          }
+        });
+        if (onDone) onDone();
+      }
+    };
+    requestAnimationFrame(step);
+  };
+
+  // Knock a line OFF the baseline: same gravity, but nothing to land on.
+  // Letters resume from their crooked rest pose, pick up spin, and tumble
+  // out through the bottom of the mask, removed once they clear it.
+  const knockOut = (els: HTMLElement[]) => {
+    const bodies = els.map((el, i) => ({
+      el,
+      y: 0,
+      v: 40 + Math.random() * 160,
+      rot: parseFloat(el.dataset.tilt || "0"),
+      rv: (Math.random() - 0.5) * 320,
+      start: i * 22 + Math.random() * 60,
+      live: false,
+      gone: false,
+    }));
+    let t0: number | null = null;
+    let lastT = 0;
+    const step = (now: number) => {
+      if (t0 === null) {
+        t0 = now;
+        lastT = now;
+      }
+      const t = now - t0;
+      const dt = Math.min((now - lastT) / 1000, 0.032);
+      lastT = now;
+      let busy = false;
+      bodies.forEach((b) => {
+        if (b.gone) return;
+        if (!b.live) {
+          if (t < b.start) {
+            busy = true;
+            return;
+          }
+          b.live = true;
+        }
+        b.v += 2800 * dt;
+        b.y += b.v * dt;
+        b.rot += b.rv * dt;
+        if (b.y > 170) {
+          b.gone = true;
+          b.el.remove();
+          return;
+        }
+        b.el.style.transform = `translateY(${b.y.toFixed(2)}%) rotate(${b.rot.toFixed(
+          2,
+        )}deg)`;
+        busy = true;
+      });
+      if (busy && t < 2500) {
+        requestAnimationFrame(step);
+      } else {
+        bodies.forEach((b) => {
+          if (!b.gone) b.el.remove();
+        });
+      }
+    };
+    requestAnimationFrame(step);
+  };
+
+  // Initial title: one sim per line, staggered by the authored --cd.
+  const heroH1 = document.querySelector<HTMLElement>("#hero h1");
+  const heroLines = Array.from(
+    document.querySelectorAll<HTMLElement>("#hero .chars"),
+  )
+    .map((line) => Array.from(line.querySelectorAll<HTMLElement>(".ch")))
+    .filter((l) => l.length);
+  if (heroLines.length && !reduce) {
+    heroH1?.setAttribute("data-fx-busy", "1");
+    let pending = heroLines.length;
+    heroLines.forEach((els) => {
+      const bodies = els.map((el) => {
+        const cd =
+          parseFloat(getComputedStyle(el).getPropertyValue("--cd")) || 0;
+        return mkBody(el, cd * 1000 + Math.random() * 130);
+      });
+      simulate(bodies, () => {
+        if (--pending === 0) heroH1?.removeAttribute("data-fx-busy");
+      });
+    });
+  }
+
   // ---------------------------------------------------- hero word cycle ---
-  // The hero verb swaps every few seconds: letters roll out the top of the
-  // mask and the next word cascades in. Static under reduced motion.
+  // The verb swap runs the SAME physics as the title. The old word is
+  // knocked off the baseline and tumbles out through the mask while the
+  // new word drops in, squashes, collides, and settles crooked.
+  // Swaps in place under reduced motion.
   const cycle = document.getElementById("hero-cycle");
   if (cycle) {
     const words = ["works", "sells", "converts", "performs"];
     let wi = 0;
-    const cascadeIn = (word: string) => {
-      cycle.innerHTML = "";
-      word.split("").forEach((ch, i) => {
-        const s = document.createElement("span");
-        s.className = "ch";
-        s.textContent = ch;
-        s.style.transition = "transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)";
-        s.style.transitionDelay = `${i * 34}ms`;
-        s.style.transform = "translateY(125%)";
-        cycle.appendChild(s);
-      });
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => {
-          cycle.querySelectorAll<HTMLElement>(".ch").forEach((s) => {
-            s.style.transform = "none";
-          });
-        }),
-      );
-    };
-    const rollOut = () => {
-      cycle.querySelectorAll<HTMLElement>(".ch").forEach((s, i) => {
-        s.style.transition = "transform 0.4s cubic-bezier(0.87, 0, 0.13, 1)";
-        s.style.transitionDelay = `${i * 22}ms`;
-        s.style.transform = "translateY(-135%)";
-      });
-    };
+    let swapping = false;
+    cycle.style.display = "inline-block";
+    cycle.style.position = "relative";
     const swap = () => {
-      wi = (wi + 1) % words.length;
       if (reduce) {
-        // Reduced motion: the word still changes, it just swaps in place.
+        wi = (wi + 1) % words.length;
         cycle.textContent = words[wi];
         return;
       }
-      rollOut();
-      window.setTimeout(() => cascadeIn(words[wi]), 430);
+      if (swapping) return;
+      swapping = true;
+      wi = (wi + 1) % words.length;
+      // Free the old letters from layout so the new word can take their
+      // place while the casualties are still tumbling out.
+      const old = Array.from(cycle.querySelectorAll<HTMLElement>(".ch"));
+      const offs = old.map((el) => ({ l: el.offsetLeft, t: el.offsetTop }));
+      old.forEach((el, i) => {
+        el.style.position = "absolute";
+        el.style.left = `${offs[i].l}px`;
+        el.style.top = `${offs[i].t}px`;
+      });
+      knockOut(old);
+      const bodies = words[wi].split("").map((ch, i) => {
+        const s = document.createElement("span");
+        s.className = "ch";
+        s.textContent = ch;
+        return mkBody(s, 200 + i * 42 + Math.random() * 90);
+      });
+      cycle.append(...bodies.map((b) => b.el));
+      simulate(bodies, () => {
+        swapping = false;
+      });
     };
     window.setTimeout(() => {
       window.setInterval(swap, 3600);
-    }, 2800);
+    }, 3400);
   }
 
   // --------------------------------------------------------- hero clock ---
@@ -708,36 +959,105 @@ const included = [
     setInterval(tickClock, 1000);
   }
 
-  // ---------------------------------------------------- hero crosshair ---
-  // A local inspector: hairlines + coordinates chip following the pointer.
-  // Nothing is recorded or sent; the label in the corner says so.
-  const hero = document.getElementById("hero");
-  const chX = document.getElementById("ch-x");
-  const chY = document.getElementById("ch-y");
-  const chip = document.getElementById("ch-chip");
-  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  if (hero && chX && chY && chip && fine && !reduce) {
-    hero.addEventListener(
-      "pointermove",
-      (e) => {
-        const r = hero.getBoundingClientRect();
-        const x = e.clientX - r.left;
-        const y = e.clientY - r.top;
-        chX.style.top = `${y}px`;
-        chY.style.left = `${x}px`;
-        chip.style.left = `${Math.min(x, r.width - 150)}px`;
-        chip.style.top = `${Math.min(y, r.height - 40)}px`;
-        chip.textContent = `x: ${((x / r.width) * 100).toFixed(1)}% · y: ${(
-          (y / r.height) *
-          100
-        ).toFixed(1)}%`;
-        hero.classList.add("crosshair-on");
-      },
-      { passive: true },
-    );
-    hero.addEventListener("pointerleave", () =>
-      hero.classList.remove("crosshair-on"),
-    );
+  // -------------------------------------------- scroll-scrubbed gravity ---
+  // PROOF. — each letter's fall is bound to the scrollbar, not a timer.
+  // Every letter has its own drop height, restitution (so its own bounce
+  // count), sideways drift, launch tilt, and a crooked resting pose. When
+  // a letter first hits the floor, the thump jostles its neighbours.
+  // Scrub down: they drop and settle. Scrub up: they lift away.
+  const grav = document.querySelector<HTMLElement>("[data-gravity]");
+  if (grav) {
+    const gws = Array.from(grav.querySelectorAll<HTMLElement>(".gw"));
+    if (reduce || !gws.length) {
+      gws.forEach((l) => {
+        l.style.transform = "none";
+        l.style.opacity = "1";
+      });
+    } else {
+      // Analytic bouncing ball: height (1 → 0) over normalized time for a
+      // given restitution, plus the moment of first impact.
+      const makeBounce = (r: number) => {
+        const segs = [{ start: 0, dur: 1, h: 1 }];
+        let h = r * r;
+        let time = 1;
+        while (h > 0.005 && segs.length < 6) {
+          const d = 2 * Math.sqrt(h);
+          segs.push({ start: time, dur: d, h });
+          time += d;
+          h *= r * r;
+        }
+        const total = time;
+        return {
+          tFirst: 1 / total,
+          fn: (p: number) => {
+            if (p <= 0) return 1;
+            if (p >= 1) return 0;
+            const tt = p * total;
+            let s = segs[0];
+            for (const seg of segs) if (tt >= seg.start) s = seg;
+            const lt = (tt - s.start) / s.dur;
+            if (s.start === 0) return 1 - lt * lt; // the first fall
+            const u = 2 * lt - 1; // bounce parabola
+            return s.h * (1 - u * u);
+          },
+        };
+      };
+      // Irregular stagger: gaps between letters are never equal.
+      let cursor = 0;
+      const cfg = gws.map(() => {
+        const start = cursor;
+        cursor += 0.05 + Math.random() * 0.1;
+        return {
+          start,
+          drop: 104 + Math.random() * 48,
+          tilt0: (Math.random() > 0.5 ? 1 : -1) * (4 + Math.random() * 6),
+          restTilt: (Math.random() * 2 - 1) * 3,
+          dx: Math.random() * 10 - 5,
+          ...makeBounce(0.32 + Math.random() * 0.26),
+        };
+      });
+      const totalSpan = cfg[cfg.length - 1].start + 1;
+      let gTicking = false;
+      const gUpdate = () => {
+        gTicking = false;
+        const rct = grav.getBoundingClientRect();
+        const vh = window.innerHeight;
+        // 0 → totalSpan while the word climbs from 95% to ~25% of the
+        // viewport; each letter consumes one unit of that span.
+        const raw =
+          Math.min(1, Math.max(0, (vh * 0.95 - rct.top) / (vh * 0.7))) *
+          totalSpan;
+        gws.forEach((el, i) => {
+          const c = cfg[i];
+          const p = Math.min(1, Math.max(0, raw - c.start));
+          const height = c.fn(p);
+          // Neighbours' first impacts thump the floor under this letter —
+          // it dips and recovers. Only bodies near the ground feel it.
+          let jolt = 0;
+          for (const j of [i - 1, i + 1]) {
+            const n = cfg[j];
+            if (!n) continue;
+            const d = raw - n.start - n.tFirst;
+            if (d > 0) jolt += 4.5 * Math.exp(-(d * d) * 260);
+          }
+          const y = -(height * c.drop) + jolt * (1 - height);
+          const rot = c.tilt0 * (1 - p) + c.restTilt * p;
+          el.style.opacity = p > 0 ? "1" : "0";
+          el.style.transform = `translate(${(c.dx * (1 - p)).toFixed(
+            2,
+          )}%, ${y.toFixed(2)}%) rotate(${rot.toFixed(2)}deg)`;
+        });
+      };
+      const onGScroll = () => {
+        if (!gTicking) {
+          gTicking = true;
+          requestAnimationFrame(gUpdate);
+        }
+      };
+      window.addEventListener("scroll", onGScroll, { passive: true });
+      window.addEventListener("resize", onGScroll, { passive: true });
+      gUpdate();
+    }
   }
 
   // ------------------------------------------------ scroll-linked rails ---

@@ -1,19 +1,31 @@
 ---
 /**
- * Scroll-reveal wrapper. Adds [data-reveal]; a global IntersectionObserver in
- * BaseLayout toggles .is-visible. Falls back to visible if JS is off (gated on
- * html.reveal-ready) and is disabled under prefers-reduced-motion.
+ * Scroll-reveal wrapper. Adds [data-reveal]; a global gravity integrator in
+ * BaseLayout runs the entrance when the element scrolls into view.
+ *
+ * fx picks the physics variant so different sections move differently:
+ *   drop    — falls from above, bounces, settles crooked (default)
+ *   rise    — launched from below, overshoots, springs back to the line
+ *   slide-l — skids in from the left, leans with braking, snaps level
+ *   slide-r — same, from the right
+ *   tip     — tips upright from a lean, like a plank being stood up
+ *   fade    — no body, just ink
+ *
+ * Falls back to visible if JS is off (gated on html.reveal-ready) and is
+ * disabled under prefers-reduced-motion.
  */
 interface Props {
   as?: string;
   delay?: number;
   class?: string;
+  fx?: "drop" | "rise" | "slide-l" | "slide-r" | "tip" | "fade";
+  [key: string]: any;
 }
-const { as = "div", delay = 0, class: cls = "" } = Astro.props;
+const { as = "div", delay = 0, class: cls = "", fx, ...rest } = Astro.props;
 const Tag = as as any;
 const style = delay ? `transition-delay:${delay}ms` : undefined;
 ---
 
-<Tag data-reveal class={cls} style={style}>
+<Tag data-reveal={fx ?? ""} class={cls} style={style} {...rest}>
   <slot />
 </Tag>

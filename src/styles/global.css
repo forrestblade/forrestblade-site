@@ -38,26 +38,27 @@
 }
 
 /*
-  Design tokens — "instrument grade".
-  Brand palette is unchanged in hue, inverted in application: the site now
-  lives on a near-black, green-cast charcoal, with the warm off-white as ink
-  and the soft green as the working accent. The deep brand green becomes a
-  color-block fill. Light "paper" sections invert back via .theme-paper.
+  Design tokens — "GRAVITY / PROOF".
 
-  Brand package: dark green #0D3B1E, charcoal #2B2D2E,
-  warm off-white #F6F4EF, soft green #89B66B.
+  Post-modern brutalist system. One ground (bone), one ink (near-black),
+  one working color (hard green). Hairlines are real ink, corners are
+  square, shadows are hard offsets, and every animated thing obeys the
+  same physics: it falls, lands, and settles.
+
+  Brand package survives in the greens: deep forest #0D3B1E for the slam
+  band, a hard printing green for the working accent.
 */
 @theme {
-  --color-paper: #272c31; /* canvas (warm blued steel) */
-  --color-ink: #f4f0e4; /* primary text (cream) */
-  --color-muted: #a9aea6; /* secondary text */
-  --color-accent: #34d399; /* working accent (crisp emerald) */
-  --color-accent-ink: #6ee7b7; /* brighter accent for hover states */
-  --color-on-accent: #06281d; /* text on accent fills */
-  --color-deep: #0b4232; /* rich forest, color blocks */
-  --color-console: #2f353b; /* lifted panels */
-  --color-signal: #34d399; /* telemetry green */
-  --color-line: rgba(244, 240, 228, 0.16);
+  --color-paper: #ece8dd; /* canvas (bone) */
+  --color-ink: #16150f; /* primary text (near-black, warm) */
+  --color-muted: #5d594a; /* secondary text */
+  --color-accent: #0c6b3d; /* working accent (hard green) */
+  --color-accent-ink: #095230; /* hover accent */
+  --color-on-accent: #ece8dd; /* text on accent fills */
+  --color-deep: #0d3b1e; /* forest slam blocks */
+  --color-console: #16150f; /* dark instrument panels */
+  --color-signal: #0c6b3d; /* telemetry green */
+  --color-line: rgba(22, 21, 15, 0.9); /* hairlines are ink, not fog */
 
   --font-sans:
     "Switzer", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
@@ -74,6 +75,7 @@
   --gutter: 1.25rem;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.85, 0, 0.15, 1);
   --ease-expo: cubic-bezier(0.87, 0, 0.13, 1);
 
   --breakpoint-sm: 40rem;
@@ -83,37 +85,57 @@
 }
 
 /*
-  Light inversion scope. Any subtree wrapped in .theme-paper flips back to
-  the warm off-white world; every token-driven utility inside follows.
+  Gravity easing: a real bounce (drop, land, rebound, settle), expressed as
+  a linear() curve so transitions can use it. Fallback below for engines
+  without linear() support: a single overshoot.
+*/
+:root {
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-bounce: linear(
+      0, 0.004, 0.016, 0.035, 0.063, 0.098, 0.141 13.6%, 0.25, 0.391, 0.563,
+      0.765, 1, 0.891 40.9%, 0.848, 0.813, 0.785, 0.766, 0.754, 0.75, 0.754,
+      0.766, 0.785, 0.813, 0.848, 0.891 68.2%, 1 72.7%, 0.973, 0.953, 0.941,
+      0.938, 0.941, 0.953, 0.973, 1, 0.988, 0.984, 0.988, 1
+    );
+  }
+}
+
+/*
+  Ink slam scope. Any subtree wrapped in .theme-paper inverts to near-black
+  ground with bone ink; every token-driven utility inside follows.
+  (The name is historical — pages already use it — the role is now the
+  dark band.)
 */
 .theme-paper {
-  --color-paper: #f6f0e2;
-  --color-ink: #24282c;
-  --color-muted: #60655f;
-  --color-accent: #0b6e4c;
-  --color-accent-ink: #084f37;
-  --color-on-accent: #f6f0e2;
-  --color-console: #2f353b;
-  --color-signal: #0e8a5f;
-  --color-line: rgba(36, 40, 44, 0.18);
+  --color-paper: #16150f;
+  --color-ink: #ece8dd;
+  --color-muted: #a49e8b;
+  --color-accent: #34d399;
+  --color-accent-ink: #6ee7b7;
+  --color-on-accent: #10261a;
+  --color-console: #201e15;
+  --color-signal: #34d399;
+  --color-line: rgba(236, 232, 221, 0.3);
   background-color: var(--color-paper);
   color: var(--color-ink);
 }
 
 /*
-  Signal inversion scope: the full-bleed forest "slam" sections.
-  Bone ink on rich deep green; token-driven utilities follow.
+  Forest slam scope: the full-bleed deep-green blocks (the offer).
 */
 .theme-signal {
-  --color-paper: #0b4232;
-  --color-ink: #edf9f2;
-  --color-muted: #9dc7b3;
-  --color-accent: #34d399;
-  --color-accent-ink: #6ee7b7;
-  --color-on-accent: #06281d;
-  --color-console: #093528;
-  --color-signal: #34d399;
-  --color-line: rgba(237, 249, 242, 0.16);
+  --color-paper: #0d3b1e;
+  --color-ink: #ecf3e4;
+  --color-muted: #96bb99;
+  --color-accent: #6fe39f;
+  --color-accent-ink: #98f0bd;
+  --color-on-accent: #0d3b1e;
+  --color-console: #0a2f18;
+  --color-signal: #6fe39f;
+  --color-line: rgba(236, 243, 228, 0.3);
   background-color: var(--color-paper);
   color: var(--color-ink);
 }
@@ -126,12 +148,10 @@ html {
 }
 
 body {
-  /* No background on body: the html canvas color shows through, which lets
-     the grove layer (fixed, z-index -1) paint between the page ground and
-     the content. Sections with their own backgrounds still cover it. */
+  background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-weight: 410;
+  font-weight: 430;
   line-height: 1.55;
   font-synthesis-weight: none;
   text-rendering: optimizeLegibility;
@@ -143,7 +163,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-weight: 640;
+  font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.02;
   text-wrap: balance;
@@ -152,24 +172,23 @@ h4 {
 .display {
   letter-spacing: -0.04em;
   line-height: 0.96;
-  font-weight: 650;
+  font-weight: 720;
 }
 
-/* Poster type: the hero register. Uppercase, compressed leading. */
+/* Poster type: the hero register. Uppercase, compressed leading, heavy. */
 .display-giant {
   text-transform: uppercase;
   letter-spacing: -0.025em;
   line-height: 0.9;
-  font-weight: 680;
+  font-weight: 760;
 }
 
-/* Hollow type. Pairs with solid lines for the studio-poster rhythm.
-   The fill is the surface color (not transparent) and paint-order puts the
-   stroke UNDER the fill, so glyphs knock out each other's strokes: no
-   double-line artifacts where letterforms overlap or contours join. */
+/* Hollow type. The fill is the surface color (not transparent) and
+   paint-order puts the stroke UNDER the fill, so glyphs knock out each
+   other's strokes cleanly. */
 .outline-text {
   color: var(--color-paper);
-  -webkit-text-stroke: 2px color-mix(in srgb, var(--color-ink) 72%, transparent);
+  -webkit-text-stroke: 2px var(--color-ink);
   paint-order: stroke fill;
 }
 @supports not (-webkit-text-stroke: 1px black) {
@@ -206,57 +225,8 @@ p {
 }
 
 ::selection {
-  background: var(--color-signal);
-  color: #06281d;
-}
-
-/* Fixed film grain over the whole canvas. No blend mode on purpose: a
-   full-viewport fixed blend layer is a compositor hazard (and cost); at
-   this opacity plain alpha reads the same on dark and paper grounds. */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.035;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Blueprint columns: fixed guide grid behind everything inside the shell.
-   Dotted ticks, not continuous lines: a solid hairline running under glyphs
-   reads as a false stroke and hurts legibility, so the guides are rendered
-   as sparse 2px dots with wide gaps at very low contrast. Decoration only;
-   sections with a background sit on top of it. */
-.grid-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  margin-inline: auto;
-  max-width: var(--shell);
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  padding-inline: 1.25rem;
-}
-.grid-overlay i {
-  background-image: repeating-linear-gradient(
-    to bottom,
-    color-mix(in srgb, var(--color-ink) 6%, transparent) 0 2px,
-    transparent 2px 10px
-  );
-  background-size: 1px 100%;
-  background-repeat: no-repeat;
-  background-position: left top;
-}
-.grid-overlay i:first-child {
-  background-image: none;
-}
-@media (min-width: 48rem) {
-  .grid-overlay {
-    grid-template-columns: repeat(4, 1fr);
-    padding-inline: 2rem;
-  }
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 
 /* Scroll-depth instrument. The thresholds marked are the ones this site
@@ -267,15 +237,14 @@ body::after {
   left: 0;
   right: 0;
   z-index: 60;
-  height: 2px;
+  height: 3px;
   pointer-events: none;
 }
 .depth-bar .depth-fill {
   display: block;
   height: 100%;
   width: 0%;
-  background: var(--color-signal);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--color-signal) 70%, transparent);
+  background: var(--color-accent);
 }
 .depth-bar .depth-tick {
   position: absolute;
@@ -283,22 +252,20 @@ body::after {
   width: 5px;
   height: 5px;
   margin-left: -2px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--color-ink) 25%, transparent);
-  transition: background-color 0.3s var(--ease-out), box-shadow 0.3s;
+  background: color-mix(in srgb, var(--color-ink) 30%, transparent);
+  transition: background-color 0.3s var(--ease-out);
 }
 .depth-bar .depth-tick.hit {
-  background: var(--color-signal);
-  box-shadow: 0 0 10px var(--color-signal);
+  background: var(--color-ink);
 }
 
-/* Accessible, high-contrast focus ring. Two-tone so it is perceivable on the
-   dark canvas, on paper sections, and on accent fills. */
+/* Accessible, high-contrast focus ring. Ink on the local ground, with a
+   paper halo so it survives accent fills. Square, of course. */
 :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-signal);
+  outline: 2px solid var(--color-ink);
   outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(39, 44, 49, 0.85);
-  border-radius: 2px;
+  box-shadow: 0 0 0 5px var(--color-paper);
+  border-radius: 0;
 }
 
 /* Skip link, visible only when focused. */
@@ -307,8 +274,8 @@ body::after {
   left: -9999px;
   top: 0;
   z-index: 100;
-  background: var(--color-signal);
-  color: #06281d;
+  background: var(--color-ink);
+  color: var(--color-paper);
   padding: 0.6rem 1rem;
   font-family: var(--font-mono);
   font-size: 0.8rem;
@@ -319,7 +286,7 @@ body::after {
 }
 
 /* ---------------------------------------------------------- telemetry --- */
-/* Mono metadata labels styled as dataLayer telemetry. */
+/* Mono metadata labels styled as dataLayer telemetry. Square marker. */
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -333,11 +300,9 @@ body::after {
 }
 .eyebrow::before {
   content: "";
-  width: 0.42rem;
-  height: 0.42rem;
-  border-radius: 50%;
-  background: var(--color-signal);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--color-signal) 70%, transparent);
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--color-accent);
 }
 .eyebrow b {
   color: var(--color-accent);
@@ -375,71 +340,66 @@ body::after {
 
 /* ----------------------------------------------------------- controls --- */
 @layer components {
-  /* Slab buttons: sharp corners, mono uppercase, sliding fill on hover. */
+  /* Slab buttons: 2px ink border, hard offset shadow, physical press.
+     Hover lifts against gravity; active slams flat. */
   .btn {
     position: relative;
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
-    border-radius: 2px;
-    padding: 0.95rem 1.4rem;
+    border: 2px solid var(--color-ink);
+    border-radius: 0;
+    padding: 0.9rem 1.35rem;
     font-family: var(--font-mono);
     font-size: 0.78rem;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.07em;
     text-transform: uppercase;
     line-height: 1;
     white-space: nowrap;
-    overflow: hidden;
-    isolation: isolate;
+    box-shadow: 0.25rem 0.25rem 0 var(--color-ink);
     transition:
-      color 0.3s var(--ease-out),
-      border-color 0.3s var(--ease-out),
-      background-color 0.3s var(--ease-out),
-      transform 0.3s var(--ease-out);
-    will-change: transform;
+      transform 0.18s var(--ease-snap),
+      box-shadow 0.18s var(--ease-snap),
+      background-color 0.18s var(--ease-snap),
+      color 0.18s var(--ease-snap);
   }
-  .btn::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--color-ink);
-    transform: translateY(101%);
-    transition: transform 0.45s var(--ease-expo);
+  .btn:hover {
+    transform: translate(-0.15rem, -0.15rem);
+    box-shadow: 0.4rem 0.4rem 0 var(--color-ink);
   }
-  .btn:hover::before {
-    transform: translateY(0);
+  .btn:active {
+    transform: translate(0.25rem, 0.25rem);
+    box-shadow: 0 0 0 var(--color-ink);
   }
   .btn-primary {
     background: var(--color-accent);
     color: var(--color-on-accent);
   }
   .btn-primary:hover {
-    color: var(--color-paper);
+    background: var(--color-accent-ink);
   }
   .btn-secondary {
-    border: 1px solid var(--color-line);
+    background: var(--color-paper);
     color: var(--color-ink);
   }
   .btn-secondary:hover {
+    background: var(--color-ink);
     color: var(--color-paper);
-    border-color: var(--color-ink);
   }
   .btn .btn-dot {
     display: inline-block;
     width: 0.45rem;
     height: 0.45rem;
-    border-radius: 50%;
     background: currentColor;
-    transition: transform 0.35s var(--ease-out);
+    transition: transform 0.25s var(--ease-bounce);
   }
   .btn:hover .btn-dot {
-    transform: scale(1.6);
+    transform: scale(1.5);
   }
 }
 
-/* Animated link underline. */
+/* Animated link underline: thick ink bar snapping in. */
 .link-underline {
   position: relative;
   color: var(--color-accent);
@@ -448,31 +408,25 @@ body::after {
   content: "";
   position: absolute;
   left: 0;
-  bottom: -2px;
+  bottom: -3px;
   width: 100%;
-  height: 1px;
+  height: 2px;
   background: currentColor;
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.3s var(--ease-out);
+  transition: transform 0.25s var(--ease-snap);
 }
 .link-underline:hover::after {
   transform: scaleX(1);
 }
 
 /* ------------------------------------------------------------- marquee --- */
+/* Hard-clipped ticker. No fade masks: edges are edges. */
 .marquee {
   display: flex;
   overflow: hidden;
   user-select: none;
   gap: 0;
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 6%,
-    #000 94%,
-    transparent
-  );
 }
 .marquee__track {
   display: flex;
@@ -495,9 +449,6 @@ body::after {
 }
 
 /* Poster marquee: enormous alternating solid/hollow type. */
-.marquee--giant {
-  mask-image: none;
-}
 .marquee--giant .marquee__track {
   gap: 3.5rem;
   padding-right: 3.5rem;
@@ -506,7 +457,7 @@ body::after {
 .marquee--giant .marquee__item {
   font-family: var(--font-sans);
   font-size: clamp(2.6rem, 6.5vw, 6.5rem);
-  font-weight: 680;
+  font-weight: 760;
   text-transform: uppercase;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -515,30 +466,39 @@ body::after {
 }
 .marquee--giant .marquee__item--outline {
   color: var(--color-paper);
-  -webkit-text-stroke: 2px color-mix(in srgb, var(--color-ink) 55%, transparent);
+  -webkit-text-stroke: 2px var(--color-ink);
   paint-order: stroke fill;
 }
 .marquee--giant .marquee__sep {
-  color: var(--color-signal);
+  color: var(--color-accent);
   font-size: clamp(1.2rem, 2.4vw, 2.2rem);
 }
 
-/* -------------------------------------------------------- reveal-motion --- */
-/* Scroll reveal. Gated on .reveal-ready so content is visible if JS fails. */
+/* ------------------------------------------------------------ gravity --- */
+/*
+  The single motion language. Everything enters the same way: it FALLS.
+
+  CSS only gates visibility. The actual motion is a real integrator in
+  BaseLayout (and the hero): every [data-reveal] element is a body with
+  its own drop height, gravity, restitution and angular momentum. It
+  bounces on its own baseline, gets kicked crooked on every impact, and
+  SETTLES slightly skewed — wide blocks nearly level, small chips visibly
+  tilted. No two elements share a trajectory.
+
+  Gated on .reveal-ready so content is visible if JS fails; killed
+  entirely under reduced motion.
+*/
 .reveal-ready [data-reveal] {
   opacity: 0;
-  transform: translateY(22px);
-  transition:
-    opacity 0.8s var(--ease-out),
-    transform 0.8s var(--ease-out);
 }
 .reveal-ready [data-reveal].is-visible {
   opacity: 1;
-  transform: none;
 }
 
-/* Masked line reveal for poster headlines. Each .mask-line clips a child
-   span that slides up when the [data-reveal] ancestor becomes visible. */
+/* Masked line drop for poster headlines. Each .mask-line clips a child
+   span that falls in from above when the [data-reveal] ancestor lands.
+   Deliberately NON-uniform: every line has its own drop height, launch
+   tilt and duration, so landings never sync. */
 .mask-line {
   display: block;
   overflow: hidden;
@@ -550,40 +510,82 @@ body::after {
   will-change: transform;
 }
 .reveal-ready [data-reveal] .mask-line > span:not(.chars) {
-  transform: translateY(112%);
-  transition: transform 1s var(--ease-expo);
+  transform: translateY(-115%) rotate(-1.4deg);
+  transition: transform 0.85s var(--ease-bounce);
+}
+.reveal-ready [data-reveal] .mask-line:nth-child(even) > span:not(.chars) {
+  transform: translateY(-124%) rotate(1.9deg);
+  transition-duration: 1.12s;
+}
+.reveal-ready [data-reveal] .mask-line:nth-child(3n) > span:not(.chars) {
+  transform: translateY(-110%) rotate(-2.3deg);
+  transition-duration: 0.72s;
 }
 .reveal-ready [data-reveal].is-visible .mask-line > span:not(.chars) {
   transform: none;
 }
+.reveal-ready [data-reveal].is-visible .mask-line:nth-child(2) > span {
+  transition-delay: 0.16s;
+}
+.reveal-ready [data-reveal].is-visible .mask-line:nth-child(3) > span {
+  transition-delay: 0.26s;
+}
+.reveal-ready [data-reveal].is-visible .mask-line:nth-child(4) > span {
+  transition-delay: 0.42s;
+}
 
-/* Character cascade: headlines built from .chars render per-letter, each
-   letter rolling up through the line mask with its own delay (--cd). */
+/*
+  Letter gravity: headlines built from .chars render per-letter. The hero
+  script integrates each letter as a body — fall, squash on impact,
+  rebound, and collision impulses into neighbouring letters. CSS only
+  hides them until the simulation takes over (with a visible fallback if
+  the script never runs). transform-origin at the baseline so squash
+  reads as impact, not scaling.
+*/
 .ch {
   display: inline-block;
-  will-change: transform;
+  /* NOTE: no will-change here. Promoting every letter on the site to its
+     own compositor layer causes GPU thrash (the jitter). The simulations
+     set will-change inline while a letter is in flight and clear it the
+     moment it settles. */
+  transform-origin: 50% 92%;
 }
 .reveal-ready [data-reveal] .chars .ch {
   opacity: 0;
-  transform: translateY(118%) rotate(5deg);
-  transition:
-    transform 0.85s var(--ease-expo),
-    opacity 0.35s linear;
-  transition-delay: var(--cd, 0s);
 }
 .reveal-ready [data-reveal].is-visible .chars .ch {
-  opacity: 1;
-  transform: none;
+  opacity: 1; /* fallback — inline styles from the simulation override */
 }
-.reveal-ready [data-reveal].is-visible .mask-line:nth-child(2) > span {
-  transition-delay: 0.08s;
+
+/* Titles with letter physics (titlefx): hidden only once JS arms them, so
+   no-JS renders plain, static text. Under reduced motion the module never
+   runs and the title stays visible. */
+.reveal-ready [data-titlefx]:not(.fx-armed) {
+  opacity: 0;
 }
-.reveal-ready [data-reveal].is-visible .mask-line:nth-child(3) > span {
-  transition-delay: 0.16s;
+@media (prefers-reduced-motion: reduce) {
+  .reveal-ready [data-titlefx]:not(.fx-armed) {
+    opacity: 1 !important;
+  }
 }
-.reveal-ready [data-reveal].is-visible .mask-line:nth-child(4) > span {
-  transition-delay: 0.24s;
+
+/* Scroll-scrubbed gravity type: giant letters whose fall is tied to the
+   scrollbar (positions set by JS; bounceOut math lives in the page). */
+.gravity-word {
+  overflow: hidden;
+  line-height: 0.92;
+  white-space: nowrap;
 }
+.gravity-word .gw {
+  display: inline-block;
+  will-change: transform;
+}
+/* Hidden start state only when JS is present to drive the scrub. */
+.reveal-ready .gravity-word .gw {
+  transform: translateY(-110%);
+  opacity: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal-ready [data-reveal],
   .reveal-ready [data-reveal] .mask-line > span,
@@ -591,27 +593,32 @@ body::after {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+    animation: none !important;
+  }
+  .gravity-word .gw {
+    transform: none !important;
+    opacity: 1 !important;
   }
 }
 
-/* Cards lift subtly on hover. */
+/* Cards land on the table on hover: hard border, hard shadow. */
 .card {
   transition:
-    transform 0.3s var(--ease-out),
-    border-color 0.3s var(--ease-out),
-    background-color 0.3s var(--ease-out);
+    transform 0.18s var(--ease-snap),
+    box-shadow 0.18s var(--ease-snap),
+    border-color 0.18s var(--ease-snap);
 }
 .card:hover {
-  transform: translateY(-4px);
-  border-color: color-mix(in srgb, var(--color-signal) 45%, transparent);
+  transform: translate(-3px, -3px);
+  box-shadow: 4px 4px 0 var(--color-ink);
 }
 
 /* Editorial ledger rows (numbered full-width list). Hover is a full
-   invert: the row slams to bone and the type flips dark. */
+   invert: the row slams down from the top edge and the type flips. */
 .ledger-row {
   position: relative;
   isolation: isolate;
-  transition: color 0.35s var(--ease-out);
+  transition: color 0.25s var(--ease-snap);
 }
 .ledger-row::before {
   content: "";
@@ -620,8 +627,8 @@ body::after {
   z-index: -1;
   background: var(--color-ink);
   transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 0.4s var(--ease-expo);
+  transform-origin: top;
+  transition: transform 0.3s var(--ease-snap);
 }
 .ledger-row:hover::before {
   transform: scaleY(1);
@@ -634,26 +641,23 @@ body::after {
   color: color-mix(in srgb, var(--color-paper) 72%, transparent);
 }
 .ledger-row:hover .index-num {
-  color: var(--color-deep);
+  color: var(--color-signal);
 }
 .ledger-row .ledger-arrow {
-  transition: transform 0.35s var(--ease-out), opacity 0.35s var(--ease-out);
+  transition: transform 0.25s var(--ease-snap), opacity 0.25s var(--ease-snap);
   opacity: 0;
   transform: translateX(-10px);
 }
 .ledger-row:hover .ledger-arrow {
   opacity: 1;
   transform: none;
-  color: var(--color-deep);
+  color: var(--color-signal);
 }
 
 /* Scroll-lit manifesto: words ink up one by one as the block crosses the
-   viewport. Dimming is gated on .reveal-ready so the text is fully legible
-   without JS; fully lit under reduced motion and via .all-lit. */
+   viewport. Fully legible without JS; fully lit under reduced motion. */
 .reveal-ready .manifesto:not(.all-lit) .w {
-  /* Dim, but still >= 3:1 against the paper ground: the unlit state is a
-     real reading state (large text), not just a transition frame. */
-  color: color-mix(in srgb, var(--color-ink) 58%, transparent);
+  color: color-mix(in srgb, var(--color-ink) 45%, transparent);
   transition: color 0.25s linear;
 }
 .reveal-ready .manifesto:not(.all-lit) .w.lit {
@@ -673,7 +677,17 @@ body::after {
 }
 
 /* Scroll-linked poster lines: two counter-moving rails of giant type whose
-   position is tied to scroll, not a timer. */
+   position is tied to scroll, not a timer. The two rails shear against
+   each other on opposing tilts — nothing on this page sits dead level. */
+.rails {
+  overflow: hidden;
+}
+.rails .scrollline:first-child {
+  transform: rotate(-1.3deg) scale(1.02);
+}
+.rails .scrollline:last-child {
+  transform: rotate(0.8deg) scale(1.02);
+}
 .scrollline {
   overflow: hidden;
   white-space: nowrap;
@@ -686,7 +700,7 @@ body::after {
   will-change: transform;
 }
 .scrollline__item {
-  font-weight: 680;
+  font-weight: 760;
   text-transform: uppercase;
   letter-spacing: -0.02em;
   line-height: 1.06;
@@ -695,62 +709,18 @@ body::after {
 }
 .scrollline__item--outline {
   color: var(--color-paper);
-  -webkit-text-stroke: 2px color-mix(in srgb, var(--color-ink) 55%, transparent);
+  -webkit-text-stroke: 2px var(--color-ink);
   paint-order: stroke fill;
 }
 .scrollline__item--green {
   color: var(--color-accent);
 }
 .scrollline__sep {
-  color: var(--color-signal);
+  color: var(--color-accent);
   font-size: clamp(1.4rem, 3vw, 3rem);
 }
 
-/* Hero crosshair: hairlines + a mono coordinate chip that follow the
-   pointer inside the hero, like a heatmap inspector. Fine pointers only. */
-.crosshair-x,
-.crosshair-y {
-  position: absolute;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s var(--ease-out);
-  z-index: 0;
-}
-.crosshair-x {
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: color-mix(in srgb, var(--color-signal) 22%, transparent);
-}
-.crosshair-y {
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: color-mix(in srgb, var(--color-signal) 22%, transparent);
-}
-.crosshair-chip {
-  position: absolute;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.3s var(--ease-out);
-  z-index: 0;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.06em;
-  color: var(--color-signal);
-  background: color-mix(in srgb, var(--color-console) 88%, transparent);
-  border: 1px solid color-mix(in srgb, var(--color-signal) 30%, transparent);
-  padding: 0.2rem 0.45rem;
-  white-space: nowrap;
-  transform: translate(14px, 14px);
-}
-.crosshair-on .crosshair-x,
-.crosshair-on .crosshair-y,
-.crosshair-on .crosshair-chip {
-  opacity: 1;
-}
-
-/* Live telemetry dock: a small fixed console chip, site-wide. */
+/* Live telemetry dock: a small fixed console chip, site-wide. Drops in. */
 .dock {
   position: fixed;
   left: 0.9rem;
@@ -760,19 +730,20 @@ body::after {
   align-items: center;
   gap: 0.55rem;
   max-width: min(92vw, 30rem);
-  border: 1px solid color-mix(in srgb, var(--color-signal) 25%, transparent);
-  background: color-mix(in srgb, #272c31 92%, transparent);
-  backdrop-filter: blur(6px);
+  border: 2px solid var(--color-ink);
+  background: var(--color-paper);
+  box-shadow: 0.25rem 0.25rem 0 var(--color-ink);
   padding: 0.45rem 0.7rem;
   font-family: var(--font-mono);
   font-size: 0.66rem;
   letter-spacing: 0.04em;
-  color: #a1a79a;
+  color: var(--color-muted);
   text-decoration: none;
   opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out),
-    border-color 0.3s var(--ease-out);
+  transform: translateY(-14px);
+  transition:
+    opacity 0.3s linear,
+    transform 0.7s var(--ease-bounce);
   pointer-events: none;
 }
 .dock.on {
@@ -781,21 +752,23 @@ body::after {
   pointer-events: auto;
 }
 .dock:hover {
-  border-color: color-mix(in srgb, var(--color-signal) 60%, transparent);
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 .dock .dock-pulse {
   width: 0.45rem;
   height: 0.45rem;
   flex-shrink: 0;
-  border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+  background: var(--color-accent);
 }
 .dock .dock-event {
-  color: #34d399;
+  color: var(--color-accent);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.dock:hover .dock-event {
+  color: var(--color-signal);
 }
 @media (max-width: 40rem) {
   .dock {
@@ -803,20 +776,13 @@ body::after {
   }
 }
 
-/* Art-directed image frames with an in-frame parallax drift. */
+/* Art-directed image frames: hard ink border, in-frame parallax drift. */
 .art-frame {
   position: relative;
   overflow: hidden;
+  border: 2px solid var(--color-ink);
   border-radius: 0;
   background: var(--color-console);
-}
-.art-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 0 0 1px rgba(246, 244, 239, 0.1);
-  pointer-events: none;
 }
 .art-parallax {
   position: absolute;
@@ -830,98 +796,17 @@ body::after {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.92) contrast(1.03);
-  transition: filter 0.6s var(--ease-out), transform 0.8s var(--ease-out);
+  filter: saturate(0.9) contrast(1.04);
+  transition: filter 0.4s var(--ease-out);
 }
 .group:hover .art-img {
-  filter: saturate(1.06) contrast(1);
+  filter: saturate(1.05) contrast(1);
 }
 @media (prefers-reduced-motion: reduce) {
   .art-parallax {
     top: 0;
     height: 100%;
   }
-}
-
-/* ------------------------------------------------------------ cursor --- */
-/* Custom cursor follower: a signal dot plus a lagging ring, blend-difference
-   so it reads on every ground. Fine pointers only; the native cursor stays. */
-.cursor-dot,
-.cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 95;
-  pointer-events: none;
-  border-radius: 50%;
-  opacity: 0;
-  mix-blend-mode: difference;
-}
-.cursor-dot {
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  background: #fff;
-}
-.cursor-ring {
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  transition:
-    width 0.3s var(--ease-out),
-    height 0.3s var(--ease-out),
-    margin 0.3s var(--ease-out),
-    border-color 0.3s var(--ease-out);
-}
-.cursor-on .cursor-dot,
-.cursor-on .cursor-ring {
-  opacity: 1;
-}
-.cursor-ring.is-active {
-  width: 56px;
-  height: 56px;
-  margin: -28px 0 0 -28px;
-  border-color: #fff;
-}
-
-/* --------------------------------------------------------------- boot --- */
-/* Session-once boot sequence. Hidden entirely without JS (gated on
-   .reveal-ready), removed instantly for reduced-motion and repeat views. */
-#boot {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  background: var(--color-paper);
-  align-items: flex-end;
-  transition: transform 0.6s var(--ease-expo);
-}
-.reveal-ready #boot {
-  display: flex;
-}
-#boot.done {
-  transform: translateY(-100%);
-}
-#boot .boot-inner {
-  padding: 2rem 1.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  line-height: 2;
-  color: var(--color-muted);
-}
-#boot .boot-inner p {
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
-}
-#boot .boot-inner p.on {
-  opacity: 1;
-  transform: none;
-}
-#boot .boot-inner b {
-  color: var(--color-signal);
-  font-weight: 500;
 }
 
 /* ---------------------------------------------------------------- prose --- */
@@ -974,12 +859,12 @@ body::after {
   font-size: 0.85em;
   background: color-mix(in srgb, var(--color-accent) 14%, transparent);
   padding: 0.1em 0.35em;
-  border-radius: 3px;
+  border-radius: 0;
 }
 
 /* ------------------------------------------------------ btn label roll --- */
-/* Double-decker label: on hover the text rolls up and its twin rolls in.
-   The twin is a ::after fed by data-text, so markup stays one span. */
+/* Double-decker label: on hover the text drops out the bottom and its twin
+   falls in from the top. Gravity, even here. */
 .btn-text {
   position: relative;
   display: inline-block;
@@ -989,52 +874,21 @@ body::after {
 }
 .btn-text > span {
   display: block;
-  transition: transform 0.45s var(--ease-expo);
+  transition: transform 0.35s var(--ease-snap);
 }
 .btn-text::after {
   content: attr(data-text);
   position: absolute;
   inset: 0;
   padding-block: 0.14em;
-  transform: translateY(115%);
-  transition: transform 0.45s var(--ease-expo);
+  transform: translateY(-115%);
+  transition: transform 0.35s var(--ease-snap);
 }
 .btn:hover .btn-text > span {
-  transform: translateY(-115%);
+  transform: translateY(115%);
 }
 .btn:hover .btn-text::after {
   transform: translateY(0);
-}
-
-/* --------------------------------------------------------------- grove --- */
-/* The living layer: two fixed canvases. "grove-ivy" sits UNDER the page
-   (negative z-index: text and UI always paint on top) and accumulates the
-   generative ivy. "grove-live" hosts fireflies, click-blooms, and falling
-   leaves; it sits above the content (still below nav/banners, and
-   pointer-events: none) so tap feedback is actually visible on dense
-   mobile layouts. Decoration only; it can never block interaction. */
-.grove-canvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: -1;
-  /* Own compositor layer: without this, some mobile browsers skip
-     repainting incremental draws on fixed negative-z canvases. */
-  transform: translateZ(0);
-}
-#grove-live {
-  z-index: 30;
-}
-
-/* The rare visitor. A tiny canvas that hops over the page. */
-#grove-frog {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 35;
-  pointer-events: none;
 }
 
 /* ------------------------------------------------------------ odometer --- */
@@ -1073,52 +927,8 @@ body::after {
 .odo-run .odo-strip {
   /* +10: the strip holds two cycles, so every digit (even 0) rolls once. */
   transform: translateY(calc((var(--d) + 10) * -1em));
-  transition: transform 1.7s var(--ease-expo);
+  transition: transform 1.5s var(--ease-snap);
   transition-delay: calc(var(--i) * 90ms);
-}
-
-/* ---------------------------------------------------------- rails tilt --- */
-/* The scroll-linked poster rails sit on a slight diagonal: printed-poster
-   energy. The outer band clips the rotated block. */
-.rails {
-  overflow: hidden;
-}
-.rails-tilt {
-  transform: rotate(-1.2deg) scale(1.03);
-}
-
-/* ------------------------------------------------------------- curtain --- */
-/* Exit curtain for internal navigation: a forest panel with a signal edge
-   sweeps up, then the next page loads. Skipped under reduced motion (the
-   click is never intercepted), so it can never trap navigation. */
-.curtain {
-  position: fixed;
-  inset: 0;
-  z-index: 97;
-  pointer-events: none;
-  background: var(--color-deep);
-  border-top: 2px solid var(--color-signal);
-  transform: translateY(103%);
-  transition: transform 0.32s var(--ease-expo);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.curtain.on {
-  transform: translateY(0);
-}
-.curtain::after {
-  content: "growing the next page…";
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #34d399;
-  opacity: 0;
-  transition: opacity 0.2s var(--ease-out) 0.15s;
-}
-.curtain.on::after {
-  opacity: 0.9;
 }
 
 /* --------------------------------------------------------- soft blink --- */
@@ -1136,8 +946,7 @@ body::after {
   animation: blinkSoft 1.8s ease-in-out infinite;
 }
 
-/* Reduced motion is a user request, not a suggestion: everything stops,
-   including the decorative marquee. */
+/* Reduced motion is a user request, not a suggestion: everything stops. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1146,9 +955,5 @@ body::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-  }
-  .cursor-dot,
-  .cursor-ring {
-    display: none !important;
   }
 }
