@@ -594,17 +594,28 @@ function attachRepel(container: HTMLElement, letters: HTMLElement[]) {
 
 /* --------------------------------------------------------- bootstrap --- */
 
-/** Screen readers get the plain text once; the letter spans stay silent. */
-function labelHeading(el: HTMLElement) {
-  const head = el.closest("h1,h2,h3");
-  if (!head || head.hasAttribute("aria-label")) return;
-  const txt = (head.textContent || "").replace(/\s+/g, " ").trim();
-  if (txt) head.setAttribute("aria-label", txt);
+/** Screen readers get the plain sentence once; the animated letters are
+ *  decoration. The element's content moves into an aria-hidden wrapper
+ *  (which is what gets split) and an sr-only twin carries the text — so
+ *  the heading keeps a real accessible name and assistive tech never
+ *  meets the letter spans. Returns the wrapper to split. */
+function shieldLetters(el: HTMLElement): HTMLElement {
+  const txt = (el.textContent || "").replace(/\s+/g, " ").trim();
+  const holder = document.createElement("span");
+  holder.setAttribute("aria-hidden", "true");
+  while (el.firstChild) holder.appendChild(el.firstChild);
+  if (txt) {
+    const sr = document.createElement("span");
+    sr.className = "sr-only";
+    sr.textContent = txt;
+    el.appendChild(sr);
+  }
+  el.appendChild(holder);
+  return holder;
 }
 
 function animateTitle(el: HTMLElement, type: string, extraDelay: number) {
-  labelHeading(el);
-  const letters = splitChars(el);
+  const letters = splitChars(shieldLetters(el));
   if (!letters.length) return;
   // Layer promotion only for the duration of the flight.
   letters.forEach((l) => {
@@ -667,7 +678,6 @@ export function initTitleFx() {
   // split in place (no visual change at rest) and wire the interaction —
   // hover repulsion on fine pointers, tap bursts on touch.
   document.querySelectorAll<HTMLElement>("[data-repel]").forEach((el) => {
-    labelHeading(el);
-    attachRepel(el, splitChars(el));
+    attachRepel(el, splitChars(shieldLetters(el)));
   });
 }

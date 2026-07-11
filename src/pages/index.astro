@@ -180,9 +180,12 @@ const included = [
         class="display-giant mt-5 w-full px-3 text-[clamp(2.1rem,10.6vw,11rem)] leading-[0.86] md:px-5"
         data-title-repel
       >
+        <!-- The letter spans are decoration: screen readers and search
+             engines get the plain sentence, the cascade stays visual. -->
+        <span class="sr-only">A website that works, and proves it.</span>
         {
           heroLines.map((line, li) => (
-            <span class="mask-line">
+            <span class="mask-line" aria-hidden="true">
               <span class="chars">
                 {line.parts.map((p) => (
                   <span class:list={[p.cls]} id={p.id}>
