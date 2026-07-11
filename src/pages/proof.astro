@@ -8,60 +8,141 @@ import { SITE } from "../lib/site";
 
 const title = "Work · Case Studies | Forrest Blade";
 const description =
-  "Case studies from the studio. 001 documents this site itself: the brief, the build, the measurement setup, and the results as they come in.";
+  "The studio's project ledger. Every build gets a numbered entry: the spec, what shipped, and numbers anyone can check. Live now: forrestblade.com and enshroudedserverconfig.com.";
 
-// Project specification, stated like any case study.
-const spec = [
-  ["client", "Forrest Blade (studio site)"],
-  ["scope", "Five pages, analytics, forms"],
-  ["timeline", "Two weeks"],
-  ["stack", "Astro · Tailwind · Cloudflare"],
-  ["measurement", "GA4 via GTM, Consent Mode v2"],
-  ["status", "Live"],
-];
+/**
+ * The project ledger. Newest entry first; the reserved slot sits last.
+ * Each entry is one record: a scannable row that expands into the full
+ * file — spec, brief, what shipped, checkable numbers, and links.
+ * Native <details> rows, so the index works without JavaScript.
+ */
+interface Entry {
+  id: string;
+  name: string;
+  tagline: string;
+  stack: string;
+  open?: boolean;
+  spec: [string, string][];
+  brief: string[];
+  shipped: string[];
+  facts?: [string, string, string][];
+  factsNote?: string;
+  pendingNote?: string;
+  pending?: [string, string][];
+  links: { label: string; rest: string; href?: string; external?: boolean }[];
+}
 
-// What was delivered. Factual scope list.
-const delivered = [
-  "Five pages: home, services, work, about, and the audit form",
-  "GA4 and Google Tag Manager configured with a documented event spec",
-  "Consent banner wired so no third-party script loads before acceptance",
-  "Form delivery to CRM and inbox, with failed deliveries saved",
-  "Search engine groundwork: titles, sitemap, structured data, previews",
-  "Handoff documentation, published as the measurement page",
-];
-
-// Numbers that are true today and checkable by anyone.
-const engineering = [
-  ["~13 KB", "first_party_js", "total JavaScript written for the site"],
-  ["< 90 KB", "fonts", "self-hosted fonts, no CDN"],
-  ["0", "third_party_before_consent", "scripts loaded before consent*"],
-  ["$0/mo", "hosting_cost", "static hosting on Cloudflare"],
-];
-
-// Results published when real data exists.
-const pending = [
-  ["visitors_30d", "unique visitors, by source"],
-  ["consent_rate", "share of visitors who accept analytics"],
-  ["cta_to_form_rate", "clicks that turn into form starts"],
-  ["audit_requests", "submitted requests (the key event)"],
-];
-
-const verify = [
+const entries: Entry[] = [
   {
-    label: "The home page",
-    rest: "prints your visit's events on screen as they happen.",
-    href: "/",
+    id: "002",
+    name: "enshroudedserverconfig.com",
+    tagline:
+      "A config editor for Enshrouded dedicated servers. Makes an invalid file impossible to export.",
+    stack: "Astro · Svelte · Cloudflare D1",
+    open: true,
+    spec: [
+      ["client", "Studio product (self-initiated)"],
+      ["scope", "Editor, accounts, sharing, search"],
+      ["stack", "Astro SSR · Svelte 5 · D1 + Drizzle"],
+      ["measurement", "GA4 via GTM, Consent Mode v2"],
+      ["source", "Public on GitHub"],
+      ["status", "Live"],
+    ],
+    brief: [
+      "Enshrouded runs its dedicated servers off one JSON file. If that file contains a single syntax error, the game silently wipes it back to defaults. Hours of tuning, gone, with no error message.",
+      "This tool replaces hand-editing entirely. Every setting is edited through a validated form, so an invalid export is structurally impossible. Accounts, sharing, likes, and forking sit on top, so a good config can spread instead of living in one player's folder.",
+    ],
+    shipped: [
+      "An editor for every field in enshrouded_server.json, driven by one schema that defines the validation, types, UI ranges, and export shape",
+      "Six presets, Relaxed through Hardcore, as tuned starting points",
+      "Sign-in with Discord or Google, OAuth only, so there are no passwords to store or leak",
+      "Publish, fork, and like shared configs, with full-text search across all of them",
+      "The same measurement discipline as this site: consent-gated GA4 via GTM, nothing loads before acceptance, GPC and DNT always honored",
+      "A test suite over the schema bounds, presets, export, and secret-stripping",
+    ],
+    facts: [
+      ["0", "invalid_exports", "the schema makes a broken config file impossible to produce"],
+      ["6", "presets", "every one derived from the same schema"],
+      ["2", "sign_in_providers", "Discord and Google; no stored passwords"],
+      ["0", "third_party_before_consent", "same rule as this site"],
+    ],
+    links: [
+      {
+        label: "The live site",
+        rest: "lets you build a config, download the file, and share it.",
+        href: "https://enshroudedserverconfig.com",
+        external: true,
+      },
+      {
+        label: "The source",
+        rest: "is public on GitHub, including the analytics spec and deploy docs.",
+        href: "https://github.com/forrestblade/enshrouded-server-config",
+        external: true,
+      },
+    ],
   },
   {
-    label: "The measurement page",
-    rest: "documents the full event spec and the consent approach.",
-    href: "/how-this-site-is-measured",
-  },
-  {
-    label: "Lighthouse",
-    rest: "in your browser's devtools checks the speed and accessibility scores.",
+    id: "001",
+    name: "forrestblade.com",
+    tagline:
+      "The studio's own site, run as case study zero: measured, documented, checkable.",
+    stack: "Astro · Tailwind · Cloudflare",
+    spec: [
+      ["client", "Forrest Blade (studio site)"],
+      ["scope", "Five pages, analytics, forms"],
+      ["timeline", "Two weeks"],
+      ["stack", "Astro · Tailwind · Cloudflare"],
+      ["measurement", "GA4 via GTM, Consent Mode v2"],
+      ["status", "Live"],
+    ],
+    brief: [
+      "The studio needed a marketing site with two jobs: explain the offer in plain language, and demonstrate the measurement setup that comes with every build. Since there was no client work to show yet, the site itself had to carry the demonstration.",
+    ],
+    shipped: [
+      "Five pages: home, services, work, about, and the audit form",
+      "GA4 and Google Tag Manager configured with a documented event spec",
+      "Consent banner wired so no third-party script loads before acceptance",
+      "Form delivery to CRM and inbox, with failed deliveries saved",
+      "Search engine groundwork: titles, sitemap, structured data, previews",
+      "Handoff documentation, published as the measurement page",
+    ],
+    facts: [
+      ["~13 KB", "first_party_js", "total JavaScript written for the site"],
+      ["< 90 KB", "fonts", "self-hosted fonts, no CDN"],
+      ["0", "third_party_before_consent", "scripts loaded before consent*"],
+      ["$0/mo", "hosting_cost", "static hosting on Cloudflare"],
+    ],
+    factsNote:
+      "*One exception: the spam-check widget on the audit form, which only loads there.",
+    pendingNote:
+      "The site is newly live, and these figures are being collected now. They will be published here once there is enough traffic for them to mean something.",
+    pending: [
+      ["visitors_30d", "unique visitors, by source"],
+      ["consent_rate", "share of visitors who accept analytics"],
+      ["cta_to_form_rate", "clicks that turn into form starts"],
+      ["audit_requests", "submitted requests (the key event)"],
+    ],
+    links: [
+      {
+        label: "The home page",
+        rest: "prints your visit's events on screen as they happen.",
+        href: "/",
+      },
+      {
+        label: "The measurement page",
+        rest: "documents the full event spec and the consent approach.",
+        href: "/how-this-site-is-measured",
+      },
+      {
+        label: "Lighthouse",
+        rest: "in your browser's devtools checks the speed and accessibility scores.",
+      },
+    ],
   },
 ];
+
+// A label pill inside the expanded record.
+const labelCls = "font-mono text-xs uppercase tracking-[0.08em] text-accent";
 ---
 
 <BaseLayout title={title} description={description} ogImage="/og/proof.png">
@@ -69,7 +150,6 @@ const verify = [
   <Section class="pt-8 md:pt-10">
     <Reveal class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4">
       <p class="meta-line">page: <b data-scramble>/proof</b></p>
-      <p class="meta-line">entries: <b data-scramble>001 live · 002 reserved</b></p>
     </Reveal>
 
     <Reveal class="mt-10 md:mt-14">
@@ -79,188 +159,227 @@ const verify = [
           ><span class="chars" data-titlefx="skid">Work.</span></span
         >
       </h1>
+      <p class="mt-6 max-w-xl text-muted">
+        Every build gets a numbered entry: the spec, what shipped, and
+        numbers anyone can check. Open a row for the full record.
+      </p>
     </Reveal>
   </Section>
 
-  <!-- ==================================================== CASE STUDY 001 -->
-  <Section class="py-10 md:py-16">
-    <!-- Entry header -->
-    <Reveal class="flex flex-wrap items-baseline justify-between gap-4 border-b border-line pb-4">
-      <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent">
-        case_study_001
-      </p>
-      <p class="font-mono text-xs text-signal">
-        status: <span data-scramble>live</span>
-      </p>
-    </Reveal>
-
-    <Reveal class="mt-8">
-      <h2 class="display text-[clamp(2rem,5vw,4.5rem)]">forrestblade.com</h2>
-    </Reveal>
-
-    <!-- Spec table -->
-    <Reveal delay={100} class="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+  <!-- ==================================================== PROJECT LEDGER -->
+  <Section class="py-4 md:py-8">
+    <ol class="border-t border-line">
       {
-        spec.map(([k, v]) => (
-          <div class="bg-paper p-5">
-            <p class="font-mono text-[0.65rem] uppercase tracking-[0.08em] text-muted">
-              {k}
-            </p>
-            <p class="mt-1.5 font-medium">{v}</p>
-          </div>
+        entries.map((e, i) => (
+          <li class="border-b border-line">
+            <details class="group" name="work-ledger" open={e.open}>
+              <!-- Scannable row: number, name, one-liner, stack, status. -->
+              <summary
+                class="ledger-row block cursor-pointer list-none px-2 py-8 md:px-4 md:py-10"
+                data-section-view={`entry_${e.id}`}
+              >
+                <Reveal fx="slide-l" delay={i * 80}>
+                  <div class="grid gap-3 md:grid-cols-[6rem_minmax(0,1.25fr)_minmax(0,0.75fr)_3rem] md:items-baseline md:gap-8">
+                    <span class="index-num text-4xl md:text-5xl">{e.id}</span>
+                    <div>
+                      <h2 class="text-2xl font-semibold md:text-[2rem] md:leading-[1.05]">
+                        {e.name}
+                      </h2>
+                      <p class="ledger-body mt-2 max-w-xl text-sm text-muted">
+                        {e.tagline}
+                      </p>
+                    </div>
+                    <div class="flex flex-wrap items-baseline gap-x-6 gap-y-1 font-mono text-xs md:flex-col md:items-end md:gap-1">
+                      <span class="row-status text-signal">status: live</span>
+                      <span class="ledger-body text-muted">{e.stack}</span>
+                    </div>
+                    <span
+                      class="hidden justify-self-end font-mono text-2xl transition-transform group-open:rotate-45 md:block"
+                      aria-hidden="true"
+                    >
+                      +
+                    </span>
+                  </div>
+                </Reveal>
+              </summary>
+
+              <!-- The full record. -->
+              <div class="entry-body px-2 pb-12 md:pl-32 md:pr-12">
+                <div class="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+                  {e.spec.map(([k, v]) => (
+                    <div class="bg-paper p-4">
+                      <p class="font-mono text-[0.65rem] uppercase tracking-[0.08em] text-muted">
+                        {k}
+                      </p>
+                      <p class="mt-1 text-sm font-medium">{v}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <div class="mt-10 grid gap-10 lg:grid-cols-2">
+                  <div>
+                    <p class={labelCls}>brief</p>
+                    <div class="mt-4 grid max-w-xl gap-4 text-muted">
+                      {e.brief.map((p) => (
+                        <p>{p}</p>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <p class={labelCls}>shipped</p>
+                    <ul class="mt-4 grid gap-3">
+                      {e.shipped.map((item) => (
+                        <li class="flex items-start gap-3 text-sm text-muted">
+                          <span
+                            class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-signal"
+                            aria-hidden="true"
+                          />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {e.facts && (
+                  <div class="mt-10">
+                    <p class={labelCls}>the_numbers</p>
+                    <div class="mt-4 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+                      {e.facts.map(([v, k, note]) => (
+                        <div class="bg-paper p-5">
+                          <p class="font-mono text-[0.65rem] uppercase tracking-[0.08em] text-muted">
+                            {k}
+                          </p>
+                          <p class="display mt-2 text-3xl">{v}</p>
+                          <p class="mt-2 text-xs text-muted">{note}</p>
+                        </div>
+                      ))}
+                    </div>
+                    {e.factsNote && (
+                      <p class="mt-3 text-xs text-muted">{e.factsNote}</p>
+                    )}
+                  </div>
+                )}
+
+                {e.pending && (
+                  <div class="mt-10">
+                    <p class={labelCls}>results</p>
+                    {e.pendingNote && (
+                      <p class="mt-4 max-w-2xl text-sm text-muted">
+                        {e.pendingNote}
+                      </p>
+                    )}
+                    <ul class="mt-5 grid gap-4 font-mono text-sm sm:grid-cols-2">
+                      {e.pending.map(([k, note]) => (
+                        <li class="border-b border-line pb-4">
+                          <div class="flex items-baseline justify-between gap-4">
+                            <span class="text-ink/80">{k}</span>
+                            <span class="blink-soft shrink-0 text-[#8f6400]">
+                              collecting
+                            </span>
+                          </div>
+                          <p class="mt-1 font-sans text-sm text-muted">{note}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                <div class="mt-10">
+                  <p class={labelCls}>check_it_yourself</p>
+                  <ul class="mt-4 grid max-w-2xl gap-2.5">
+                    {e.links.map((item) => (
+                      <li class="flex items-start gap-3 text-sm text-muted">
+                        <span
+                          class="mt-0.5 font-mono text-xs text-accent"
+                          aria-hidden="true"
+                        >
+                          →
+                        </span>
+                        <span>
+                          {item.href ? (
+                            <a
+                              class="link-underline"
+                              href={item.href}
+                              {...(item.external
+                                ? { target: "_blank", rel: "noopener" }
+                                : {})}
+                            >
+                              {item.label}
+                            </a>
+                          ) : (
+                            item.label
+                          )}{" "}
+                          {item.rest}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </li>
         ))
       }
-    </Reveal>
 
-    <!-- 01 Brief -->
-    <div class="mt-14 grid gap-6 border-t border-line pt-8 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10">
-      <Reveal>
-        <p class="font-mono text-xs text-accent/70">01</p>
-        <h3 class="mt-1 text-lg font-semibold">Brief</h3>
-      </Reveal>
-      <Reveal delay={80} class="max-w-2xl text-muted">
-        <p>
-          The studio needed a marketing site with two jobs: explain the offer
-          in plain language, and demonstrate the measurement setup that comes
-          with every build. Since there was no client work to show yet, the
-          site itself had to carry the demonstration.
-        </p>
-      </Reveal>
-    </div>
-
-    <!-- 02 Build -->
-    <div class="mt-10 grid gap-6 border-t border-line pt-8 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10">
-      <Reveal>
-        <p class="font-mono text-xs text-accent/70">02</p>
-        <h3 class="mt-1 text-lg font-semibold">Build</h3>
-      </Reveal>
-      <Reveal delay={80} class="max-w-2xl">
-        <ul class="grid gap-3">
-          {
-            delivered.map((item) => (
-              <li class="flex items-start gap-3 text-muted">
-                <span
-                  class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-signal"
-                  aria-hidden="true"
-                />
-                {item}
-              </li>
-            ))
-          }
-        </ul>
-      </Reveal>
-    </div>
-
-    <!-- 03 Measurement -->
-    <div class="mt-10 grid gap-6 border-t border-line pt-8 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10">
-      <Reveal>
-        <p class="font-mono text-xs text-accent/70">03</p>
-        <h3 class="mt-1 text-lg font-semibold">Measurement</h3>
-      </Reveal>
-      <div>
-        <div class="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-          {
-            engineering.map(([v, k, note], i) => (
-              <Reveal delay={i * 60} class="bg-paper p-5">
-                <p class="font-mono text-[0.65rem] uppercase tracking-[0.08em] text-muted">
-                  {k}
-                </p>
-                <p class="display mt-2 text-3xl">{v}</p>
-                <p class="mt-2 text-xs text-muted">{note}</p>
-              </Reveal>
-            ))
-          }
-        </div>
-        <p class="mt-3 text-xs text-muted">
-          *One exception: the spam-check widget on the audit form, which only
-          loads there.
-        </p>
-        <ul class="mt-6 grid max-w-2xl gap-2.5">
-          {
-            verify.map((item) => (
-              <li class="flex items-start gap-3 text-sm text-muted">
-                <span class="mt-0.5 font-mono text-xs text-accent" aria-hidden="true">
-                  →
-                </span>
-                <span>
-                  {item.href ? (
-                    <a class="link-underline" href={item.href}>
-                      {item.label}
-                    </a>
-                  ) : (
-                    item.label
-                  )}{" "}
-                  {item.rest}
-                </span>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </div>
-
-    <!-- 04 Results -->
-    <div class="mt-10 grid gap-6 border-t border-line pt-8 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-10">
-      <Reveal>
-        <p class="font-mono text-xs text-accent/70" data-section-view="the_numbers">04</p>
-        <h3 class="mt-1 text-lg font-semibold">Results</h3>
-      </Reveal>
-      <Reveal delay={80} class="max-w-2xl">
-        <p class="text-muted">
-          The site is newly live, and these figures are being collected now.
-          They will be published here once there is enough traffic for them to
-          mean something.
-        </p>
-        <ul class="mt-6 grid gap-4 font-mono text-sm">
-          {
-            pending.map(([k, note]) => (
-              <li class="border-b border-line pb-4">
-                <div class="flex items-baseline justify-between gap-4">
-                  <span class="text-ink/80">{k}</span>
-                  <span class="blink-soft shrink-0 text-[#8f6400]">collecting</span>
-                </div>
-                <p class="mt-1 font-sans text-sm text-muted">{note}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </Reveal>
-    </div>
-  </Section>
-
-  <!-- ==================================================== CASE STUDY 002 -->
-  <Section class="py-10 md:py-16">
-    <Reveal class="flex flex-wrap items-baseline justify-between gap-4 border-b border-line pb-4">
-      <p class="font-mono text-xs uppercase tracking-[0.08em] text-muted" data-section-view="case_study_002">
-        case_study_002
-      </p>
-      <p class="font-mono text-xs text-[#8f6400]">
-        status: <span class="blink-soft">reserved</span>
-      </p>
-    </Reveal>
-
-    <div class="mt-8 grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
-      <Reveal>
-        <h2 class="display text-[clamp(1.8rem,4vw,3.5rem)] text-muted">
-          Reserved for a founding client.
-        </h2>
-        <p class="mt-4 max-w-xl text-muted">
-          The founding price of {SITE.price} applies to the studio's first
-          two builds. Each one is documented here once it is live, in this
-          same format, with real numbers.
-        </p>
-      </Reveal>
-      <Reveal delay={100} class="flex flex-col gap-4">
-        <CtaButton ctaId="proof_audit" ctaLocation="proof" />
-        <a
-          href="/services"
-          class="link-underline w-fit text-sm font-medium"
-          data-cta-id="proof_services"
-          data-cta-location="proof"
-        >
-          See the full package
-        </a>
-      </Reveal>
-    </div>
+      <!-- Reserved slot: the next entry, waiting on a founding client. -->
+      <li class="border-b border-line px-2 py-8 md:px-4 md:py-10">
+        <Reveal fx="slide-l" delay={entries.length * 80}>
+          <div
+            class="grid gap-3 md:grid-cols-[6rem_minmax(0,1.25fr)_minmax(0,0.75fr)_3rem] md:items-baseline md:gap-8"
+            data-section-view="entry_reserved"
+          >
+            <span class="font-mono text-4xl text-muted/50 md:text-5xl">003</span>
+            <div>
+              <h2 class="text-2xl font-semibold text-muted md:text-[2rem] md:leading-[1.05]">
+                Reserved for a founding client.
+              </h2>
+              <p class="mt-2 max-w-xl text-sm text-muted">
+                The founding price of {SITE.price} applies to the studio's
+                first two client builds. Each one is documented here once it
+                is live, in this same format, with real numbers.
+              </p>
+              <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <CtaButton ctaId="proof_audit" ctaLocation="proof" />
+                <a
+                  href="/services"
+                  class="link-underline text-sm font-medium"
+                  data-cta-id="proof_services"
+                  data-cta-location="proof"
+                >
+                  See the full package
+                </a>
+              </div>
+            </div>
+            <div class="font-mono text-xs md:justify-self-end">
+              <span class="text-[#8f6400]">
+                status: <span class="blink-soft">reserved</span>
+              </span>
+            </div>
+          </div>
+        </Reveal>
+      </li>
+    </ol>
   </Section>
 </BaseLayout>
+
+<style>
+  /* Project ledger: native <details> rows, marker hidden (the "+" is ours). */
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  /* Status chips stay legible when the row inverts on hover. */
+  .ledger-row:hover .row-status {
+    color: #34d399;
+  }
+  /* The opened record drops in — same gravity as everything else. */
+  details[open] .entry-body {
+    animation: entry-drop 0.45s var(--ease-out);
+  }
+  @keyframes entry-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+</style>
