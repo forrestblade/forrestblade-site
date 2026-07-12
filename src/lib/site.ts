@@ -51,3 +51,8 @@ export const NAV = [
 // local shop owner and a marketing lead.
 export const CTA_LABEL = "Get a free 5-minute website check";
 export const CTA_HREF = "/audit";
+
+// Self-serve scanner. Free martech / ad-tracking scan on its own subdomain.
+// Instant, no form: the "see for yourself" complement to the audit CTA.
+export const SCAN_LABEL = "Scan your site's ad tracking";
+export const SCAN_HREF = "https://scan.forrestblade.com";

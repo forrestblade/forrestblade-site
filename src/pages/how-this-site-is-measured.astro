@@ -6,7 +6,7 @@ import EventTable from "../components/EventTable.astro";
 import CtaButton from "../components/CtaButton.astro";
 import Reveal from "../components/Reveal.astro";
 import { NOT_COLLECTED } from "../lib/eventSpec";
-import { SITE } from "../lib/site";
+import { SITE, SCAN_LABEL, SCAN_HREF } from "../lib/site";
 
 const title = "How this site is measured | Forrest Blade";
 const description =
@@ -157,8 +157,15 @@ const tools = [
           Questions about any of this go to
           <a class="link-underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.
         </p>
-        <div class="mt-8">
+        <div class="mt-8 flex flex-wrap items-center gap-5">
           <CtaButton ctaId="measured_audit" ctaLocation="measured" />
+          <CtaButton
+            ctaId="measured_scan"
+            ctaLocation="measured"
+            href={SCAN_HREF}
+            label={SCAN_LABEL}
+            variant="secondary"
+          />
         </div>
       </Reveal>
     </div>

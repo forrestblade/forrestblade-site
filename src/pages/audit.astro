@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import Reveal from "../components/Reveal.astro";
-import { SITE } from "../lib/site";
+import { SITE, SCAN_HREF } from "../lib/site";
 
 const title = "Free Website Check · McKinney & DFW | Forrest Blade";
 const description =
@@ -72,6 +72,17 @@ const steps = [
         <p class="mt-6 max-w-lg text-lg text-muted">
           An honest read on whether a website is doing its job, in plain
           words. It takes about a minute to request.
+        </p>
+        <p class="mt-4 max-w-lg text-sm text-muted">
+          Want an instant read right now?
+          <a
+            class="link-underline text-ink"
+            href={SCAN_HREF}
+            data-cta-id="audit_scan"
+            data-cta-location="audit"
+          >
+            Run the free ad tracking scanner</a
+          > and see what your site is (or isn't) measuring.
         </p>
         <ol class="mt-10 border-t border-line">
           {

@@ -1,5 +1,5 @@
 ---
-import { SITE, NAV, CTA_LABEL } from "../lib/site";
+import { SITE, NAV, CTA_LABEL, SCAN_LABEL, SCAN_HREF } from "../lib/site";
 
 interface Props {
   /** Hide the closing CTA block on conversion pages (/audit, /thanks),
@@ -39,6 +39,17 @@ const year = new Date().getFullYear();
               <span class="btn-dot" aria-hidden="true" />
               <span class="btn-text" data-text={CTA_LABEL}>
                 <span>{CTA_LABEL}</span>
+              </span>
+            </a>
+            <a
+              href={SCAN_HREF}
+              class="btn btn-secondary"
+              data-cta-id="footer_scan"
+              data-cta-location="footer"
+            >
+              <span class="btn-dot" aria-hidden="true" />
+              <span class="btn-text" data-text={SCAN_LABEL}>
+                <span>{SCAN_LABEL}</span>
               </span>
             </a>
             <a
@@ -84,6 +95,16 @@ const year = new Date().getFullYear();
               </li>
             ))
           }
+          <li>
+            <a
+              class="text-muted transition-colors hover:text-signal"
+              href={SCAN_HREF}
+              data-cta-id="footer_sitemap_scan"
+              data-cta-location="footer_sitemap"
+            >
+              Ad tracking scanner
+            </a>
+          </li>
         </ul>
       </nav>
 

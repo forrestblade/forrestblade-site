@@ -10,7 +10,7 @@ import { Image } from "astro:assets";
 import bakery from "../assets/photos/bakery.jpg";
 import barbershop from "../assets/photos/barbershop.jpg";
 import workshop from "../assets/photos/workshop.jpg";
-import { SITE, CTA_LABEL } from "../lib/site";
+import { SITE, CTA_LABEL, SCAN_LABEL, SCAN_HREF } from "../lib/site";
 
 const title =
   "Web Design & Marketing Studio · McKinney & DFW | Forrest Blade";
@@ -240,6 +240,13 @@ const included = [
             </p>
             <div class="mt-8 flex flex-wrap items-center gap-5">
               <CtaButton ctaId="hero_audit" ctaLocation="hero" />
+              <CtaButton
+                ctaId="hero_scan"
+                ctaLocation="hero"
+                href={SCAN_HREF}
+                label={SCAN_LABEL}
+                variant="secondary"
+              />
               <a
                 href="/services"
                 class="link-underline font-mono text-xs font-medium uppercase tracking-[0.08em]"
