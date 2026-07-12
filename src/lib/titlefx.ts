@@ -476,12 +476,20 @@ function attachRepel(container: HTMLElement, letters: HTMLElement[]) {
   let my = 0;
   let last = 0;
 
+  // Letters are re-queried on every prime, not frozen at attach time: the
+  // hero verb cycle knocks old letters out and drops NEW spans in, and the
+  // newcomers must be tactile too. Letters still in flight ([data-fly])
+  // belong to their entrance sim — two writers on one transform is a
+  // flicker — so they join on the first prime after they settle.
   const prime = () => {
-    ps = letters
-      .filter((el) => el.isConnected)
+    ps = Array.from(container.querySelectorAll<HTMLElement>(".ch"))
+      .filter((el) => el.isConnected && !el.dataset.fly)
       .map((el) => {
         const r = el.getBoundingClientRect();
         el.style.willChange = "transform";
+        // "none" is not composable ("none translate(…)" is invalid and the
+        // whole transform gets dropped) — treat it as empty.
+        const cur = el.style.transform;
         return {
           el,
           cx: r.left + r.width / 2,
@@ -490,7 +498,7 @@ function attachRepel(container: HTMLElement, letters: HTMLElement[]) {
           y: 0,
           vx: 0,
           vy: 0,
-          base: el.style.transform || "",
+          base: !cur || cur === "none" ? "" : cur,
         };
       });
     if (ps.length) {
@@ -590,6 +598,18 @@ function attachRepel(container: HTMLElement, letters: HTMLElement[]) {
     },
     { passive: true },
   );
+  // A word swap finished settling (hero verb cycle). Drop any live repel
+  // offsets, then re-measure: mid-hover the fresh letters become tactile
+  // immediately instead of waiting for the pointer to leave and return.
+  container.addEventListener("fx:settled", () => {
+    for (const p of ps) p.el.style.transform = p.base;
+    if (inside) {
+      prime();
+      startLoop();
+    } else {
+      ps = [];
+    }
+  });
 }
 
 /* --------------------------------------------------------- bootstrap --- */

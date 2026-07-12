@@ -720,6 +720,9 @@ const included = [
     // settle so hundreds of glyph layers never pile up (that was the
     // jitter).
     el.style.willChange = "transform";
+    // Flag the letter as sim-owned so the hover-repel layer (titlefx)
+    // leaves it alone until it lands — two writers on one transform.
+    el.dataset.fly = "1";
     return {
       el,
       y: -(112 + Math.random() * 46),
@@ -821,6 +824,7 @@ const included = [
       // from exactly this attitude, and demote the layer.
       b.el.dataset.tilt = b.restTilt.toFixed(2);
       b.el.style.willChange = "auto";
+      delete b.el.dataset.fly;
       b.el.style.transform =
         Math.abs(b.restTilt) > 0.05
           ? `rotate(${b.restTilt.toFixed(2)}deg)`
@@ -854,6 +858,7 @@ const included = [
             b.el.style.transform = "none";
             b.el.style.opacity = "1";
             b.el.style.willChange = "auto";
+            delete b.el.dataset.fly;
           }
         });
         if (onDone) onDone();
@@ -866,16 +871,21 @@ const included = [
   // Letters resume from their crooked rest pose, pick up spin, and tumble
   // out through the bottom of the mask, removed once they clear it.
   const knockOut = (els: HTMLElement[]) => {
-    const bodies = els.map((el, i) => ({
-      el,
-      y: 0,
-      v: 40 + Math.random() * 160,
-      rot: parseFloat(el.dataset.tilt || "0"),
-      rv: (Math.random() - 0.5) * 320,
-      start: i * 22 + Math.random() * 60,
-      live: false,
-      gone: false,
-    }));
+    const bodies = els.map((el, i) => {
+      // Departing letters are sim-owned too: keep the repel layer off them
+      // while they tumble out (they get removed from the DOM at the end).
+      el.dataset.fly = "1";
+      return {
+        el,
+        y: 0,
+        v: 40 + Math.random() * 160,
+        rot: parseFloat(el.dataset.tilt || "0"),
+        rv: (Math.random() - 0.5) * 320,
+        start: i * 22 + Math.random() * 60,
+        live: false,
+        gone: false,
+      };
+    });
     let t0: number | null = null;
     let lastT = 0;
     const step = (now: number) => {
@@ -999,6 +1009,11 @@ const included = [
       cycle.append(...bodies.map((b) => b.el));
       simulate(bodies, () => {
         swapping = false;
+        // Tell the repel layer (titlefx) the letter roster changed so the
+        // new word is tactile immediately, even mid-hover.
+        cycle.dispatchEvent(
+          new CustomEvent("fx:settled", { bubbles: true }),
+        );
       });
     };
     window.setTimeout(() => {
