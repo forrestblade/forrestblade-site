@@ -1,0 +1,249 @@
+---
+/**
+ * TexasPlot: a plotted state outline in the site's telemetry register.
+ *
+ * A stylized Texas border, projected from real lat/lng points, with one
+ * city marked as a live coordinate: crosshairs, a pulsing dot, and a mono
+ * readout. The outline draws itself in when scrolled into view and the
+ * whole figure sits slightly crooked, like everything else on this site.
+ *
+ * Decoration only (aria-hidden): the page copy carries the meaning.
+ * Reduced motion gets the finished drawing with no pulse.
+ */
+interface Props {
+  /** City name printed next to the marker. */
+  city: string;
+  lat: number;
+  lng: number;
+  class?: string;
+}
+const { city, lat, lng, class: cls = "" } = Astro.props;
+
+// Simplified Texas border, (lng, lat), clockwise from the panhandle's NW
+// corner. Accurate enough to read as Texas at a glance; not a survey.
+const BORDER: [number, number][] = [
+  [-103.04, 36.5],
+  [-100.0, 36.5],
+  [-100.0, 34.56],
+  [-99.2, 34.21],
+  [-98.1, 34.15],
+  [-97.15, 33.72],
+  [-96.6, 33.85],
+  [-95.5, 33.87],
+  [-94.48, 33.63],
+  [-94.04, 33.55],
+  [-94.04, 32.0],
+  [-93.8, 31.6],
+  [-93.6, 31.1],
+  [-93.7, 30.4],
+  [-93.84, 29.7],
+  [-94.7, 29.33],
+  [-95.4, 28.9],
+  [-96.4, 28.4],
+  [-97.2, 27.8],
+  [-97.35, 26.9],
+  [-97.15, 25.97],
+  [-98.2, 26.05],
+  [-99.1, 26.4],
+  [-99.5, 27.5],
+  [-100.3, 28.7],
+  [-100.9, 29.36],
+  [-101.4, 29.55],
+  [-102.3, 29.76],
+  [-102.9, 29.18],
+  [-103.15, 28.98],
+  [-103.6, 29.3],
+  [-104.6, 29.6],
+  [-104.95, 30.6],
+  [-105.55, 31.05],
+  [-106.5, 31.78],
+  [-106.6, 32.0],
+  [-103.06, 32.0],
+];
+
+// Equirectangular projection with latitude correction, normalized into a
+// viewBox with a little padding so strokes and the marker never clip.
+const COS_MID = Math.cos((31.2 * Math.PI) / 180);
+const project = (lo: number, la: number): [number, number] => [
+  (lo + 106.6) * COS_MID * 30,
+  (36.5 - la) * 30,
+];
+const pts = BORDER.map(([lo, la]) => project(lo, la));
+const xs = pts.map((p) => p[0]);
+const ys = pts.map((p) => p[1]);
+const PAD = 14;
+const minX = Math.min(...xs) - PAD;
+const minY = Math.min(...ys) - PAD;
+const vbW = Math.max(...xs) - Math.min(...xs) + PAD * 2;
+const vbH = Math.max(...ys) - Math.min(...ys) + PAD * 2;
+
+const path =
+  pts
+    .map(([x, y], i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`)
+    .join(" ") + " Z";
+
+const [cx, cy] = project(lng, lat);
+// Marker position as percentages, for the HTML label chip laid over the SVG.
+const pctX = ((cx - minX) / vbW) * 100;
+const pctY = ((cy - minY) / vbH) * 100;
+
+const coords = `${lat.toFixed(4)}°N / ${Math.abs(lng).toFixed(4)}°W`;
+// Past the state's midline the label flips to the left of the dot so it
+// never runs off the frame (the DFW cities all sit in the northeast).
+const flip = pctX > 55;
+---
+
+<div class:list={["tx-plot", cls]} aria-hidden="true" data-tx-plot>
+  <svg
+    viewBox={`${minX.toFixed(1)} ${minY.toFixed(1)} ${vbW.toFixed(1)} ${vbH.toFixed(1)}`}
+    class="h-auto w-full"
+    fill="none"
+  >
+    <!-- state border: draws itself in via the pathLength trick -->
+    <path
+      class="tx-border"
+      d={path}
+      pathLength="1"
+      stroke="var(--color-ink)"
+      stroke-opacity="0.35"
+      stroke-width="1.6"
+      stroke-linejoin="round"
+    ></path>
+    <!-- crosshairs through the city, clipped to the frame -->
+    <line
+      class="tx-cross"
+      x1={minX}
+      y1={cy}
+      x2={minX + vbW}
+      y2={cy}
+      stroke="var(--color-accent)"
+      stroke-opacity="0.4"
+      stroke-width="0.8"
+      stroke-dasharray="3 4"></line>
+    <line
+      class="tx-cross"
+      x1={cx}
+      y1={minY}
+      x2={cx}
+      y2={minY + vbH}
+      stroke="var(--color-accent)"
+      stroke-opacity="0.4"
+      stroke-width="0.8"
+      stroke-dasharray="3 4"></line>
+    <!-- the city -->
+    <circle class="tx-ring" cx={cx} cy={cy} r="7" stroke="var(--color-accent)" stroke-width="1"></circle>
+    <circle class="tx-dot" cx={cx} cy={cy} r="3" fill="var(--color-accent)"></circle>
+  </svg>
+  <p
+    class:list={["tx-label", "meta-line", flip && "tx-label--flip"]}
+    style={`left:${pctX.toFixed(2)}%;top:${pctY.toFixed(2)}%`}
+  >
+    {city} · <b>{coords}</b>
+  </p>
+</div>
+
+<style>
+  .tx-plot {
+    position: relative;
+    /* The house lean: figures sit a touch crooked, content stays level. */
+    transform: rotate(-2.5deg) skewX(-1deg);
+  }
+  .tx-border {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .tx-cross,
+  .tx-ring,
+  .tx-dot,
+  .tx-label {
+    opacity: 0;
+  }
+  .tx-label {
+    position: absolute;
+    transform: translate(0.9rem, -50%);
+    white-space: nowrap;
+  }
+  .tx-label--flip {
+    transform: translate(-100%, -50%) translateX(-0.9rem);
+  }
+
+  /* Drawn state, added by the observer below. */
+  .tx-plot.is-drawn .tx-border {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1.6s cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  .tx-plot.is-drawn .tx-cross {
+    opacity: 1;
+    transition: opacity 0.5s ease 1.3s;
+  }
+  .tx-plot.is-drawn .tx-ring,
+  .tx-plot.is-drawn .tx-dot,
+  .tx-plot.is-drawn .tx-label {
+    opacity: 1;
+    transition: opacity 0.4s ease 1.6s;
+  }
+  .tx-plot.is-drawn .tx-ring {
+    animation: tx-ping 2.6s cubic-bezier(0.2, 0.6, 0.4, 1) 2s infinite;
+    transform-origin: center;
+    transform-box: fill-box;
+  }
+  @keyframes tx-ping {
+    0% {
+      transform: scale(0.45);
+      opacity: 0.9;
+    }
+    70% {
+      transform: scale(1.35);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1.35);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tx-plot {
+      transform: none;
+    }
+    .tx-border {
+      stroke-dashoffset: 0;
+    }
+    .tx-cross,
+    .tx-ring,
+    .tx-dot,
+    .tx-label {
+      opacity: 1;
+      transition: none;
+      animation: none;
+    }
+    .tx-plot.is-drawn .tx-ring {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // Draw the plot the first time it scrolls into view. With reduced motion
+  // the CSS above already shows the finished drawing; adding the class is
+  // still harmless there.
+  const plots = document.querySelectorAll<HTMLElement>("[data-tx-plot]");
+  if (plots.length) {
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-drawn");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.35 },
+      );
+      plots.forEach((p) => io.observe(p));
+    } else {
+      plots.forEach((p) => p.classList.add("is-drawn"));
+    }
+  }
+</script>

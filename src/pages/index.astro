@@ -3,7 +3,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import CtaButton from "../components/CtaButton.astro";
-import ConsoleMotif from "../components/ConsoleMotif.astro";
 import Odometer from "../components/Odometer.astro";
 import Reveal from "../components/Reveal.astro";
 import { Image } from "astro:assets";
@@ -57,7 +56,7 @@ const steps = [
     n: "03",
     key: "handoff",
     title: "Handoff",
-    body: "You get the site and all the accounts in your name, plus a plain-English guide to how everything works. Nothing depends on me after handoff, and if you need changes later, I scope and price them up front.",
+    body: "You get the site and all the accounts in your name, plus a short guide to how everything works. Nothing depends on me after handoff, and if you need changes later, I scope and price them up front.",
   },
 ];
 
@@ -146,7 +145,7 @@ const included = [
   ["An honest cookie banner", "A simple accept or decline choice that keeps you on the right side of privacy rules."],
   ["Contact forms that reach you", "When someone gets in touch, the message lands where you'll see it, with spam filtered out."],
   ["Findable on Google", "The technical setup search engines look for, so people can find you. I don't promise rankings."],
-  ["It's all yours, in plain English", "A short guide explains everything the site does, so anyone can take it over later."],
+  ["It's all yours, documented", "A short guide explains everything the site does, so anyone can take it over later."],
 ];
 ---
 
@@ -388,34 +387,6 @@ const included = [
   </Section>
   </div>
 
-  <!-- ==================================================== LIVE TELEMETRY -->
-  <Section id="telemetry" class="py-12 md:py-20">
-    <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-      <Reveal fx="slide-l" class="lg:sticky lg:top-28 lg:self-start">
-        <Eyebrow event="section_view" value="live_proof" />
-        <h2 class="display mt-6 text-[length:var(--text-section)]" data-repel>
-          This site measures itself in the open.
-        </h2>
-        <p class="mt-6 max-w-md text-muted">
-          The panel on the right prints your visit's events as they happen.
-          Until you accept the cookie banner, they stay queued and nothing
-          leaves your browser. Every client site gets this same setup.
-        </p>
-        <a
-          class="link-underline mt-6 inline-block font-mono text-xs uppercase tracking-[0.08em]"
-          href="/how-this-site-is-measured"
-          data-cta-id="telemetry_measured"
-          data-cta-location="telemetry"
-        >
-          Read the full tracking plan
-        </a>
-      </Reveal>
-      <Reveal fx="slide-r" delay={120} class="min-w-0">
-        <ConsoleMotif />
-      </Reveal>
-    </div>
-  </Section>
-
   <!-- ================================================= WHO I BUILD FOR -->
   <Section id="who" class="py-12 md:py-24">
     <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-16">
@@ -629,8 +600,9 @@ const included = [
       </h2>
       <p class="mt-6 max-w-2xl text-muted">
         On most projects the designer and the tech person never really talk, and
-        the important stuff falls through the crack between them. I handle both
-        ends myself, so your site looks right and actually works.
+        the important stuff falls through the crack between them. I'm a web
+        designer in McKinney who handles both ends myself, so your site looks
+        right and actually works.
       </p>
       <div class="mt-9 flex flex-wrap gap-4">
         <a

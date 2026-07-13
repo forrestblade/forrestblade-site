@@ -977,3 +977,17 @@ p {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ---------------------------------------------------------- hero locale --- */
+/* City-page hero figure: the Texas plot with the photo pile overlapping
+   its foot. The stack sits above the svg so the prints read as dropped
+   on top of the map. */
+.hero-locale {
+  position: relative;
+}
+.hero-locale .photo-stack {
+  position: relative;
+  z-index: 2;
+  width: 88%;
+  margin: -14% 0 0 auto;
+}

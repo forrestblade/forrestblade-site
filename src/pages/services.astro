@@ -59,7 +59,7 @@ const included = [
   {
     key: "handoff",
     h: "Handoff",
-    b: "Code, accounts, and a plain-English guide, transferred completely at the end of the build.",
+    b: "Code, accounts, and a written guide, transferred completely at the end of the build.",
   },
 ];
 
@@ -82,6 +82,10 @@ const timeline = [
 ];
 
 const faqs = [
+  {
+    q: "Should I just use a website builder like Wix or Squarespace?",
+    a: "For some businesses that is genuinely the right call, and the free check will say so if it is yours. A website builder gets a page online; what stays on your to-do list is the rest of the job, meaning the speed, the search setup, forms that never lose an enquiry, and tracking you can trust. This package exists because those are the parts that decide whether a site brings in business, and they are the parts included here.",
+  },
   {
     q: "I don't know anything about analytics or tech. Is this for me?",
     a: "Yes. The technical side is handled and explained in plain words. What arrives at the end is a website that works and straight answers about whether it's bringing in business.",
@@ -126,7 +130,7 @@ const serviceJsonLd = {
   "@type": "Service",
   name: "Five-page marketing website in two weeks",
   serviceType: "Web design",
-  provider: { "@id": `${SITE.origin}/#service` },
+  provider: { "@id": `${SITE.origin}/#business` },
   areaServed: [
     { "@type": "AdministrativeArea", name: "Dallas-Fort Worth metroplex" },
     { "@type": "City", name: "McKinney, TX" },
@@ -227,7 +231,11 @@ const serviceJsonLd = {
         runs on Facebook and Instagram ads, Pinterest, TikTok, LinkedIn,
         Google Ads, or an Adobe stack, I wire those tags into the same
         container: measured properly, documented in your tracking plan, and
-        gated behind the same honest consent banner as everything else.
+        gated behind the same honest consent banner as everything else. The
+        measurement side of the studio has
+        <a class="link-underline text-ink" href="/marketing"
+          >its own page</a
+        >, including what I set up on sites I didn't build.
       </p>
     </Reveal>
 

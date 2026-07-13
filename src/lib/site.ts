@@ -40,6 +40,17 @@ export const SITE = {
   ],
 } as const;
 
+// City landing pages. Linked from the footer's "Service areas" block on
+// every page (deliberately not in the main nav), so they are crawlable
+// without crowding the primary navigation.
+export const SERVICE_AREA_PAGES = [
+  { href: "/web-design-mckinney", label: "Web designer in McKinney" },
+  { href: "/web-design-frisco", label: "Web design in Frisco" },
+  { href: "/web-design-plano", label: "Web design in Plano" },
+  { href: "/web-design-allen", label: "Web design in Allen" },
+  { href: "/web-design-dfw", label: "Web design across DFW" },
+] as const;
+
 export const NAV = [
   { href: "/services", label: "Services" },
   { href: "/proof", label: "Proof" },

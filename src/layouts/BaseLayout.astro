@@ -37,6 +37,12 @@ const crumbLabels: Record<string, string> = {
   "/about": "About",
   "/audit": "Free website check",
   "/how-this-site-is-measured": "How this site is measured",
+  "/marketing": "Marketing",
+  "/web-design-mckinney": "Web design in McKinney",
+  "/web-design-frisco": "Web design in Frisco",
+  "/web-design-plano": "Web design in Plano",
+  "/web-design-allen": "Web design in Allen",
+  "/web-design-dfw": "Web design across DFW",
 };
 const breadcrumb =
   pathname !== "/"
@@ -97,7 +103,7 @@ const baseGraph = {
     },
     {
       "@type": "ProfessionalService",
-      "@id": `${SITE.origin}/#service`,
+      "@id": `${SITE.origin}/#business`,
       name: `${SITE.name} - web design & marketing studio`,
       alternateName: "Forrest Blade Web Studio",
       url: SITE.origin,
@@ -106,6 +112,10 @@ const baseGraph = {
       logo: `${SITE.origin}/brand/forrest-blade-symbol-512.png`,
       founder: { "@id": `${SITE.origin}/#person` },
       priceRange: "$$",
+      // TODO: add profile URLs (Google Business Profile, LinkedIn, and any
+      // directory listings) once they exist. Empty array is valid JSON-LD
+      // and parsers ignore it.
+      sameAs: [],
       slogan: "Websites that work, and prove it.",
       description:
         "Web design and marketing studio in McKinney, TX, serving the Dallas-Fort Worth metroplex and North Texas. Five-page websites designed, built, and instrumented in two weeks, with analytics and forms wired up so you can see the site working. Everything is yours.",
@@ -164,12 +174,12 @@ const baseGraph = {
         priceCurrency: "USD",
         price: SITE.priceNumeric,
         description:
-          "Five-page marketing website designed, built, and instrumented in two weeks, with a plain-English tracking plan.",
+          "Five-page marketing website designed, built, and instrumented in two weeks, with a written tracking plan.",
         itemOffered: {
           "@type": "Service",
           name: "Five-page marketing website in two weeks",
           serviceType: "Web design and website analytics setup",
-          provider: { "@id": `${SITE.origin}/#service` },
+          provider: { "@id": `${SITE.origin}/#business` },
         },
       },
     },

@@ -78,6 +78,36 @@ const pages = [
     eyebrow: "section_view: how_this_site_is_measured",
     title: "Exactly what this site measures. Nothing hidden.",
   },
+  {
+    slug: "marketing",
+    eyebrow: "section_view: marketing",
+    title: "Marketing you can check the math on.",
+  },
+  {
+    slug: "web-design-mckinney",
+    eyebrow: "section_view: web_design_mckinney",
+    title: "A web designer in McKinney who shows you the numbers.",
+  },
+  {
+    slug: "web-design-frisco",
+    eyebrow: "section_view: web_design_frisco",
+    title: "Web design in Frisco, with proof it's working.",
+  },
+  {
+    slug: "web-design-plano",
+    eyebrow: "section_view: web_design_plano",
+    title: "Web design in Plano that answers to the numbers.",
+  },
+  {
+    slug: "web-design-allen",
+    eyebrow: "section_view: web_design_allen",
+    title: "Web design for Allen's shops and service businesses.",
+  },
+  {
+    slug: "web-design-dfw",
+    eyebrow: "section_view: web_design_dfw",
+    title: "Web design across DFW, run from McKinney.",
+  },
 ];
 
 const mono = fonts.some((f) => f.name === "IBM Plex Mono")

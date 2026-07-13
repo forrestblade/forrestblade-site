@@ -1,0 +1,275 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import CtaButton from "../components/CtaButton.astro";
+import Faq from "../components/Faq.astro";
+import ConsoleMotif from "../components/ConsoleMotif.astro";
+import Reveal from "../components/Reveal.astro";
+import { SITE, SCAN_HREF, SCAN_LABEL } from "../lib/site";
+
+const title = "Small Business Marketing in McKinney, TX | Forrest Blade";
+const description =
+  "Marketing for small businesses in McKinney and DFW: honest analytics, conversion tracking, and plain-language reporting on which channels bring customers.";
+
+const work = [
+  {
+    key: "conversion_tracking",
+    h: "Analytics and conversion tracking, set up properly",
+    b: "GA4 and Google Tag Manager configured, tested, and verified, so a form submission or a phone call shows up in your numbers as exactly what it is. Most setups I audit are counting the wrong things or counting them twice.",
+  },
+  {
+    key: "honest_consent",
+    h: "An honest cookie consent setup",
+    b: "A banner with a real accept and a real decline, where nothing loads before permission. It keeps you on the right side of privacy rules, and it means the numbers you do collect are numbers you can defend.",
+  },
+  {
+    key: "attribution",
+    h: "Finding out which channels actually bring customers",
+    b: "When someone enquires, the source travels with them: the ad, the search, the referral. Over a month or two you learn which spending brings customers through the door and which just brings clicks.",
+  },
+  {
+    key: "scanner",
+    h: "The free ad tracking scanner",
+    b: "A self-serve tool that reads any site and reports which ad and analytics tags are installed, missing, or firing before consent. It runs instantly without asking for an email, and it is often the first step of an audit.",
+  },
+  {
+    key: "reporting",
+    h: "Plain-language monthly reporting",
+    b: "One short report in normal sentences: how many people visited, where they came from, how many enquired, and what changed since last month.",
+  },
+];
+
+const faqs = [
+  {
+    q: "What does marketing for a small business actually need?",
+    a: "Measurement comes first. Before spending another dollar on ads or a directory listing, you need to know what your current visitors do and where your current customers come from. Once that is visible, most owners find the next decision makes itself, and the spending that follows is smaller and better aimed.",
+  },
+  {
+    q: "Do you run Google or Facebook ads for me?",
+    a: "No. I do not run ad campaigns and I do not manage social media. I set up the tracking and reporting underneath them, so that you, or whoever you hire to run ads, can be held accountable with real numbers. That separation is deliberate: my report on whether the ads worked is worth more when I am not the one selling you the ads.",
+  },
+  {
+    q: "What is the ad tracking scanner?",
+    a: "A free tool at scan.forrestblade.com. Give it any website address and it reports which analytics and ad tags are installed, which are missing, and what loads before visitors give consent. It takes a few seconds and does not ask for an email. It works on your competitors' sites too.",
+  },
+  {
+    q: "What does the monthly report look like?",
+    a: "One page, in normal sentences. Visits, where they came from, how many turned into enquiries or calls, and what changed since last month, with a short note on why. There is no dashboard to learn and no jargon to decode, and you own the underlying analytics account either way.",
+  },
+];
+
+const faqJsonLd = {
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+const serviceJsonLd = {
+  "@type": "Service",
+  name: "Marketing measurement for small businesses",
+  serviceType: "Marketing analytics and conversion tracking",
+  provider: { "@id": `${SITE.origin}/#business` },
+  areaServed: [
+    { "@type": "City", name: "McKinney, TX" },
+    { "@type": "AdministrativeArea", name: "Dallas-Fort Worth metroplex" },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage="/og/marketing.png"
+  jsonLd={[faqJsonLd, serviceJsonLd]}
+>
+  <!-- ============================================================ HERO -->
+  <Section class="pt-8 md:pt-10">
+    <Reveal
+      class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4"
+    >
+      <p class="meta-line">page: <b data-scramble>/marketing</b></p>
+      <p class="meta-line">runs_ads: <b data-scramble>no</b></p>
+      <p class="meta-line">measures_them: <b data-scramble>yes</b></p>
+    </Reveal>
+
+    <Reveal class="mt-10 md:mt-14">
+      <Eyebrow event="section_view" value="marketing" />
+      <h1 class="display-giant mt-6 text-[clamp(2.3rem,8vw,8rem)]">
+        <span class="mask-line"
+          ><span class="chars" data-titlefx="stamp">Marketing you can</span
+          ></span
+        >
+        <span class="mask-line"
+          ><span class="chars" data-titlefx="stamp"
+            >check <span class="text-accent">the math on.</span></span
+          ></span
+        >
+      </h1>
+    </Reveal>
+    <Reveal delay={160}>
+      <p class="mt-8 max-w-2xl text-lg text-muted">
+        Most marketing help sold to small businesses is more spending with no
+        way to check whether it worked. The marketing side of this studio is
+        the opposite job: making what you already spend measurable, so every
+        decision after that gets easier.
+      </p>
+    </Reveal>
+  </Section>
+
+  <!-- ==================================================== LIVE TELEMETRY -->
+  <Section id="telemetry" class="py-12 md:py-20">
+    <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <Reveal fx="slide-l" class="lg:sticky lg:top-28 lg:self-start">
+        <Eyebrow event="section_view" value="live_proof" />
+        <h2 class="display mt-6 text-[length:var(--text-section)]" data-repel>
+          This site measures itself in the open.
+        </h2>
+        <p class="mt-6 max-w-md text-muted">
+          The panel on the right prints your visit's events as they happen.
+          Until you accept the cookie banner, they stay queued and nothing
+          leaves your browser. Every client site gets this same setup.
+        </p>
+        <a
+          class="link-underline mt-6 inline-block font-mono text-xs uppercase tracking-[0.08em]"
+          href="/how-this-site-is-measured"
+          data-cta-id="telemetry_measured"
+          data-cta-location="marketing_telemetry"
+        >
+          Read the full tracking plan
+        </a>
+      </Reveal>
+      <Reveal fx="slide-r" delay={120} class="min-w-0">
+        <ConsoleMotif />
+      </Reveal>
+    </div>
+  </Section>
+
+  <!-- ===================================================== WHAT I DO -->
+  <Section class="py-10 md:py-16">
+    <Reveal class="border-b border-line pb-6">
+      <Eyebrow event="section_view" value="marketing_work" />
+      <h2 class="display mt-5 text-[length:var(--text-section)]">
+        What the studio does.
+      </h2>
+      <p class="mt-4 max-w-2xl text-muted">
+        Everything below ships with the
+        <a class="link-underline text-ink" href="/services"
+          >five-page website package</a
+        >, and most of it can also be set up on a site you already have.
+      </p>
+    </Reveal>
+
+    <ol class="mt-10 border-t border-line">
+      {
+        work.map((w, i) => (
+          <Reveal
+            as="li"
+            fx="slide-l"
+            delay={i * 60}
+            class="border-b border-line"
+          >
+            <div class="grid gap-4 px-2 py-8 md:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1.2fr)] md:items-start md:gap-8 md:px-4 md:py-10">
+              <span class="index-num text-4xl md:text-5xl">0{i + 1}</span>
+              <div>
+                <h3 class="text-xl font-semibold md:text-2xl">{w.h}</h3>
+                <p class="mt-2 font-mono text-xs text-accent/70">{w.key}</p>
+              </div>
+              <p class="text-muted">{w.b}</p>
+            </div>
+          </Reveal>
+        ))
+      }
+    </ol>
+
+    <Reveal delay={100} class="mt-8 flex flex-wrap items-center gap-5">
+      <CtaButton
+        ctaId="marketing_scan"
+        ctaLocation="marketing_work"
+        href={SCAN_HREF}
+        label={SCAN_LABEL}
+        variant="secondary"
+      />
+      <p class="max-w-md text-sm text-muted">
+        The scanner is free and instant. It is the fastest way to see what
+        your site is measuring today.
+      </p>
+    </Reveal>
+  </Section>
+
+  <!-- ==================================================== WHAT I DON'T -->
+  <div class="theme-paper">
+    <Section width="narrow" class="py-12 md:py-16">
+      <Reveal>
+        <Eyebrow event="section_view" value="marketing_not_offered" />
+        <h2 class="display mt-5 text-[length:var(--text-section)]">
+          What the studio does not do.
+        </h2>
+      </Reveal>
+      <Reveal delay={100} class="prose mt-8">
+        <p>
+          I do not run ad campaigns, and I do not manage social media
+          accounts. Plenty of people do those jobs well, and if you need one I
+          will say so plainly. What I provide is the layer underneath: the
+          tracking that tells you whether the campaigns worked, set up by
+          someone with no stake in the answer. If a McKinney business spends
+          $500 on ads next month, my job is making sure they can see what came
+          back.
+        </p>
+        <p>
+          This grew out of the same thinking as the
+          <a class="link-underline" href="/web-design-mckinney"
+            >web design work here in McKinney</a
+          >: a site, or a campaign, that cannot show you its numbers is a cost
+          you are taking on faith. The rest of this site, including the
+          <a class="link-underline" href="/how-this-site-is-measured"
+            >page documenting its own tracking</a
+          >, is built on that position.
+        </p>
+      </Reveal>
+    </Section>
+  </div>
+
+  <!-- ============================================================== FAQ -->
+  <Section class="py-12 md:py-20">
+    <div class="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+      <Reveal class="lg:sticky lg:top-28 lg:self-start">
+        <Eyebrow event="section_view" value="marketing_faq" />
+        <h2 class="display mt-5 text-[length:var(--text-section)]">
+          Common questions.
+        </h2>
+      </Reveal>
+      <Reveal delay={100} class="max-w-3xl">
+        <Faq items={faqs} />
+      </Reveal>
+    </div>
+  </Section>
+
+  <!-- ============================================================== CTA -->
+  <Section class="py-12 md:py-16">
+    <Reveal fx="rise" class="theme-signal px-6 py-12 md:px-14 md:py-16">
+      <Eyebrow event="section_view" value="marketing_cta" />
+      <h2 class="display mt-5 max-w-3xl text-[length:var(--text-section)]">
+        Start with the free five-minute check.
+      </h2>
+      <p class="mt-5 max-w-xl text-muted">
+        The free five-minute check looks at your site and your current
+        tracking, and comes back within one business day, with no cost and
+        no obligation attached.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-5">
+        <CtaButton ctaId="marketing_audit" ctaLocation="marketing" />
+        <CtaButton
+          ctaId="marketing_cta_scan"
+          ctaLocation="marketing"
+          href={SCAN_HREF}
+          label={SCAN_LABEL}
+          variant="secondary"
+        />
+      </div>
+    </Reveal>
+  </Section>
+</BaseLayout>

@@ -1,0 +1,150 @@
+---
+/**
+ * PhotoStack: a loose pile of prints, in the house register.
+ *
+ * Photos overlap like prints dropped on a desk, each sitting slightly
+ * crooked with a hard offset shadow. Every card is a real <button>:
+ * clicking any exposed edge (or tabbing to it and pressing Enter) lifts
+ * that photo to the top of the pile with a small lift-and-settle move.
+ * Reduced motion swaps instantly with no animation.
+ */
+import { Image } from "astro:assets";
+
+interface Item {
+  src: ImageMetadata;
+  alt: string;
+}
+interface Props {
+  items: Item[];
+  class?: string;
+}
+const { items, class: cls = "" } = Astro.props;
+
+// Slots for up to three prints: position (%), width (%), and lean (deg).
+// Portrait photos take a narrower slot so the pile stays inside the frame.
+const SLOTS = [
+  { x: 0, y: 2, rot: -2.6 },
+  { x: 38, y: 0, rot: 2.2 },
+  { x: 16, y: 34, rot: -1.5 },
+];
+const cards = items.slice(0, 3).map((it, i) => {
+  const portrait = it.src.height > it.src.width;
+  return {
+    ...it,
+    ...SLOTS[i],
+    w: portrait ? 44 : 60,
+  };
+});
+const hasPortrait = cards.some((c) => c.src.height > c.src.width);
+const aspect = hasPortrait ? "1 / 1.02" : "4 / 3.2";
+---
+
+<div
+  class:list={["photo-stack", cls]}
+  data-photo-stack
+  style={`aspect-ratio:${aspect}`}
+>
+  {
+    cards.map((c, i) => (
+      <button
+        type="button"
+        class="stack-card"
+        style={`left:${c.x}%;top:${c.y}%;width:${c.w}%;--rot:${c.rot}deg;z-index:${i + 1}`}
+        aria-label={`Bring photo to the front: ${c.alt}`}
+      >
+        <Image
+          src={c.src}
+          alt={c.alt}
+          class="stack-img"
+          format="webp"
+          quality={78}
+          widths={[400, 700, 1000]}
+          sizes="(min-width: 1024px) 28vw, 60vw"
+        />
+      </button>
+    ))
+  }
+</div>
+
+<style>
+  .photo-stack {
+    position: relative;
+    width: 100%;
+  }
+  .stack-card {
+    position: absolute;
+    display: block;
+    padding: 6px;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    cursor: pointer;
+    transform: rotate(var(--rot));
+    box-shadow: 8px 8px 0 color-mix(in srgb, var(--color-ink) 85%, transparent);
+    transition: translate 0.2s ease, box-shadow 0.2s ease;
+  }
+  .stack-card:hover {
+    translate: 0 -4px;
+    box-shadow: 10px 12px 0 color-mix(in srgb, var(--color-ink) 85%, transparent);
+  }
+  .stack-card:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  .stack-img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* Lift, straighten a touch mid-air, settle back crooked. */
+  .stack-card--pop {
+    animation: stackPop 0.5s cubic-bezier(0.3, 0, 0.35, 1);
+  }
+  @keyframes stackPop {
+    0% {
+      transform: rotate(var(--rot)) scale(1);
+    }
+    38% {
+      transform: translateY(-4%) rotate(calc(var(--rot) * 0.25)) scale(1.045);
+    }
+    72% {
+      transform: translateY(0.5%) rotate(calc(var(--rot) * 1.18)) scale(0.995);
+    }
+    100% {
+      transform: rotate(var(--rot)) scale(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stack-card,
+    .stack-card:hover {
+      transition: none;
+      translate: none;
+    }
+    .stack-card--pop {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  // Promote a clicked print to the top of its pile. The z counter only
+  // ever grows, so relative order under the top card is preserved.
+  document
+    .querySelectorAll<HTMLElement>("[data-photo-stack]")
+    .forEach((stack) => {
+      const cards = Array.from(
+        stack.querySelectorAll<HTMLElement>(".stack-card"),
+      );
+      let top = cards.length;
+      stack.addEventListener("click", (e) => {
+        const card = (e.target as HTMLElement)?.closest?.(
+          ".stack-card",
+        ) as HTMLElement | null;
+        if (!card || !stack.contains(card)) return;
+        if (Number(card.style.zIndex) === top) return;
+        card.style.zIndex = String(++top);
+        card.classList.remove("stack-card--pop");
+        void card.offsetWidth; /* restart the animation */
+        card.classList.add("stack-card--pop");
+      });
+    });
+</script>

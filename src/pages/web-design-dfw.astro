@@ -1,0 +1,227 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import CtaButton from "../components/CtaButton.astro";
+import Faq from "../components/Faq.astro";
+import Reveal from "../components/Reveal.astro";
+import TexasPlot from "../components/TexasPlot.astro";
+import PhotoStack from "../components/PhotoStack.astro";
+import { SITE, SCAN_HREF, SCAN_LABEL } from "../lib/site";
+import photoBridge from "../assets/photos/dfw-skyline.jpg";
+import photoStockyards from "../assets/photos/dfw-stockyards.jpg";
+import photoSkyline from "../assets/photos/dfw-83.jpg";
+
+const photos = [
+  {
+    src: photoBridge,
+    alt: "The Margaret Hunt Hill Bridge and the Dallas skyline",
+  },
+  {
+    src: photoStockyards,
+    alt: "Longhorns under the Fort Worth Stockyards sign",
+  },
+  {
+    src: photoSkyline,
+    alt: "The Dallas skyline reflected in a pond",
+  },
+];
+
+const title = "Web Design in DFW | Forrest Blade";
+const description =
+  "Web design across the DFW metroplex from a studio in McKinney. Five pages in two weeks, with analytics set up so you can see the site working.";
+
+const faqs = [
+  {
+    q: "Do you work with businesses anywhere in DFW?",
+    a: "Yes. The studio is in McKinney and most in-person meetings happen on the north side, but the build itself is location-independent. Clients in Dallas, Fort Worth, Arlington, Denton, or anywhere between get exactly the same process and the same handoff.",
+  },
+  {
+    q: "How does a remote build work?",
+    a: "We start with a call, and everything after that is transparent. You watch the site take shape at a private link, feedback happens over email or a shared document at whatever pace suits you, and the analytics are demonstrated live before handoff. Nothing about the process requires a meeting room.",
+  },
+  {
+    q: "How much does the five-page package cost?",
+    a: `One flat price, currently ${SITE.price}, agreed before work begins. Agencies quote the same five-page scope at $5,000 and up. The number covers the whole package, from design through analytics to handoff.`,
+  },
+  {
+    q: "Why hire a web designer instead of using a website builder?",
+    a: "A website builder is the right call for some businesses, and the free check will tell you if you are one of them. The honest difference is everything a builder leaves on your plate: making the site fast, making it findable, wiring the forms so enquiries never vanish, and setting up tracking you can trust. Hiring a web designer means those jobs are done, verified, and documented.",
+  },
+  {
+    q: "Does the two-week timeline hold if we never meet?",
+    a: "Yes. A clear scope agreed up front is what holds the timeline, wherever you are. The two weeks cover planning, design and build, measurement, testing, and the transfer of everything into your name, whether you are in Fort Worth or McKinney.",
+  },
+];
+
+const faqJsonLd = {
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+const serviceJsonLd = {
+  "@type": "Service",
+  name: "Web design across the DFW metroplex",
+  serviceType: "Web design",
+  provider: { "@id": `${SITE.origin}/#business` },
+  areaServed: [
+    { "@type": "City", name: "Dallas, TX" },
+    { "@type": "City", name: "Fort Worth, TX" },
+    { "@type": "AdministrativeArea", name: "Dallas-Fort Worth metroplex" },
+  ],
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage="/og/web-design-dfw.png"
+  jsonLd={[faqJsonLd, serviceJsonLd]}
+>
+  <!-- ============================================================ HERO -->
+  <Section class="pt-8 md:pt-10">
+    <Reveal
+      class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4"
+    >
+      <p class="meta-line">page: <b data-scramble>/web-design-dfw</b></p>
+      <p class="meta-line">home_base: <b data-scramble>mckinney_tx</b></p>
+      <p class="meta-line">coverage: <b data-scramble>full metroplex</b></p>
+    </Reveal>
+
+    <div
+      class="mt-10 grid gap-10 md:mt-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center"
+    >
+      <div>
+        <Reveal>
+          <Eyebrow event="section_view" value="web_design_dfw" />
+          <h1 class="display-giant mt-6 text-[clamp(2.2rem,6.2vw,5.6rem)]">
+            <span class="mask-line"
+              ><span class="chars" data-titlefx="skid"
+                >Web design across DFW,</span
+              ></span
+            >
+            <span class="mask-line"
+              ><span class="chars" data-titlefx="skid"
+                >run from <span class="text-accent">McKinney.</span></span
+              ></span
+            >
+          </h1>
+        </Reveal>
+        <Reveal delay={160}>
+          <p class="mt-8 max-w-xl text-lg text-muted">
+            The studio sits in McKinney, and the work travels. Five pages in
+            two weeks with honest measurement, for businesses anywhere in the
+            Dallas-Fort Worth metroplex.
+          </p>
+        </Reveal>
+      </div>
+      <Reveal fx="fade" delay={220} class="mx-auto w-full max-w-md lg:max-w-none">
+        <div class="hero-locale">
+          <TexasPlot city="DFW" lat={32.8998} lng={-97.0403} />
+          <PhotoStack items={photos} />
+        </div>
+      </Reveal>
+    </div>
+  </Section>
+
+  <!-- ===================================================== LOCAL GROUND -->
+  <div class="theme-paper">
+    <Section width="narrow" class="py-12 md:py-16">
+      <Reveal>
+        <Eyebrow event="section_view" value="dfw_local" />
+        <h2 class="display mt-5 text-[length:var(--text-section)]">
+          How I cover the metroplex.
+        </h2>
+      </Reveal>
+      <Reveal fx="slide-r" delay={100} class="prose mt-8">
+        <p>
+          Dallas-Fort Worth covers more ground than some states, and I am not
+          going to pretend I have a storefront in every corner of it. Home
+          base is McKinney, in the northeast, close enough to Frisco, Plano,
+          and Allen that meetings happen over a table. Everywhere else in the
+          metroplex, from Oak Cliff to Keller, the work happens remotely.
+        </p>
+        <p>
+          The deliverable is a fast five-page site with forms that deliver,
+          the search groundwork, and analytics you can trust, all of it
+          verifiable from wherever you are. You can watch the build at a
+          private link and check the numbers yourself before handoff.
+        </p>
+      </Reveal>
+    </Section>
+  </div>
+
+  <!-- ========================================================= PACKAGE -->
+  <Section class="py-10 md:py-16">
+    <Reveal class="border-b border-line pb-6">
+      <Eyebrow event="section_view" value="dfw_package" />
+      <h2 class="display mt-5 text-[length:var(--text-section)]">
+        The package, anywhere in the metroplex.
+      </h2>
+      <p class="mt-4 max-w-2xl text-muted">
+        Five pages, two weeks, one flat price agreed up front. Analytics are
+        configured and verified so you can see whether the site is working,
+        and at handoff the site, domain, and accounts are all in your name.
+        The <a class="link-underline text-ink" href="/services"
+          >services page</a
+        > has the full spec, the
+        <a class="link-underline text-ink" href="/proof">proof page</a>
+        documents the work with numbers you can check, and the
+        <a class="link-underline text-ink" href="/marketing">marketing page</a>
+        covers the tracking and reporting side of the studio.
+      </p>
+    </Reveal>
+
+    <Reveal delay={120} class="mt-8 flex flex-wrap gap-x-10 gap-y-2">
+      <p class="meta-line">served_from: <b>mckinney_tx</b></p>
+      <p class="meta-line">in_person: <b>north DFW</b></p>
+      <p class="meta-line">remote: <b>everywhere else</b></p>
+    </Reveal>
+  </Section>
+
+  <!-- ============================================================== FAQ -->
+  <div class="theme-paper">
+    <Section class="py-12 md:py-20">
+      <div class="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+        <Reveal class="lg:sticky lg:top-28 lg:self-start">
+          <Eyebrow event="section_view" value="dfw_faq" />
+          <h2 class="display mt-5 text-[length:var(--text-section)]">
+            Metroplex questions.
+          </h2>
+        </Reveal>
+        <Reveal delay={100} class="max-w-3xl">
+          <Faq items={faqs} />
+        </Reveal>
+      </div>
+    </Section>
+  </div>
+
+  <!-- ============================================================== CTA -->
+  <Section class="py-12 md:py-16">
+    <Reveal fx="rise" class="theme-signal px-6 py-12 md:px-14 md:py-16">
+      <Eyebrow event="section_view" value="dfw_cta" />
+      <h2 class="display mt-5 max-w-3xl text-[length:var(--text-section)]">
+        Get the free five-minute check.
+      </h2>
+      <p class="mt-5 max-w-xl text-muted">
+        Send your site and a line about the business, and within one business
+        day you get a straight read on what is working, what is not, and
+        whether it is even worth hiring anyone.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-5">
+        <CtaButton ctaId="dfw_audit" ctaLocation="city_dfw" />
+        <CtaButton
+          ctaId="dfw_scan"
+          ctaLocation="city_dfw"
+          href={SCAN_HREF}
+          label={SCAN_LABEL}
+          variant="secondary"
+        />
+      </div>
+    </Reveal>
+  </Section>
+</BaseLayout>

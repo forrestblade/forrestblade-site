@@ -1,0 +1,250 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import CtaButton from "../components/CtaButton.astro";
+import Faq from "../components/Faq.astro";
+import Reveal from "../components/Reveal.astro";
+import TexasPlot from "../components/TexasPlot.astro";
+import PhotoStack from "../components/PhotoStack.astro";
+import { SITE, SCAN_HREF, SCAN_LABEL } from "../lib/site";
+import photoStreet from "../assets/photos/plano-01.jpg";
+import photoCorner from "../assets/photos/plano-03.jpg";
+import photoPark from "../assets/photos/plano-02.jpg";
+
+const photos = [
+  {
+    src: photoStreet,
+    alt: "15th Street in downtown Plano at sunset",
+  },
+  {
+    src: photoCorner,
+    alt: "Storefronts and the street clock in downtown Plano",
+  },
+  {
+    src: photoPark,
+    alt: "Families fishing at the Haggard Park pond in downtown Plano",
+  },
+];
+
+const title = "Web Designer in Plano, TX | Forrest Blade";
+const description =
+  "Web design in Plano, TX for independent businesses. Five pages built in two weeks, analytics an owner can read, everything yours at handoff.";
+
+const faqs = [
+  {
+    q: "How much does a web designer in Plano cost?",
+    a: `Custom five-page sites in this part of the metroplex are commonly quoted at $5,000 and up. My package is one flat price, currently ${SITE.price}, agreed before work begins, and there is no second phase waiting behind the quote.`,
+  },
+  {
+    q: "Should I hire a web designer or use a website builder like Squarespace?",
+    a: "A website builder is a reasonable starting point when the budget will not stretch further, and there is no shame in it. The trade is your time and everything around the edges: getting the tracking honest, keeping forms from swallowing enquiries, and setting the site up to be found. If those edges are where your site is losing business, that is when hiring a web designer starts paying for itself.",
+  },
+  {
+    q: "My business is professional services, not retail. Does this still fit?",
+    a: "Yes, and Plano has a lot of you. For a law office, a CPA, or a consultancy, the site's job is credibility plus a steady flow of qualified enquiries, and the measurement matters even more because each enquiry is worth so much. The package is the same five pages; the content and the tracking plan are shaped around your practice.",
+  },
+  {
+    q: "Who owns the site and the accounts?",
+    a: "You do, from day one. The domain, the hosting, the analytics accounts, and the code are all set up in your business's name, and the handoff includes a written guide to every piece. If we never speak again after handoff, the site keeps working and keeps reporting.",
+  },
+  {
+    q: "Can you take over an existing website instead of starting from scratch?",
+    a: "Usually, yes. If the current site has good bones I can rework and instrument it rather than rebuild it, and the free check is where I will tell you which of those two paths makes sense. Content, photos, and anything else that still earns its place carries over either way.",
+  },
+];
+
+const faqJsonLd = {
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+const serviceJsonLd = {
+  "@type": "Service",
+  name: "Web design for Plano businesses",
+  serviceType: "Web design",
+  provider: { "@id": `${SITE.origin}/#business` },
+  areaServed: { "@type": "City", name: "Plano, TX" },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage="/og/web-design-plano.png"
+  jsonLd={[faqJsonLd, serviceJsonLd]}
+>
+  <!-- ============================================================ HERO -->
+  <Section class="pt-8 md:pt-10">
+    <Reveal
+      class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4"
+    >
+      <p class="meta-line">page: <b data-scramble>/web-design-plano</b></p>
+      <p class="meta-line">based_in: <b data-scramble>mckinney_tx</b></p>
+      <p class="meta-line">reply: <b data-scramble>one business day</b></p>
+    </Reveal>
+
+    <div
+      class="mt-10 grid gap-10 md:mt-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center"
+    >
+      <div>
+        <Reveal>
+          <Eyebrow event="section_view" value="web_design_plano" />
+          <h1 class="display-giant mt-6 text-[clamp(2.2rem,6.2vw,5.6rem)]">
+            <span class="mask-line"
+              ><span class="chars" data-titlefx="rise"
+                >Web design in Plano</span
+              ></span
+            >
+            <span class="mask-line"
+              ><span class="chars" data-titlefx="rise"
+                >that answers to <span class="text-accent">the numbers.</span
+                ></span
+              ></span
+            >
+          </h1>
+        </Reveal>
+        <Reveal delay={160}>
+          <p class="mt-8 max-w-xl text-lg text-muted">
+            A five-page website built in two weeks, measured properly, and
+            handed over completely. I build them from McKinney, twenty minutes
+            up 75, for businesses that want to know what their site is doing.
+          </p>
+        </Reveal>
+      </div>
+      <Reveal fx="tip" delay={220} class="mx-auto w-full max-w-md lg:max-w-none">
+        <div class="hero-locale">
+          <TexasPlot city="Plano" lat={33.0198} lng={-96.6989} />
+          <PhotoStack items={photos} />
+        </div>
+      </Reveal>
+    </div>
+  </Section>
+
+  <!-- ===================================================== LOCAL GROUND -->
+  <div class="theme-paper">
+    <Section width="narrow" class="py-12 md:py-16">
+      <Reveal>
+        <Eyebrow event="section_view" value="plano_local" />
+        <h2 class="display mt-5 text-[length:var(--text-section)]">
+          Corporate on one side, independent on the other.
+        </h2>
+      </Reveal>
+      <Reveal delay={100} class="prose mt-8">
+        <p>
+          Plano runs on two economies at once. On one side sit the corporate
+          campuses around Legacy West, with headquarters money and agency
+          retainers to match. On the other side are the independents: the
+          restaurants and shops in the downtown arts district along 15th
+          Street, and the family practices, contractors, and studios that have
+          served the same neighborhoods off Coit and Custer for twenty years.
+        </p>
+        <p>
+          The corporate side has whole departments to worry about its
+          websites. The independent side usually has one owner doing it after
+          close, with an agency quote in one hand that reads like it was
+          written for the campuses across town. A Plano independent deserves
+          the same discipline the corporates get, meaning a site that is
+          fast, findable, and honest about its own performance, priced for a
+          single location.
+        </p>
+      </Reveal>
+    </Section>
+  </div>
+
+  <!-- ========================================================= PACKAGE -->
+  <Section class="py-10 md:py-16">
+    <Reveal class="border-b border-line pb-6">
+      <Eyebrow event="section_view" value="plano_package" />
+      <h2 class="display mt-5 text-[length:var(--text-section)]">
+        What the two weeks buy.
+      </h2>
+    </Reveal>
+
+    <ol class="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+      {
+        [
+          {
+            h: "A five-page site",
+            b: "Designed around your business and built by hand. The full contents of the package are listed on the services page.",
+          },
+          {
+            h: "Measurement that holds up",
+            b: "Analytics configured, verified, and explained, so you can see visits, sources, and enquiries in one honest report.",
+          },
+          {
+            h: "A complete handoff",
+            b: "Site, domain, and accounts in your name, all documented. The proof page shows the standard every build is held to.",
+          },
+        ].map((s, i) => (
+          <Reveal as="li" fx="rise" delay={i * 90} class="group">
+            <div class="flex items-baseline justify-between border-t border-line pt-5 transition-colors group-hover:border-signal">
+              <span class="index-num text-5xl md:text-6xl">0{i + 1}</span>
+            </div>
+            <h3 class="mt-6 text-xl font-semibold">{s.h}</h3>
+            <p class="mt-3 text-muted">{s.b}</p>
+          </Reveal>
+        ))
+      }
+    </ol>
+
+    <Reveal delay={120} class="mt-10 max-w-2xl">
+      <p class="text-muted">
+        The details live on the
+        <a class="link-underline text-ink" href="/services">services page</a>,
+        the receipts live on the
+        <a class="link-underline text-ink" href="/proof">proof page</a>, and
+        the tracking side of the work, including which channels actually bring
+        customers, is covered on the
+        <a class="link-underline text-ink" href="/marketing">marketing page</a
+        >.
+      </p>
+    </Reveal>
+  </Section>
+
+  <!-- ============================================================== FAQ -->
+  <div class="theme-paper">
+    <Section class="py-12 md:py-20">
+      <div class="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+        <Reveal class="lg:sticky lg:top-28 lg:self-start">
+          <Eyebrow event="section_view" value="plano_faq" />
+          <h2 class="display mt-5 text-[length:var(--text-section)]">
+            What Plano businesses ask.
+          </h2>
+        </Reveal>
+        <Reveal delay={100} class="max-w-3xl">
+          <Faq items={faqs} />
+        </Reveal>
+      </div>
+    </Section>
+  </div>
+
+  <!-- ============================================================== CTA -->
+  <Section class="py-12 md:py-16">
+    <Reveal fx="slide-l" class="theme-signal px-6 py-12 md:px-14 md:py-16">
+      <Eyebrow event="section_view" value="plano_cta" />
+      <h2 class="display mt-5 max-w-3xl text-[length:var(--text-section)]">
+        Find out what your site did last month.
+      </h2>
+      <p class="mt-5 max-w-xl text-muted">
+        Send over your web address and I will look at the speed, the search
+        setup, and where enquiries are leaking. Straight answers come back
+        within one business day, whether or not we ever work together.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-5">
+        <CtaButton ctaId="plano_audit" ctaLocation="city_plano" />
+        <CtaButton
+          ctaId="plano_scan"
+          ctaLocation="city_plano"
+          href={SCAN_HREF}
+          label={SCAN_LABEL}
+          variant="secondary"
+        />
+      </div>
+    </Reveal>
+  </Section>
+</BaseLayout>

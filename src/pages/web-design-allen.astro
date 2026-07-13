@@ -1,0 +1,225 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import CtaButton from "../components/CtaButton.astro";
+import Faq from "../components/Faq.astro";
+import Reveal from "../components/Reveal.astro";
+import TexasPlot from "../components/TexasPlot.astro";
+import PhotoStack from "../components/PhotoStack.astro";
+import { SITE, SCAN_HREF, SCAN_LABEL } from "../lib/site";
+import photoCreek from "../assets/photos/allen-header.jpg";
+import photoStadium from "../assets/photos/allen-stadium.jpg";
+import photoPark from "../assets/photos/allen-watertower.jpg";
+
+const photos = [
+  {
+    src: photoCreek,
+    alt: "Evening at Watters Creek in Allen",
+  },
+  {
+    src: photoStadium,
+    alt: "Aerial view of Allen Eagle Stadium",
+  },
+  {
+    src: photoPark,
+    alt: "Ponds and parkland in Allen with the water tower on the horizon",
+  },
+];
+
+const title = "Web Designer in Allen, TX | Forrest Blade";
+const description =
+  "Web design for Allen, TX shops and service businesses. A five-page website built in two weeks, with analytics an owner can actually read.";
+
+const faqs = [
+  {
+    q: "What does a website cost for a small business in Allen?",
+    a: `My package is one flat price, currently ${SITE.price}, agreed before work starts. It does not change once work begins. For comparison, agencies quote the same five-page scope at $5,000 and up, usually with hourly billing on top.`,
+  },
+  {
+    q: "Is a website builder like GoDaddy good enough for my business?",
+    a: "It can be, and if it is I will say so rather than sell you a rebuild. A website builder gets a page online cheaply. What it rarely gets you is a site that loads fast, shows up when Allen residents search for what you do, and tells you afterward which enquiries it produced. When those things start costing you customers, that is the moment to switch.",
+  },
+  {
+    q: "Can you fix my current site instead of building a new one?",
+    a: "Often, yes. If the bones are good, the fix might be measurement, speed, and search setup rather than a new design, and that is a smaller job. The free check is where I look at what you have and tell you honestly which route is worth your money.",
+  },
+  {
+    q: "Will people in Allen actually find my site on Google?",
+    a: "The build includes the technical groundwork search engines look for: proper titles and descriptions, a sitemap, structured data, and pages fast enough to rank. I do not promise positions, because nobody honestly can, but you will be able to see in your own analytics exactly how many people found you through search and what they did next.",
+  },
+];
+
+const faqJsonLd = {
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+const serviceJsonLd = {
+  "@type": "Service",
+  name: "Web design for Allen businesses",
+  serviceType: "Web design",
+  provider: { "@id": `${SITE.origin}/#business` },
+  areaServed: { "@type": "City", name: "Allen, TX" },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage="/og/web-design-allen.png"
+  jsonLd={[faqJsonLd, serviceJsonLd]}
+>
+  <!-- ============================================================ HERO -->
+  <Section class="pt-8 md:pt-10">
+    <Reveal
+      class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4"
+    >
+      <p class="meta-line">page: <b data-scramble>/web-design-allen</b></p>
+      <p class="meta-line">based_in: <b data-scramble>mckinney_tx</b></p>
+      <p class="meta-line">reply: <b data-scramble>one business day</b></p>
+    </Reveal>
+
+    <div
+      class="mt-10 grid gap-10 md:mt-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center"
+    >
+      <div>
+        <Reveal>
+          <Eyebrow event="section_view" value="web_design_allen" />
+          <h1 class="display-giant mt-6 text-[clamp(2.2rem,6.2vw,5.6rem)]">
+            <span class="mask-line"
+              ><span class="chars" data-titlefx="drop"
+                >Web design for Allen's</span
+              ></span
+            >
+            <span class="mask-line"
+              ><span class="chars" data-titlefx="drop"
+                >shops and <span class="text-accent">service businesses.</span
+                ></span
+              ></span
+            >
+          </h1>
+        </Reveal>
+        <Reveal delay={160}>
+          <p class="mt-8 max-w-xl text-lg text-muted">
+            Allen runs on service businesses, and a service business website
+            earns its keep by bringing in the neighborhood around it. The
+            package is five pages in two weeks, with measurement set up so
+            you can count the calls and enquiries it produces.
+          </p>
+        </Reveal>
+      </div>
+      <Reveal fx="slide-l" delay={220} class="mx-auto w-full max-w-md lg:max-w-none">
+        <div class="hero-locale">
+          <TexasPlot city="Allen" lat={33.1032} lng={-96.6706} />
+          <PhotoStack items={photos} />
+        </div>
+      </Reveal>
+    </div>
+  </Section>
+
+  <!-- ===================================================== LOCAL GROUND -->
+  <div class="theme-paper">
+    <Section width="narrow" class="py-12 md:py-16">
+      <Reveal>
+        <Eyebrow event="section_view" value="allen_local" />
+        <h2 class="display mt-5 text-[length:var(--text-section)]">
+          Built for the businesses in the suites and strips.
+        </h2>
+      </Reveal>
+      <Reveal fx="rise" delay={100} class="prose mt-8">
+        <p>
+          Allen's business life does not gather around one downtown. It runs
+          through the shops and patios at Watters Creek, the restaurants along
+          Main and Stacy, and above all the service businesses working out of
+          suites across town: salons, tutoring centers, dental and vet
+          practices, HVAC and lawn companies, martial arts studios. Businesses
+          like these depend on being found by the people living a few minutes
+          away.
+        </p>
+        <p>
+          For that kind of business, looks matter less than what happens when
+          someone in Allen searches for the thing you do: your site needs to
+          come up, load fast, and make the next step obvious, whether that is
+          a call, a booking, or a form. Then you need to know it happened.
+          Every site I hand off can tell its owner how many of those moments
+          it produced, because I set up the measurement before I call the job
+          done.
+        </p>
+      </Reveal>
+    </Section>
+  </div>
+
+  <!-- ========================================================= PACKAGE -->
+  <Section width="narrow" class="py-10 md:py-16">
+    <Reveal>
+      <Eyebrow event="section_view" value="allen_package" />
+      <h2 class="display mt-5 text-[length:var(--text-section)]">
+        Five pages, two weeks, no loose ends.
+      </h2>
+    </Reveal>
+    <Reveal delay={100} class="prose mt-8">
+      <p>
+        The price is flat and agreed before anything starts. You get five pages designed for your business, forms that
+        deliver reliably, an honest cookie banner, the search groundwork, and
+        analytics you can read. At handoff everything is
+        in your name, with a guide anyone can follow, and the
+        <a class="link-underline" href="/services">services page</a> lists
+        every piece of it.
+      </p>
+      <p>
+        The work is documented with checkable numbers on the
+        <a class="link-underline" href="/proof">proof page</a>, and the
+        measurement side of the studio, from conversion tracking to figuring
+        out which ads pay, is laid out on the
+        <a class="link-underline" href="/marketing">marketing page</a>.
+      </p>
+    </Reveal>
+  </Section>
+
+  <!-- ============================================================== FAQ -->
+  <div class="theme-paper">
+    <Section class="py-12 md:py-20">
+      <div class="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+        <Reveal class="lg:sticky lg:top-28 lg:self-start">
+          <Eyebrow event="section_view" value="allen_faq" />
+          <h2 class="display mt-5 text-[length:var(--text-section)]">
+            Common questions from Allen.
+          </h2>
+        </Reveal>
+        <Reveal delay={100} class="max-w-3xl">
+          <Faq items={faqs} />
+        </Reveal>
+      </div>
+    </Section>
+  </div>
+
+  <!-- ============================================================== CTA -->
+  <Section class="py-12 md:py-16">
+    <Reveal fx="tip" class="theme-signal px-6 py-12 md:px-14 md:py-16">
+      <Eyebrow event="section_view" value="allen_cta" />
+      <h2 class="display mt-5 max-w-3xl text-[length:var(--text-section)]">
+        Start with an honest look at what you have.
+      </h2>
+      <p class="mt-5 max-w-xl text-muted">
+        Send your site, or a few lines about the business if there is no site
+        yet, and the free five-minute check comes back within one business
+        day.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-5">
+        <CtaButton ctaId="allen_audit" ctaLocation="city_allen" />
+        <CtaButton
+          ctaId="allen_scan"
+          ctaLocation="city_allen"
+          href={SCAN_HREF}
+          label={SCAN_LABEL}
+          variant="secondary"
+        />
+      </div>
+    </Reveal>
+  </Section>
+</BaseLayout>

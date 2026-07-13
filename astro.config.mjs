@@ -15,7 +15,10 @@ export default defineConfig({
     sitemap({
       // Noindex pages stay out of the sitemap: /thanks (conversion
       // confirmation) and /404. Everything else ships.
-      filter: (page) => !/\/(thanks|404)\/?$/.test(new URL(page).pathname + "/"),
+      filter: (page) => {
+        const path = new URL(page).pathname.replace(/\/+$/, "") || "/";
+        return path !== "/thanks" && path !== "/404";
+      },
     }),
   ],
   vite: {

@@ -1,0 +1,274 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import CtaButton from "../components/CtaButton.astro";
+import Faq from "../components/Faq.astro";
+import Reveal from "../components/Reveal.astro";
+import TexasPlot from "../components/TexasPlot.astro";
+import PhotoStack from "../components/PhotoStack.astro";
+import { SITE, SCAN_HREF, SCAN_LABEL } from "../lib/site";
+import photoSign from "../assets/photos/mckinney-downtown-sign.jpg";
+import photoChapel from "../assets/photos/mckinney-square.jpg";
+import photoSquare from "../assets/photos/mckinney-oktoberfest.jpg";
+
+const photos = [
+  {
+    src: photoSign,
+    alt: "The neon Historic Downtown McKinney sign in the cultural district at dusk",
+  },
+  {
+    src: photoChapel,
+    alt: "The stone chapel on the water at Adriatica Village in McKinney",
+  },
+  {
+    src: photoSquare,
+    alt: "Festival crowds around the old Collin County courthouse on McKinney's square",
+  },
+];
+
+const title = "Web Designer in McKinney, TX | Forrest Blade";
+const description =
+  "A web designer in McKinney, TX. Five pages built and measured in two weeks, with analytics you can read and everything in your name at handoff.";
+
+const faqs = [
+  {
+    q: "How much does a web designer in McKinney cost?",
+    a: `Agencies around DFW typically quote $5,000 and up for a five-page site. My package is one flat price, currently ${SITE.price}, agreed before work starts, and it does not change mid-project. There is no hourly billing and no surprise second phase.`,
+  },
+  {
+    q: "Should I use a website builder like Wix, or hire a web designer?",
+    a: "If the budget is tight and you have the patience, a website builder is a fair way to get something online, and if that is the honest answer for your situation I will say so in the free check. Where a builder usually falls short is everything around the site: accurate visitor tracking, forms that reliably reach you, the search setup, and knowing whether any of it is working. That surrounding work is what you are hiring me for, and it comes wired in from day one.",
+  },
+  {
+    q: "How long does a five-page website take?",
+    a: "Two weeks from the first call to handoff. The first few days are planning, the middle stretch is design and build with the measurement wired in as the pages take shape, and the final days are testing and transfer. A scope agreed up front is what keeps that timeline honest.",
+  },
+  {
+    q: "Do you work with businesses outside McKinney?",
+    a: "Yes. Frisco, Plano, and Allen are a short drive, and the rest of the DFW metroplex works fine remotely. McKinney is home, so meeting in person is easiest here, but distance has never changed how a build turns out.",
+  },
+  {
+    q: "Will I be able to update the site myself?",
+    a: "The handoff includes a guide that explains how the site works and how to make common changes. Nothing is locked behind a proprietary system, so you, or any developer you hire later, can pick it up. If you would rather hand changes to me, I scope and price them up front.",
+  },
+];
+
+const faqJsonLd = {
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
+const serviceJsonLd = {
+  "@type": "Service",
+  name: "Web design for McKinney businesses",
+  serviceType: "Web design",
+  provider: { "@id": `${SITE.origin}/#business` },
+  areaServed: { "@type": "City", name: "McKinney, TX" },
+};
+
+const packageItems = [
+  [
+    "Five pages",
+    "Home, services, about, proof, and contact, designed around your business instead of a template you would have to fight later.",
+  ],
+  [
+    "Two weeks",
+    "From the first call to handoff, at a flat price agreed before any work starts.",
+  ],
+  [
+    "Numbers you can read",
+    "Analytics set up and verified, so you can open one report and see visits, calls, and enquiries.",
+  ],
+  [
+    "Yours at handoff",
+    "The site, the domain, the accounts, and the handoff guide, all in your name. Nothing depends on me afterward.",
+  ],
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage="/og/web-design-mckinney.png"
+  jsonLd={[faqJsonLd, serviceJsonLd]}
+>
+  <!-- ============================================================ HERO -->
+  <Section class="pt-8 md:pt-10">
+    <Reveal
+      class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4"
+    >
+      <p class="meta-line">page: <b data-scramble>/web-design-mckinney</b></p>
+      <p class="meta-line">based_in: <b data-scramble>mckinney_tx</b></p>
+      <p class="meta-line">reply: <b data-scramble>one business day</b></p>
+    </Reveal>
+
+    <div
+      class="mt-10 grid gap-10 md:mt-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center"
+    >
+      <div>
+        <Reveal>
+          <Eyebrow event="section_view" value="web_design_mckinney" />
+          <h1 class="display-giant mt-6 text-[clamp(2.2rem,6.2vw,5.6rem)]">
+            <span class="mask-line"
+              ><span class="chars" data-titlefx="stamp"
+                >A web designer in McKinney</span
+              ></span
+            >
+            <span class="mask-line"
+              ><span class="chars" data-titlefx="stamp"
+                >who shows you <span class="text-accent">the numbers.</span
+                ></span
+              ></span
+            >
+          </h1>
+        </Reveal>
+        <Reveal delay={160}>
+          <p class="mt-8 max-w-xl text-lg text-muted">
+            I build websites for McKinney businesses: five pages in two weeks,
+            with the measurement set up so you can see whether the site is
+            actually bringing you customers.
+          </p>
+        </Reveal>
+      </div>
+      <Reveal fx="rise" delay={220} class="mx-auto w-full max-w-md lg:max-w-none">
+        <div class="hero-locale">
+          <TexasPlot city="McKinney" lat={33.1976} lng={-96.6153} />
+          <PhotoStack items={photos} />
+        </div>
+      </Reveal>
+    </div>
+  </Section>
+
+  <!-- ===================================================== LOCAL GROUND -->
+  <div class="theme-paper">
+    <Section width="narrow" class="py-12 md:py-16">
+      <Reveal>
+        <Eyebrow event="section_view" value="mckinney_local" />
+        <h2 class="display mt-5 text-[length:var(--text-section)]">
+          The square is full of businesses a website should be working for.
+        </h2>
+      </Reveal>
+      <Reveal fx="slide-l" delay={100} class="prose mt-8">
+        <p>
+          I live and work in McKinney, and downtown is the version of this town
+          I show people who have never been. Around the old courthouse on the
+          square you have boutiques, restaurants, coffee shops, and a wine room
+          or two, with lawyers, accountants, and studios in the blocks behind
+          them. Most of those businesses have a website. When I talk to the
+          owners, almost none of them can tell me what that website did for
+          them last month, and that gap is the reason this studio exists.
+        </p>
+        <p>
+          A website for a McKinney business does not need to be big. It needs
+          to say what you do, show up when someone nearby searches for it, and
+          get the enquiry to you without losing it in a spam folder. Then it
+          needs to report back, in numbers you can actually read, so you know
+          whether it earned its keep. That last part is the piece almost every
+          web project skips, and it is the part I build first.
+        </p>
+        <p>
+          The same goes for businesses out by 380 or along the 75 corridor,
+          where so much of McKinney's growth is happening. New rooftops mean
+          new customers searching for a plumber, a dentist, or a dinner
+          reservation, and the businesses that show up with a fast, clear site
+          are the ones that get the call.
+        </p>
+      </Reveal>
+    </Section>
+  </div>
+
+  <!-- ========================================================= PACKAGE -->
+  <Section class="py-10 md:py-16">
+    <Reveal class="border-b border-line pb-6">
+      <Eyebrow event="section_view" value="mckinney_package" />
+      <h2 class="display mt-5 text-[length:var(--text-section)]">
+        The package, in short.
+      </h2>
+      <p class="mt-4 max-w-2xl text-muted">
+        The
+        <a class="link-underline text-ink" href="/services">services page</a>
+        lists everything included, down to the consent banner. The heart of
+        it:
+      </p>
+    </Reveal>
+
+    <div class="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2">
+      {
+        packageItems.map(([h, b], i) => (
+          <Reveal
+            delay={(i % 2) * 60}
+            class="group bg-paper p-7 transition-colors duration-300 hover:bg-ink/[0.05] md:p-8"
+          >
+            <p class="font-mono text-[0.65rem] uppercase tracking-[0.08em] text-accent">
+              0{i + 1}
+            </p>
+            <h3 class="mt-3 text-xl font-semibold transition-colors duration-300 group-hover:text-accent">
+              {h}
+            </h3>
+            <p class="mt-2.5 text-[0.95rem] leading-relaxed text-muted">{b}</p>
+          </Reveal>
+        ))
+      }
+    </div>
+
+    <Reveal delay={120} class="mt-8 max-w-2xl">
+      <p class="text-muted">
+        The work is documented publicly on the
+        <a class="link-underline text-ink" href="/proof">proof page</a>, with
+        numbers you can check yourself. And if your question is less about
+        the website itself and more about which ads and channels actually
+        bring customers through the door, that is the
+        <a class="link-underline text-ink" href="/marketing"
+          >marketing side of the studio</a
+        >.
+      </p>
+    </Reveal>
+  </Section>
+
+  <!-- ============================================================== FAQ -->
+  <div class="theme-paper">
+    <Section class="py-12 md:py-20">
+      <div class="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
+        <Reveal class="lg:sticky lg:top-28 lg:self-start">
+          <Eyebrow event="section_view" value="mckinney_faq" />
+          <h2 class="display mt-5 text-[length:var(--text-section)]">
+            Questions McKinney owners ask.
+          </h2>
+        </Reveal>
+        <Reveal delay={100} class="max-w-3xl">
+          <Faq items={faqs} />
+        </Reveal>
+      </div>
+    </Section>
+  </div>
+
+  <!-- ============================================================== CTA -->
+  <Section class="py-12 md:py-16">
+    <Reveal fx="rise" class="theme-signal px-6 py-12 md:px-14 md:py-16">
+      <Eyebrow event="section_view" value="mckinney_cta" />
+      <h2 class="display mt-5 max-w-3xl text-[length:var(--text-section)]">
+        Start with the free check, not a sales call.
+      </h2>
+      <p class="mt-5 max-w-xl text-muted">
+        Send me your current site, or a few lines about your business if there
+        is no site yet, and you get an honest read on what is working and
+        what is not, within one business day.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-5">
+        <CtaButton ctaId="mckinney_audit" ctaLocation="city_mckinney" />
+        <CtaButton
+          ctaId="mckinney_scan"
+          ctaLocation="city_mckinney"
+          href={SCAN_HREF}
+          label={SCAN_LABEL}
+          variant="secondary"
+        />
+      </div>
+    </Reveal>
+  </Section>
+</BaseLayout>
