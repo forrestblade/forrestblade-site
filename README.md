@@ -137,6 +137,13 @@ no tag can fire before consent.
    - Type: Google Tag, Tag ID `G-YQRCT6LB0E`
    - Trigger: `Consent Initialization - All Pages`
    - Consent: require `analytics_storage`
+   - Configuration settings (REQUIRED — fixes GA4's 400-day, no-Secure
+     cookie defaults, which fail the 13-month analytics-cookie ceiling):
+     - `cookie_expires` = `33696000` (390 days, in seconds)
+     - `cookie_flags` = `SameSite=Lax;Secure`
+
+   `BaseLayout.astro` also re-issues `_ga*` cookies with the same cap and
+   flags as a safety net, but the container should be correct at the source.
 
 2. `GA4 - cta_click`
    - Type: GA4 Event, Configuration tag: `GA4 - Configuration`
@@ -285,8 +292,9 @@ whichever DNS is authoritative (Cloudflare if you moved nameservers).
   console motif ever conflicts with consent, consent wins.
 - Security and caching headers ship from `public/_headers` (CSP, HSTS,
   nosniff, frame-ancestors, immutable caching for `/_astro/` and `/fonts/`).
-  The CSP already allowlists GTM, GA4, Clarity, Turnstile, and Tag Assistant;
-  extend it before adding any new third-party tool.
+  The CSP already allowlists GTM, GA4, Clarity (including its `c.bing.com`
+  collector endpoint in `connect-src`/`img-src`), Turnstile, and Tag
+  Assistant; extend it before adding any new third-party tool.
 - Fonts are self-hosted woff2 with `font-display: swap`, two faces preloaded.
 - Targets: Lighthouse 100 on Home in production, LCP < 1.5s on 4G, CLS < 0.05.
 

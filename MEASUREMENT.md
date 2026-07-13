@@ -108,6 +108,10 @@ form starts that led to it.
   until then; decline and they never load at all.
 - No cross-site advertising cookies. This site runs no ad pixels, and Accept
   only ever grants analytics, never advertising signals.
+- No cookies past 13 months. GA4's `_ga*` cookies are capped at 390 days and
+  carry `Secure` + `SameSite=Lax` (set via `cookie_expires`/`cookie_flags` on
+  the GTM Google tag, enforced again client-side). The consent cookie
+  (`fb_consent`) lasts 12 months.
 - No form field contents in analytics. Audit details, plus the page and source
   that brought the visitor (landing page, referrer, UTM), go only to HubSpot
   and to the notification email.

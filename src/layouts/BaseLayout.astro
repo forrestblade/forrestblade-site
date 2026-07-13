@@ -344,6 +344,38 @@ const extraJsonLd = jsonLd
         } catch (e) {}
       };
 
+      // Cookie hygiene: GA4's default _ga* cookies live 400 days with no
+      // Secure flag — past the 13-month ceiling regulators (and Google's own
+      // guidance) apply to analytics cookies. The primary fix is on the GTM
+      // Google tag (cookie_expires / cookie_flags, see README §3.4); this
+      // safety net re-issues any _ga* cookie with a 390-day cap, Secure and
+      // SameSite=Lax so the browser-observable state stays compliant even if
+      // the container config ever drifts. First-party only; values untouched.
+      var hygieneTimer = null;
+      function fbCookieHygiene() {
+        if (location.protocol !== "https:") return;
+        var host = location.hostname;
+        if (host.indexOf(".") < 0 || /^[\d.]+$/.test(host)) return;
+        var root = host.split(".").slice(-2).join(".");
+        var parts = document.cookie ? document.cookie.split(/;\s*/) : [];
+        for (var i = 0; i < parts.length; i++) {
+          var eq = parts[i].indexOf("=");
+          if (eq < 1) continue;
+          var name = parts[i].slice(0, eq);
+          if (name !== "_ga" && name.indexOf("_ga_") !== 0) continue;
+          document.cookie =
+            name + "=" + parts[i].slice(eq + 1) +
+            "; Max-Age=33696000; Path=/; Domain=." + root +
+            "; SameSite=Lax; Secure";
+        }
+      }
+      function fbStartCookieHygiene() {
+        if (hygieneTimer) return;
+        fbCookieHygiene();
+        hygieneTimer = setInterval(fbCookieHygiene, 4000);
+        window.addEventListener("pagehide", fbCookieHygiene);
+      }
+
       // Basic consent mode: GTM is injected only once analytics consent is
       // granted, either restored from the cookie (here) or via the banner
       // (consent.ts calls window.__fbLoadGtm on Accept). Decline means
@@ -352,6 +384,7 @@ const extraJsonLd = jsonLd
       window.__fbLoadGtm = function () {
         if (gtmLoaded || !gtmId) return;
         gtmLoaded = true;
+        fbStartCookieHygiene();
         (function (w, d, s, l, i) {
           w[l] = w[l] || [];
           w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
