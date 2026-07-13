@@ -44,6 +44,7 @@ export function applyConsent(state: ConsentState): void {
   // moment the container loads.
   if (state === "granted") {
     window.__fbLoadGtm?.();
+    window.__fbLoadCfBeacon?.();
   }
   // Push the spec event AFTER consent has updated so downstream tags respect it.
   track({ event: "consent_update", consent_state: state });

@@ -29,6 +29,7 @@ const canonical = new URL(pathname, SITE.origin).href;
 const ogUrl = new URL(ogImage, SITE.origin).href;
 const ogAlt = `${SITE.name} - ${title}`;
 const gtmId = SITE.gtmId;
+const cfBeaconToken = SITE.cfBeaconToken;
 
 // Breadcrumbs for non-home pages (helps search engines understand structure).
 const crumbLabels: Record<string, string> = {
@@ -275,11 +276,12 @@ const extraJsonLd = jsonLd
          this site runs no ad pixels, so Accept only grants analytics_storage).
       2. Returning-visitor consent restored from the first-party cookie.
       3. Console mirror installed.
-      4. GTM (the single tag pipe) injected ONLY after analytics consent
-         (basic consent mode). Until then no Google script loads and nothing
-         is sent, not even cookieless pings.
+      4. GTM (the single tag pipe) and the Cloudflare Web Analytics beacon
+         injected ONLY after analytics consent (basic consent mode). Until
+         then no third-party script loads and nothing is sent, not even
+         cookieless pings.
     -->
-    <script is:inline define:vars={{ gtmId }}>
+    <script is:inline define:vars={{ gtmId, cfBeaconToken }}>
       window.dataLayer = window.dataLayer || [];
       function gtag() {
         window.dataLayer.push(arguments);
@@ -362,6 +364,24 @@ const extraJsonLd = jsonLd
         })(window, document, "script", "dataLayer", gtmId);
       };
       if (granted) window.__fbLoadGtm();
+
+      // Cloudflare Web Analytics, same rule as GTM: manual snippet, loaded
+      // only after consent. The dashboard's automatic injection stays off
+      // because an edge-injected script cannot be consent-gated.
+      var beaconLoaded = false;
+      window.__fbLoadCfBeacon = function () {
+        if (beaconLoaded || !cfBeaconToken) return;
+        beaconLoaded = true;
+        var s = document.createElement("script");
+        s.defer = true;
+        s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+        s.setAttribute(
+          "data-cf-beacon",
+          JSON.stringify({ token: cfBeaconToken }),
+        );
+        document.head.appendChild(s);
+      };
+      if (granted) window.__fbLoadCfBeacon();
     </script>
 
     <script

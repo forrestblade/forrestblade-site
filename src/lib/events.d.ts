@@ -24,6 +24,8 @@ declare global {
     // Injects GTM. Installed by the head bootstrap; called on consent grant
     // (basic consent mode: GTM never loads before consent).
     __fbLoadGtm?: () => void;
+    // Injects the Cloudflare Web Analytics beacon. Same consent gate as GTM.
+    __fbLoadCfBeacon?: () => void;
   }
 }
 

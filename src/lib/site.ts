@@ -18,6 +18,11 @@ export const SITE = {
   // never send data to the production container. GA4 and Clarity are
   // configured inside GTM, not in this codebase.
   gtmId: import.meta.env.PUBLIC_GTM_ID || "",
+  // Cloudflare Web Analytics, loaded manually and consent-gated like GTM
+  // (the dashboard's automatic injection must stay OFF: edge-injected
+  // scripts cannot be gated). Token comes from the manual-setup snippet in
+  // the Cloudflare dashboard. No fallback, same reasoning as gtmId.
+  cfBeaconToken: import.meta.env.PUBLIC_CF_BEACON_TOKEN || "",
   // Public Turnstile site key (safe to expose; it is rendered in the browser).
   // No fallback for the same reason as gtmId.
   turnstileSiteKey: import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "",
