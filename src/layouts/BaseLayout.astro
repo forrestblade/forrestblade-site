@@ -919,17 +919,45 @@ const extraJsonLd = jsonLd
         });
 
         /* ---- for whoever opens the console ---- */
+        /* A small real tool instead of a slogan: report() prints the
+           actual event ledger for this visit from the same ring buffer
+           the on-page console uses. */
         try {
           console.log(
             "%c\u25a0 forrestblade.com",
             "color:#0c6b3d;font-weight:700;font-size:14px;font-family:monospace",
           );
           console.log(
-            "%cYou opened the console. Respect.\n" +
-              "The tracking plan is public: https://forrestblade.com/how-this-site-is-measured\n" +
-              "consent_default: denied \u00b7 nothing loads before you say yes.",
+            "%cEverything this site measures is documented at\n" +
+              "https://forrestblade.com/how-this-site-is-measured\n" +
+              "Nothing loads before consent. Type report() to see what your visit has fired so far.",
             "color:#676253;font-family:monospace",
           );
+          window.report = function () {
+            var events = window.__fbEvents || [];
+            if (!events.length) {
+              console.log("Nothing yet. Scroll around, then run report() again.");
+              return "0 events";
+            }
+            var t0 = events[0].__ts || 0;
+            console.table(
+              events.map(function (e) {
+                return {
+                  "t+": e.__ts ? ((e.__ts - t0) / 1000).toFixed(1) + "s" : "",
+                  event: e.event,
+                  detail:
+                    e.section_id || e.cta_id || e.form_id ||
+                    (e.percent ? e.percent + "%" : "") ||
+                    e.consent_state || "",
+                  status:
+                    window.__fbConsent === "granted"
+                      ? "sent"
+                      : "held in your browser",
+                };
+              }),
+            );
+            return events.length + " events this visit";
+          };
         } catch (err) {}
       })();
     </script>
