@@ -1,6 +1,5 @@
 // @ts-check
 import { defineConfig } from "astro/config";
-import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
 // Canonical production origin. Used for canonical URLs, sitemap, and OG.
@@ -11,16 +10,9 @@ export default defineConfig({
   site: SITE,
   output: "static",
   trailingSlash: "never",
-  integrations: [
-    sitemap({
-      // Noindex pages stay out of the sitemap: /thanks (conversion
-      // confirmation) and /404. Everything else ships.
-      filter: (page) => {
-        const path = new URL(page).pathname.replace(/\/+$/, "") || "/";
-        return path !== "/thanks" && path !== "/404";
-      },
-    }),
-  ],
+  // The sitemap is a first-class route: src/pages/sitemap.xml.ts renders
+  // it at build time, so /sitemap.xml always exists in the output.
+  integrations: [],
   vite: {
     plugins: [tailwindcss()],
   },
