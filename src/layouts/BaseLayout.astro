@@ -77,6 +77,11 @@ const baseGraph = {
       jobTitle: "Website designer and developer",
       description:
         "Independent. Designs, builds, and sets up websites end to end for small businesses and marketing teams, so the site works and you can see that it is working.",
+      // Entity disambiguation: "Forrest Blade" collides with Forrest
+      // Manufacturing (forrestblades.com), a saw blade maker. This property
+      // exists precisely to help search engines and LLMs split the entities.
+      disambiguatingDescription:
+        "Forrest Blade is a web designer based in McKinney, Texas. Not related to the Forrest saw blade manufacturer.",
       knowsAbout: [
         "Google Analytics 4",
         "Google Tag Manager",
@@ -109,6 +114,8 @@ const baseGraph = {
       "@id": `${SITE.origin}/#business`,
       name: `${SITE.name} - web design & marketing studio`,
       alternateName: "Forrest Blade Web Studio",
+      disambiguatingDescription:
+        "An independent web design and marketing studio in McKinney, Texas. Not related to the Forrest saw blade manufacturer.",
       url: SITE.origin,
       email: `mailto:${SITE.email}`,
       image: `${SITE.origin}/og/default.png`,
