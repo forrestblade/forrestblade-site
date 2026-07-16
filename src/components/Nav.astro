@@ -1,6 +1,6 @@
 ---
-import { SITE, NAV, CTA_HREF } from "../lib/site";
-const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+import { SITE, NAV, CTA_HREF, cleanPath } from "../lib/site";
+const path = cleanPath(Astro.url.pathname);
 const isActive = (href: string) => path === href || path.startsWith(href + "/");
 
 // On the audit page the primary CTA would point at itself, so it becomes a

@@ -72,3 +72,21 @@ export const CTA_HREF = "/audit";
 // Instant, no form: the "see for yourself" complement to the audit CTA.
 export const SCAN_LABEL = "Scan your site's ad tracking";
 export const SCAN_HREF = "https://scan.forrestblade.com";
+
+/**
+ * Normalize Astro.url.pathname to the clean, extensionless, no-trailing-slash
+ * form used by the sitemap, canonicals, and nav matching.
+ *
+ * With build.format "file", pathnames carry a ".html" suffix at build time
+ * (e.g. "/web-design-mckinney.html", "/index.html"), while Cloudflare Pages
+ * serves them at the clean URL. The "/index.html" segment is anchored on the
+ * preceding slash so a route legitimately ending in "index" is not mangled.
+ */
+export function cleanPath(pathname: string): string {
+  return (
+    pathname
+      .replace(/\/index\.html$/, "/")
+      .replace(/\.html$/, "")
+      .replace(/\/+$/, "") || "/"
+  );
+}

@@ -3,7 +3,7 @@ import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import ConsentBanner from "../components/ConsentBanner.astro";
-import { SITE } from "../lib/site";
+import { SITE, cleanPath } from "../lib/site";
 
 interface Props {
   title: string;
@@ -24,7 +24,9 @@ const {
   footerCta = true,
 } = Astro.props;
 
-const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+// Clean path (no .html suffix from build.format "file", no trailing slash) —
+// the exact form the sitemap and Cloudflare Pages URLs use.
+const pathname = cleanPath(Astro.url.pathname);
 const canonical = new URL(pathname, SITE.origin).href;
 const ogUrl = new URL(ogImage, SITE.origin).href;
 const ogAlt = `${SITE.name} - ${title}`;
