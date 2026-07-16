@@ -74,6 +74,7 @@ const baseGraph = {
       name: SITE.name,
       url: SITE.origin,
       email: `mailto:${SITE.email}`,
+      sameAs: ["https://github.com/forrestblade"],
       jobTitle: "Website designer and developer",
       description:
         "Independent. Designs, builds, and sets up websites end to end for small businesses and marketing teams, so the site works and you can see that it is working.",
@@ -113,7 +114,7 @@ const baseGraph = {
       "@type": "ProfessionalService",
       "@id": `${SITE.origin}/#business`,
       name: `${SITE.name} - web design & marketing studio`,
-      alternateName: "Forrest Blade Web Studio",
+      alternateName: "Forrest Blade Web Studios",
       disambiguatingDescription:
         "An independent web design and marketing studio in McKinney, Texas. Not related to the Forrest saw blade manufacturer.",
       url: SITE.origin,
@@ -122,10 +123,14 @@ const baseGraph = {
       logo: `${SITE.origin}/brand/forrest-blade-symbol-512.png`,
       founder: { "@id": `${SITE.origin}/#person` },
       priceRange: "$$",
-      // TODO: add profile URLs (Google Business Profile, LinkedIn, and any
-      // directory listings) once they exist. Empty array is valid JSON-LD
-      // and parsers ignore it.
-      sameAs: [],
+      // Entity triangulation: profiles that confirm this business is its
+      // own Knowledge Graph entity (kgmid /g/11zgt7b3y6, via the verified
+      // Google Business Profile "Forrest Blade Web Studios").
+      sameAs: [
+        "https://www.google.com/search?kgmid=/g/11zgt7b3y6",
+        "https://www.yelp.com/biz/forrest-blade-mckinney",
+        "https://github.com/forrestblade",
+      ],
       slogan: "Websites that work, and prove it.",
       description:
         "Web design and marketing studio in McKinney, TX, serving the Dallas-Fort Worth metroplex and North Texas. Five-page websites designed, built, and instrumented in two weeks, with analytics and forms wired up so you can see the site working. Everything is yours.",
