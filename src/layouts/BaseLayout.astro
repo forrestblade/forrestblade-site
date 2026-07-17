@@ -38,7 +38,7 @@ const crumbLabels: Record<string, string> = {
   "/services": "Services",
   "/proof": "Proof of work",
   "/about": "About",
-  "/audit": "Free website check",
+  "/audit": "Website audit",
   "/how-this-site-is-measured": "How this site is measured",
   "/marketing": "Marketing",
   "/web-design-mckinney": "Web design in McKinney",
@@ -74,6 +74,7 @@ const baseGraph = {
       name: SITE.name,
       url: SITE.origin,
       email: `mailto:${SITE.email}`,
+      telephone: SITE.phoneE164,
       sameAs: ["https://github.com/forrestblade"],
       jobTitle: "Website designer and developer",
       description:
@@ -102,6 +103,9 @@ const baseGraph = {
         "A/B testing",
         "Retargeting and remarketing",
         "Server-side tagging",
+        "Google Ads campaign management",
+        "Meta ads campaign management",
+        "WordPress",
       ],
       address: {
         "@type": "PostalAddress",
@@ -119,6 +123,7 @@ const baseGraph = {
         "An independent web design and marketing studio in McKinney, Texas. Not related to the Forrest saw blade manufacturer.",
       url: SITE.origin,
       email: `mailto:${SITE.email}`,
+      telephone: SITE.phoneE164,
       image: `${SITE.origin}/og/default.png`,
       logo: `${SITE.origin}/brand/forrest-blade-symbol-512.png`,
       founder: { "@id": `${SITE.origin}/#person` },
@@ -133,7 +138,7 @@ const baseGraph = {
       ],
       slogan: "Websites that work, and prove it.",
       description:
-        "Web design and marketing studio in McKinney, TX, serving the Dallas-Fort Worth metroplex and North Texas. Five-page websites designed, built, and instrumented in two weeks, with analytics and forms wired up so you can see the site working. Everything is yours.",
+        "Web design and marketing studio in McKinney, TX, serving the Dallas-Fort Worth metroplex and North Texas. Websites designed, built, and instrumented end to end, with analytics and forms wired up so you can see the site working. Ad campaign management and measurement for existing sites, including WordPress. Everything is yours.",
       knowsAbout: [
         "Web design",
         "Web development",
@@ -151,6 +156,8 @@ const baseGraph = {
         "Adobe Analytics",
         "Retargeting and remarketing",
         "A/B testing and personalization",
+        "Ad campaign management",
+        "WordPress",
       ],
       serviceType: [
         "Web design",
@@ -167,6 +174,9 @@ const baseGraph = {
         "Google Ads conversion tracking setup",
         "Adobe Target A/B testing setup",
         "Retargeting and remarketing setup",
+        "Google Ads campaign management",
+        "Meta ads campaign management",
+        "WordPress analytics and SEO setup",
       ],
       address: {
         "@type": "PostalAddress",
@@ -186,13 +196,11 @@ const baseGraph = {
       ],
       makesOffer: {
         "@type": "Offer",
-        priceCurrency: "USD",
-        price: SITE.priceNumeric,
         description:
-          "Five-page marketing website designed, built, and instrumented in two weeks, with a written tracking plan.",
+          "Marketing website designed, built, and instrumented end to end, with a written tracking plan. Scope and price agreed before work begins.",
         itemOffered: {
           "@type": "Service",
-          name: "Five-page marketing website in two weeks",
+          name: "Custom marketing website",
           serviceType: "Web design and website analytics setup",
           provider: { "@id": `${SITE.origin}/#business` },
         },
@@ -359,7 +367,7 @@ const extraJsonLd = jsonLd
       };
 
       // Cookie hygiene: GA4's default _ga* cookies live 400 days with no
-      // Secure flag — past the 13-month ceiling regulators (and Google's own
+      // Secure flag, past the 13-month ceiling regulators (and Google's own
       // guidance) apply to analytics cookies. The primary fix is on the GTM
       // Google tag (cookie_expires / cookie_flags, see README §3.4); this
       // safety net re-issues any _ga* cookie with a 390-day cap, Secure and
@@ -574,7 +582,7 @@ const extraJsonLd = jsonLd
           el.removeAttribute("data-entering");
         }
 
-        /* DROP: falls from above, one honest bounce, lands level. */
+        /* DROP: falls from above, one real bounce, lands level. */
         function drop(el, delay) {
           var h0 = 46 + Math.random() * 110;
           var g = 4200 + Math.random() * 2600;
@@ -741,7 +749,7 @@ const extraJsonLd = jsonLd
               }
               el.classList.add("is-visible");
               // Authored stagger (Reveal delay prop) + random jitter, so
-              // batched elements never enter in unison — and each section
+              // batched elements never enter in unison, and each section
               // declares its own physics via data-reveal="variant".
               var base = parseFloat(el.style.transitionDelay) || 0;
               var fx = FX[el.getAttribute("data-reveal")] || drop;
@@ -757,7 +765,7 @@ const extraJsonLd = jsonLd
     </script>
 
     <!-- Tap/click physics: containers are tactile. Tapping any block (never
-         a button, link, or form field — that's user space) squashes it at
+         a button, link, or form field, which is user space) squashes it at
          the contact point and tips it around the lever arm; springs bring
          it back. Implemented with POINTER events, not click: iOS Safari
          does not dispatch click for taps on non-interactive elements,
@@ -799,7 +807,7 @@ const extraJsonLd = jsonLd
             )
           )
             return;
-          // Titles take their own letter impulse — don't double up.
+          // Titles take their own letter impulse; don't double up.
           if (t.closest("[data-repel], [data-title-repel], [data-titlefx]"))
             return;
           try {

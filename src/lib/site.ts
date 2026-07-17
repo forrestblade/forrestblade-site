@@ -9,6 +9,9 @@ export const SITE = {
   origin: "https://forrestblade.com",
   role: "Websites that work, and prove it",
   email: "mail@forrestblade.com",
+  // Phone. E.164 for tel: links and structured data; display for humans.
+  phone: "(972) 815-7910",
+  phoneE164: "+19728157910",
   city: "McKinney, TX",
   region: "TX",
   locality: "McKinney",
@@ -26,8 +29,6 @@ export const SITE = {
   // Public Turnstile site key (safe to expose; it is rendered in the browser).
   // No fallback for the same reason as gtmId.
   turnstileSiteKey: import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "",
-  price: "$1,000",
-  priceNumeric: "1000",
   // Local SEO. Based in McKinney; works remotely across the DFW metro + North TX.
   geo: { lat: 33.1976, lng: -96.6153 },
   serviceRegion: "Dallas-Fort Worth metroplex and North Texas",
@@ -65,7 +66,7 @@ export const NAV = [
 
 // Primary CTA text, used everywhere. Kept plain so it reads the same to a
 // local shop owner and a marketing lead.
-export const CTA_LABEL = "Get a free 5-minute website check";
+export const CTA_LABEL = "Start with an audit";
 export const CTA_HREF = "/audit";
 
 // Self-serve scanner. Free martech / ad-tracking scan on its own subdomain.

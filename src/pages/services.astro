@@ -4,13 +4,12 @@ import Section from "../components/Section.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import CtaButton from "../components/CtaButton.astro";
 import Faq from "../components/Faq.astro";
-import Odometer from "../components/Odometer.astro";
 import Reveal from "../components/Reveal.astro";
 import { SITE } from "../lib/site";
 
-const title = "Services · Web Design Package · McKinney & DFW | Forrest Blade";
+const title = "Services · Web Design & Measurement · McKinney & DFW | Forrest Blade";
 const description =
-  "One web design package: a five-page site built and measured in two weeks, at a flat price agreed up front. GA4 analytics, Google Tag Manager, and conversion tracking included, with Facebook, Instagram, Pinterest, TikTok and LinkedIn pixels, Google Ads tags, or Adobe Target wired in when your marketing needs them.";
+  "Websites designed, built, and measured end to end, at a fixed price agreed before work begins. GA4 analytics, Google Tag Manager, and conversion tracking included, with Facebook, Instagram, Pinterest, TikTok and LinkedIn pixels, Google Ads tags, or Adobe Target wired in when your marketing needs them.";
 
 // Ad and analytics platforms the studio works with. Part of the offer:
 // client marketing lives on these, so they get wired in properly.
@@ -34,17 +33,17 @@ const included = [
   {
     key: "design_build",
     h: "Design and build",
-    b: "Five pages designed for the business and built by hand, with no page builder and no reused template underneath.",
+    b: "Every page designed for the business and built by hand, with no page builder and no reused template underneath.",
   },
   {
     key: "measurement",
     h: "Measurement",
-    b: "GA4 and Google Tag Manager, configured and verified. The numbers reflect what actually happens on the site.",
+    b: "GA4 and Google Tag Manager, configured and verified, so the numbers reflect what happens on the site.",
   },
   {
     key: "consent",
     h: "Consent",
-    b: "A compliant cookie banner with a real accept and a real decline. Nothing loads before permission is given.",
+    b: "A compliant cookie banner where accept and decline both work. Nothing loads before permission is given.",
   },
   {
     key: "forms",
@@ -54,7 +53,7 @@ const included = [
   {
     key: "search",
     h: "Search",
-    b: "Titles, descriptions, sitemap, and structured data, in place from day one. Rankings are never promised.",
+    b: "Titles, descriptions, sitemap, and structured data, in place from day one, so the site can be found.",
   },
   {
     key: "handoff",
@@ -84,11 +83,11 @@ const timeline = [
 const faqs = [
   {
     q: "Should I just use a website builder like Wix or Squarespace?",
-    a: "For some businesses that is genuinely the right call, and the free check will say so if it is yours. A website builder gets a page online; what stays on your to-do list is the rest of the job, meaning the speed, the search setup, forms that never lose an enquiry, and tracking you can trust. This package exists because those are the parts that decide whether a site brings in business, and they are the parts included here.",
+    a: "For some businesses that is genuinely the right call, and the audit will say so if it is yours. A website builder gets a page online; what stays on your to-do list is the rest of the job, meaning the speed, the search setup, forms that never lose an enquiry, and tracking you can trust. This offer exists because those are the parts that decide whether a site brings in business, and they are the parts included here.",
   },
   {
     q: "I don't know anything about analytics or tech. Is this for me?",
-    a: "Yes. The technical side is handled and explained in plain words. What arrives at the end is a website that works and straight answers about whether it's bringing in business.",
+    a: "Yes. The technical side is handled and explained without jargon. What arrives at the end is a website that works, and clear reporting on whether it's bringing in business.",
   },
   {
     q: "I run a small local business. Do I really need all this?",
@@ -99,16 +98,16 @@ const faqs = [
     a: "The site and the accounts are in the owner's name, with a guide that explains everything, and it runs at almost no monthly cost. Later changes are scoped as small pieces of work. Nothing about the handoff creates an ongoing bill.",
   },
   {
-    q: "You're one person. What happens if I need something in month four?",
-    a: "Small changes usually turn around in a few business days. Nothing about the setup depends on one person's availability, because everything is documented and any competent developer could pick it up. One person doing both the design and the tech is also why nothing falls out of sync.",
+    q: "Can you run the ad campaigns too?",
+    a: "Yes. Campaign management for Google Ads and Meta is available alongside the build or on its own, and every campaign runs on tracking that is set up and verified first, so the reporting reflects what the spend returned. The marketing side of the studio has its own page with the details.",
   },
   {
     q: "Who owns what?",
     a: "The owner does. The website, the domain, and the accounts are set up in the business's name from day one. There is no proprietary layer, and nothing breaks if the engagement ends.",
   },
   {
-    q: "Why only five pages?",
-    a: "A fixed scope is what holds the two week timeline, and five well maintained pages serve most businesses better than fifteen that nobody updates. Larger sites are scoped separately before work begins.",
+    q: "How many pages can the site have?",
+    a: "As many as the business needs. A compact brochure site, a site with a blog, or something larger are all scoped the same way: page count, features, and timeline agreed before work begins, with the price set to match. What never changes is the standard. Every page has a job, and the measurement shows whether it's doing it.",
   },
   {
     q: "What is it built on?",
@@ -128,19 +127,13 @@ const faqJsonLd = {
 
 const serviceJsonLd = {
   "@type": "Service",
-  name: "Five-page marketing website in two weeks",
+  name: "Custom marketing website, designed, built, and measured",
   serviceType: "Web design",
   provider: { "@id": `${SITE.origin}/#business` },
   areaServed: [
     { "@type": "AdministrativeArea", name: "Dallas-Fort Worth metroplex" },
     { "@type": "City", name: "McKinney, TX" },
   ],
-  offers: {
-    "@type": "Offer",
-    priceCurrency: "USD",
-    price: SITE.priceNumeric,
-    url: `${SITE.origin}/audit`,
-  },
 };
 ---
 
@@ -162,15 +155,16 @@ const serviceJsonLd = {
       <Eyebrow event="section_view" value="services" />
       <h1 class="display-giant mt-6 text-[clamp(2.3rem,9.5vw,9.5rem)]">
         <span class="mask-line"
-          ><span class="chars" data-titlefx="stamp">The package.</span></span
+          ><span class="chars" data-titlefx="stamp">The offer.</span></span
         >
       </h1>
     </Reveal>
 
     <Reveal delay={160} class="mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
       <p class="max-w-xl text-lg text-muted">
-        A five page website, built and measured in two weeks, at one flat
-        price agreed before work begins.
+        A website designed, built, and measured end to end, at one fixed
+        price agreed before work begins. Most sites ship in as fast as two
+        weeks.
       </p>
       <div class="flex flex-wrap items-center gap-5">
         <CtaButton ctaId="services_hero_audit" ctaLocation="services_hero" />
@@ -231,11 +225,13 @@ const serviceJsonLd = {
         runs on Facebook and Instagram ads, Pinterest, TikTok, LinkedIn,
         Google Ads, or an Adobe stack, I wire those tags into the same
         container: measured properly, documented in your tracking plan, and
-        gated behind the same honest consent banner as everything else. The
-        measurement side of the studio has
+        gated behind the same consent banner as everything else. I also
+        manage Google Ads and Meta campaigns on top of that setup. The
+        marketing side of the studio has
         <a class="link-underline text-ink" href="/marketing"
           >its own page</a
-        >, including what I set up on sites I didn't build.
+        >, including what I set up on sites I didn't build, WordPress
+        included.
       </p>
     </Reveal>
 
@@ -266,7 +262,7 @@ const serviceJsonLd = {
     <Reveal class="border-b border-line pb-6">
       <Eyebrow event="section_view" value="timeline" />
       <h2 class="display mt-5 text-[length:var(--text-section)]">
-        Two weeks, start to handoff.
+        As fast as two weeks, start to handoff.
       </h2>
     </Reveal>
 
@@ -292,32 +288,31 @@ const serviceJsonLd = {
       <Reveal class="flex flex-wrap items-baseline justify-between gap-4 border-b border-line pb-4">
         <p
           class="font-mono text-xs uppercase tracking-[0.08em] text-muted"
-          data-section-view="founding_pricing"
+          data-section-view="pricing"
         >
-          section_view: founding_pricing
+          section_view: pricing
         </p>
-        <p class="font-mono text-xs text-accent">two spots</p>
+        <p class="font-mono text-xs text-accent">fixed price</p>
       </Reveal>
 
       <Reveal class="border-b border-line py-8 md:py-12">
-        <Odometer
-          value={SITE.price}
-          class="display-giant text-[clamp(3.75rem,16vw,14rem)]"
-        />
+        <p class="display-giant text-[clamp(2.4rem,9vw,8rem)]">
+          One number, before work begins.
+        </p>
         <p class="mt-6 max-w-xl text-muted md:text-lg">
-          The founding price, for the first two builds. It covers the full
-          package in exchange for a testimonial and a public case study, and
-          it moves toward market rate after that.
+          Every project is priced as a whole, covering design, build,
+          measurement, and handoff. The audit is where scope and price get
+          settled, before any commitment is made.
         </p>
       </Reveal>
 
       <div class="grid gap-px border-x border-b border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
         {
           [
-            ["price", `${SITE.price} flat`],
-            ["typically_quoted", "$5,000+"],
-            ["timeline", "Two weeks"],
-            ["spots", "Two"],
+            ["pricing", "Fixed, per project"],
+            ["billing", "No hourly rates"],
+            ["timeline", "As fast as 2 weeks"],
+            ["ownership", "100% yours"],
           ].map(([k, v], i) => (
             <Reveal delay={i * 60} class="bg-paper p-6">
               <span class="font-mono text-xs text-muted">{k}</span>

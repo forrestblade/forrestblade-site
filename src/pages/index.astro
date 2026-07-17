@@ -3,7 +3,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import CtaButton from "../components/CtaButton.astro";
-import Odometer from "../components/Odometer.astro";
 import Reveal from "../components/Reveal.astro";
 import { Image } from "astro:assets";
 import bakery from "../assets/photos/bakery.jpg";
@@ -14,10 +13,10 @@ import { SITE, CTA_LABEL, SCAN_LABEL, SCAN_HREF } from "../lib/site";
 const title =
   "Web Design & Marketing Studio · McKinney & DFW | Forrest Blade";
 const description =
-  "Web design and marketing studio in McKinney, TX, serving Dallas, Fort Worth and the DFW metroplex. Clean five-page websites built in two weeks, with analytics set up so you can actually see them working.";
+  "Web design and marketing studio in McKinney, TX, serving Dallas, Fort Worth and the DFW metroplex. Websites designed, built, and measured end to end, so you can see them working.";
 
 const manifesto =
-  "You paid for a website. Do you know what it did for you last week? Most owners don't, because most sites are built to be looked at, not to report back. I build sites that answer that question every day, with real numbers.";
+  "You paid for a website. Do you know what it did for you last week? Most owners don't, because most sites are built to be looked at, not to report back. I build sites that answer that question every day, in numbers.";
 // Words rendered in accent green once lit.
 const accentWords = new Set(["numbers.", "report"]);
 
@@ -44,13 +43,13 @@ const steps = [
     n: "01",
     key: "audit",
     title: "Audit",
-    body: "First I look at what you already have, or what you need, and where things are leaking. You get a clear plan in plain words before I write any code.",
+    body: "First I look at what you already have, or what you need, and where things are leaking. You get a clear plan and a fixed price before I write any code.",
   },
   {
     n: "02",
     key: "build",
     title: "Build",
-    body: "I design and build your five pages and wire up the measurement as I go. Everything the site needs to work and to be found is part of the same build.",
+    body: "I design and build the site and wire up the measurement as I go. Everything the site needs to work and to be found is part of the same build.",
   },
   {
     n: "03",
@@ -62,8 +61,8 @@ const steps = [
 
 const stats = [
   { value: SITE.years, suffix: "", label: "years building & measuring sites" },
-  { value: 5, suffix: "", label: "pages, built around your business" },
-  { value: 2, suffix: "wk", label: "from first call to handoff" },
+  { value: 1, suffix: "", label: "fixed price, agreed before work begins" },
+  { value: 2, suffix: "wk", label: "how fast most sites ship, call to handoff" },
   { value: 100, suffix: "%", label: "yours at handoff: code, accounts, and the plan" },
 ];
 
@@ -116,7 +115,7 @@ heroLines.forEach((line) => {
 });
 
 const railA = ["A website that works", "and proves it"];
-const railB = ["Five pages", "Two weeks", "Honest analytics", "No lock-in"];
+const railB = ["Fixed scope", "Fixed price", "Measured results", "No lock-in"];
 
 const plates = [
   {
@@ -140,11 +139,11 @@ const plates = [
 ];
 
 const included = [
-  ["A real website, built for you", "Five pages designed around your business instead of a template you would have to fight later."],
+  ["Built around your business", "Every page designed for how your business works, not a template you would have to fight later."],
   ["You'll know if it's working", "See who visits and what they do, with tracking set up properly so the numbers are accurate."],
-  ["An honest cookie banner", "A simple accept or decline choice that keeps you on the right side of privacy rules."],
+  ["Consent done right", "A cookie banner where accept and decline both work, keeping you on the right side of privacy rules."],
   ["Contact forms that reach you", "When someone gets in touch, the message lands where you'll see it, with spam filtered out."],
-  ["Findable on Google", "The technical setup search engines look for, so people can find you. I don't promise rankings."],
+  ["Findable on Google", "The technical groundwork search engines look for: titles, structured data, sitemap, and fast pages."],
   ["It's all yours, documented", "A short guide explains everything the site does, so anyone can take it over later."],
 ];
 ---
@@ -224,14 +223,15 @@ const included = [
           <Reveal delay={100}>
             <p class="max-w-2xl text-lg text-ink/85 md:text-xl">
               <span class="sm:hidden"
-                >Clean, fast websites in two weeks, built so
+                >Fast, measured websites, built so
                 <em class="not-italic text-accent"
                   >you can see them working.</em
                 ></span
               >
               <span class="hidden sm:inline"
-                >I build clean, fast websites in two weeks, then set them up so
-                you can see whether they're actually working. You get
+                >I design and build fast, measured websites, most of which
+                ship in as fast as two weeks. Each one is set up so you can
+                see whether it's working. You get
                 <em class="not-italic text-accent"
                   >a site that does its job and shows you it's doing it.</em
                 ></span
@@ -508,7 +508,7 @@ const included = [
         <div>
           <Eyebrow event="section_view" value="package" />
           <h2 class="display mt-6 text-[length:var(--text-section)]" data-repel>
-            One package: five pages in two weeks.
+            One project. One price. Everything included.
           </h2>
         </div>
         <p class="max-w-sm text-sm text-muted">
@@ -520,24 +520,22 @@ const included = [
 
       <Reveal fx="rise" class="border-b border-line py-8 md:py-12">
         <p class="font-mono text-xs uppercase tracking-[0.08em] text-muted">
-          founding_price: first two clients
+          pricing: fixed, per project
         </p>
-        <Odometer
-          value={SITE.price}
-          class="display-giant mt-2 text-[clamp(3.75rem,17vw,15rem)]"
-        />
+        <p class="display-giant mt-2 text-[clamp(2.4rem,9vw,8rem)]">
+          Scoped, then priced.
+        </p>
         <div class="mt-4 flex flex-wrap items-center gap-x-10 gap-y-2">
           <p class="max-w-md text-sm text-muted">
-            The founding price covers the first two builds, in exchange for a
-            testimonial and a public case study. It is the same scope agencies
-            quote at $5,000 and up, and it moves toward market rate after
-            that.
+            Every build is scoped to the business: page count, features, and
+            timeline included. The price is one number, agreed before work
+            begins, and most sites ship in as fast as two weeks.
           </p>
           <CtaButton
             ctaId="offer_services"
             ctaLocation="offer"
             href="/services"
-            label="See the full package"
+            label="See what's included"
           />
         </div>
       </Reveal>
@@ -602,7 +600,7 @@ const included = [
         On most projects the designer and the tech person never really talk, and
         the important stuff falls through the crack between them. I'm a web
         designer in McKinney who handles both ends myself, so your site looks
-        right and actually works.
+        right and works right.
       </p>
       <div class="mt-9 flex flex-wrap gap-4">
         <a

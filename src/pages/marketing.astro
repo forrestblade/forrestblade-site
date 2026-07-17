@@ -10,7 +10,7 @@ import { SITE, SCAN_HREF, SCAN_LABEL } from "../lib/site";
 
 const title = "Small Business Marketing in McKinney, TX | Forrest Blade";
 const description =
-  "Marketing for small businesses in McKinney and DFW: honest analytics, conversion tracking, and plain-language reporting on which channels bring customers.";
+  "Marketing for small businesses in McKinney and DFW: conversion tracking, ad campaign management, and monthly reporting on which channels bring customers.";
 
 const work = [
   {
@@ -19,14 +19,19 @@ const work = [
     b: "GA4 and Google Tag Manager configured, tested, and verified, so a form submission or a phone call shows up in your numbers as exactly what it is. Most setups I audit are counting the wrong things or counting them twice.",
   },
   {
-    key: "honest_consent",
-    h: "An honest cookie consent setup",
-    b: "A banner with a real accept and a real decline, where nothing loads before permission. It keeps you on the right side of privacy rules, and it means the numbers you do collect are numbers you can defend.",
+    key: "consent",
+    h: "A cookie consent setup that holds up",
+    b: "A banner where accept and decline both work, and nothing loads before permission. It keeps you on the right side of privacy rules, and it means the numbers you do collect are numbers you can defend.",
   },
   {
     key: "attribution",
-    h: "Finding out which channels actually bring customers",
+    h: "Finding out which channels bring customers",
     b: "When someone enquires, the source travels with them: the ad, the search, the referral. Over a month or two you learn which spending brings customers through the door and which just brings clicks.",
+  },
+  {
+    key: "ad_campaigns",
+    h: "Ad campaigns, run on that measurement",
+    b: "Google Ads and Meta campaigns planned, launched, and managed on top of tracking that has been verified first. Budgets and targeting move on what the numbers show, and the monthly report states what the spend returned.",
   },
   {
     key: "scanner",
@@ -35,19 +40,23 @@ const work = [
   },
   {
     key: "reporting",
-    h: "Plain-language monthly reporting",
+    h: "A monthly report you can read in a minute",
     b: "One short report in normal sentences: how many people visited, where they came from, how many enquired, and what changed since last month.",
   },
 ];
 
 const faqs = [
   {
-    q: "What does marketing for a small business actually need?",
+    q: "What does marketing for a small business need first?",
     a: "Measurement comes first. Before spending another dollar on ads or a directory listing, you need to know what your current visitors do and where your current customers come from. Once that is visible, most owners find the next decision makes itself, and the spending that follows is smaller and better aimed.",
   },
   {
     q: "Do you run Google or Facebook ads for me?",
-    a: "No. I do not run ad campaigns and I do not manage social media. I set up the tracking and reporting underneath them, so that you, or whoever you hire to run ads, can be held accountable with real numbers. That separation is deliberate: my report on whether the ads worked is worth more when I am not the one selling you the ads.",
+    a: "Yes. I plan and manage Google Ads and Meta campaigns, and every engagement starts with the tracking: conversion measurement is set up and verified before spend scales, so the monthly report shows what the ads returned, not just what they cost. If the numbers say a campaign is not paying for itself, the report says that too.",
+  },
+  {
+    q: "My site is on WordPress. Can you work with it?",
+    a: "Yes. Analytics, conversion tracking, consent, search groundwork, and campaign work can all be set up on an existing WordPress site without a rebuild. If the site itself is what is holding the business back, the audit will say so, and a rebuild gets scoped separately.",
   },
   {
     q: "What is the ad tracking scanner?",
@@ -71,7 +80,7 @@ const faqJsonLd = {
 const serviceJsonLd = {
   "@type": "Service",
   name: "Marketing measurement for small businesses",
-  serviceType: "Marketing analytics and conversion tracking",
+  serviceType: "Marketing analytics, conversion tracking, and ad campaign management",
   provider: { "@id": `${SITE.origin}/#business` },
   areaServed: [
     { "@type": "City", name: "McKinney, TX" },
@@ -92,8 +101,8 @@ const serviceJsonLd = {
       class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4"
     >
       <p class="meta-line">page: <b data-scramble>/marketing</b></p>
-      <p class="meta-line">runs_ads: <b data-scramble>no</b></p>
-      <p class="meta-line">measures_them: <b data-scramble>yes</b></p>
+      <p class="meta-line">runs_ads: <b data-scramble>yes</b></p>
+      <p class="meta-line">measures_them: <b data-scramble>first</b></p>
     </Reveal>
 
     <Reveal class="mt-10 md:mt-14">
@@ -113,9 +122,10 @@ const serviceJsonLd = {
     <Reveal delay={160}>
       <p class="mt-8 max-w-2xl text-lg text-muted">
         Most marketing help sold to small businesses is more spending with no
-        way to check whether it worked. The marketing side of this studio is
-        the opposite job: making what you already spend measurable, so every
-        decision after that gets easier.
+        way to check whether it worked. This studio works in the opposite
+        order: the measurement is set up and verified first, then the
+        campaigns run on top of it, so every dollar of spend reports what it
+        returned.
       </p>
     </Reveal>
   </Section>
@@ -156,10 +166,11 @@ const serviceJsonLd = {
         What the studio does.
       </h2>
       <p class="mt-4 max-w-2xl text-muted">
-        Everything below ships with the
+        Everything below ships with
         <a class="link-underline text-ink" href="/services"
-          >five-page website package</a
-        >, and most of it can also be set up on a site you already have.
+          >every website build</a
+        >, and all of it can be set up on a site you already have, WordPress
+        included.
       </p>
     </Reveal>
 
@@ -204,20 +215,20 @@ const serviceJsonLd = {
   <div class="theme-paper">
     <Section width="narrow" class="py-12 md:py-16">
       <Reveal>
-        <Eyebrow event="section_view" value="marketing_not_offered" />
+        <Eyebrow event="section_view" value="marketing_method" />
         <h2 class="display mt-5 text-[length:var(--text-section)]">
-          What the studio does not do.
+          The rule every campaign runs on.
         </h2>
       </Reveal>
       <Reveal delay={100} class="prose mt-8">
         <p>
-          I do not run ad campaigns, and I do not manage social media
-          accounts. Plenty of people do those jobs well, and if you need one I
-          will say so plainly. What I provide is the layer underneath: the
-          tracking that tells you whether the campaigns worked, set up by
-          someone with no stake in the answer. If a McKinney business spends
-          $500 on ads next month, my job is making sure they can see what came
-          back.
+          Measurement comes before spend. Tracking is set up and verified
+          before the first dollar goes to an ad platform, so every campaign
+          reports what came back, and if a campaign is not paying for itself,
+          the report says so. If a McKinney business spends $500 on ads next
+          month, my job is making sure they can see exactly what that bought.
+          I do not manage social media accounts; when that is what a business
+          needs, I say so and step aside.
         </p>
         <p>
           This grew out of the same thinking as the
@@ -253,12 +264,12 @@ const serviceJsonLd = {
     <Reveal fx="rise" class="theme-signal px-6 py-12 md:px-14 md:py-16">
       <Eyebrow event="section_view" value="marketing_cta" />
       <h2 class="display mt-5 max-w-3xl text-[length:var(--text-section)]">
-        Start with the free five-minute check.
+        Start with an audit.
       </h2>
       <p class="mt-5 max-w-xl text-muted">
-        The free five-minute check looks at your site and your current
-        tracking, and comes back within one business day, with no cost and
-        no obligation attached.
+        The audit looks at your site, your tracking, and your current spend,
+        and comes back within one business day, at no cost and with no
+        obligation attached.
       </p>
       <div class="mt-8 flex flex-wrap items-center gap-5">
         <CtaButton ctaId="marketing_audit" ctaLocation="marketing" />

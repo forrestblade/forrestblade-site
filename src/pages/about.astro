@@ -13,10 +13,13 @@ const description =
 const tools = [
   "GA4",
   "Google Tag Manager",
+  "Google Ads",
+  "Meta Ads",
   "HubSpot",
   "Adobe Analytics",
   "Segment",
   "BigQuery",
+  "WordPress",
 ];
 ---
 
@@ -47,8 +50,8 @@ const tools = [
     <Reveal delay={200}>
       <p class="mt-8 max-w-2xl text-lg text-muted">
         Most designers hand the technical side to someone else, and most
-        technical people don't design. I do both, which is why the analytics
-        on my sites actually work.
+        technical people don't design. I do both, so nothing is lost between
+        the design and the build.
       </p>
     </Reveal>
   </Section>
@@ -89,7 +92,7 @@ const tools = [
         beautiful work but can't touch the technical side. On the other, the
         analytics and setup people who can plan all that but can't build the
         site it lives on. Work falls into that gap, and what falls hardest is
-        the part that tells you whether the site is actually working.
+        the part that tells you whether the site is working.
       </p>
       <p>
         I do both sides. I design and build the site and set up the measuring,
@@ -120,9 +123,9 @@ const tools = [
 
       <h2>How I work</h2>
       <p>
-        I work in plain language with a fixed scope. I would rather ship five
-        pages that tell you the truth than fifteen that just look busy, and
-        you own everything at the end.
+        Fixed scope, fixed price, agreed before work begins. Every page on a
+        site should have a job, the numbers should show whether it's doing
+        it, and you own everything at the end.
       </p>
     </div>
 
@@ -160,6 +163,9 @@ const tools = [
         </p>
         <p class="mt-4 font-mono text-xs">
           <a class="link-underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </p>
+        <p class="mt-2 font-mono text-xs">
+          <a class="link-underline" href={`tel:${SITE.phoneE164}`}>{SITE.phone}</a>
         </p>
       </Reveal>
     </div>

@@ -2,16 +2,14 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
 import Eyebrow from "../components/Eyebrow.astro";
-import CtaButton from "../components/CtaButton.astro";
 import Reveal from "../components/Reveal.astro";
-import { SITE } from "../lib/site";
 
 const title = "Work · Case Studies | Forrest Blade";
 const description =
   "Work from the studio, with the spec, what shipped, and numbers you can check. Live now: forrestblade.com and enshroudedserverconfig.com.";
 
 /**
- * The project ledger. Newest entry first; the reserved slot sits last.
+ * The project ledger. Newest entry first.
  * Each entry is one record: a scannable row that expands into the full
  * file — spec, brief, what shipped, checkable numbers, and links.
  * Native <details> rows, so the index works without JavaScript.
@@ -89,7 +87,7 @@ const entries: Entry[] = [
     stack: "Astro · Tailwind · Cloudflare",
     spec: [
       ["client", "Forrest Blade (studio site)"],
-      ["scope", "Five pages, analytics, forms"],
+      ["scope", "Marketing site, analytics, forms"],
       ["timeline", "Two weeks"],
       ["stack", "Astro · Tailwind · Cloudflare"],
       ["measurement", "GA4 via GTM, Consent Mode v2"],
@@ -99,7 +97,7 @@ const entries: Entry[] = [
       "The studio needed a marketing site with two jobs: explain the offer in plain language, and demonstrate the measurement setup that comes with every build. Since there was no client work to show yet, the site itself had to carry the demonstration.",
     ],
     shipped: [
-      "Five pages: home, services, work, about, and the audit form",
+      "The core pages: home, services, work, about, and the audit form",
       "GA4 and Google Tag Manager configured with a documented event spec",
       "Consent banner wired so no third-party script loads before acceptance",
       "Form delivery to CRM and inbox, with failed deliveries saved",
@@ -318,43 +316,6 @@ const labelCls = "font-mono text-xs uppercase tracking-[0.08em] text-accent";
         ))
       }
 
-      <!-- Reserved slot: the next entry, waiting on a founding client. -->
-      <li class="border-b border-line px-2 py-8 md:px-4 md:py-10">
-        <Reveal fx="slide-l" delay={entries.length * 80}>
-          <div
-            class="grid gap-3 md:grid-cols-[6rem_minmax(0,1.25fr)_minmax(0,0.75fr)_3rem] md:items-baseline md:gap-8"
-            data-section-view="entry_reserved"
-          >
-            <span class="font-mono text-4xl text-muted/50 md:text-5xl">003</span>
-            <div>
-              <h2 class="text-2xl font-semibold text-muted md:text-[2rem] md:leading-[1.05]">
-                Reserved for a founding client.
-              </h2>
-              <p class="mt-2 max-w-xl text-sm text-muted">
-                The founding price of {SITE.price} applies to the studio's
-                first two client builds. Each one is documented here once it
-                is live, in this same format, with real numbers.
-              </p>
-              <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
-                <CtaButton ctaId="proof_audit" ctaLocation="proof" />
-                <a
-                  href="/services"
-                  class="link-underline text-sm font-medium"
-                  data-cta-id="proof_services"
-                  data-cta-location="proof"
-                >
-                  See the full package
-                </a>
-              </div>
-            </div>
-            <div class="font-mono text-xs md:justify-self-end">
-              <span class="text-[#8f6400]">
-                status: <span class="blink-soft">reserved</span>
-              </span>
-            </div>
-          </div>
-        </Reveal>
-      </li>
     </ol>
   </Section>
 </BaseLayout>
