@@ -23,7 +23,7 @@ export const EVENT_SPEC: SpecRow[] = [
   },
   {
     event: "section_view",
-    trigger: "A labelled section scrolls into view (once each)",
+    trigger: "A section heading scrolls into view (once each)",
     params: "section_id",
     ga4: "section_view (custom)",
   },
