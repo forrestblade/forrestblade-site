@@ -154,10 +154,9 @@ const year = new Date().getFullYear();
       </div>
 
       <!-- This page's real load numbers, measured in the visitor's own
-           browser after load (the layout script fills the slot). -->
-      <div class="text-sm">
-        <p class="max-w-[28ch] text-muted" hidden data-vitals></p>
-      </div>
+           browser after load (the layout script fills the slot). The slot is
+           the grid child itself, so it takes no row while it is hidden. -->
+      <p class="max-w-[28ch] text-sm text-muted" hidden data-vitals></p>
     </div>
   </div>
 
