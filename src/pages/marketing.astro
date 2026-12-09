@@ -122,10 +122,9 @@ const serviceJsonLd = {
     <Reveal delay={160}>
       <p class="mt-8 max-w-2xl text-lg text-muted">
         Most marketing help sold to small businesses is more spending with no
-        way to check whether it worked. This studio works in the opposite
-        order: the measurement is set up and verified first, then the
-        campaigns run on top of it, so every dollar of spend reports what it
-        returned.
+        way to check whether it worked. I work in the opposite order. The
+        measurement is set up and verified first, then the campaigns run on
+        top of it, so every dollar of spend reports what it returned.
       </p>
     </Reveal>
   </Section>
@@ -163,18 +162,17 @@ const serviceJsonLd = {
     <Reveal class="border-b border-line pb-6">
       <Eyebrow event="section_view" value="marketing_work" />
       <h2 class="display mt-5 text-[length:var(--text-section)]">
-        What the studio does.
+        All of this can be set up on a site you already have.
       </h2>
       <p class="mt-4 max-w-2xl text-muted">
-        Everything below ships with
+        It works on WordPress, and it also ships with
         <a class="link-underline text-ink" href="/services"
           >every website build</a
-        >, and all of it can be set up on a site you already have, WordPress
-        included.
+        >.
       </p>
     </Reveal>
 
-    <ol class="mt-10 border-t border-line">
+    <ul class="mt-10 border-t border-line">
       {
         work.map((w, i) => (
           <Reveal
@@ -183,8 +181,7 @@ const serviceJsonLd = {
             delay={i * 60}
             class="border-b border-line"
           >
-            <div class="grid gap-4 px-2 py-8 md:grid-cols-[6rem_minmax(0,1fr)_minmax(0,1.2fr)] md:items-start md:gap-8 md:px-4 md:py-10">
-              <span class="index-num text-4xl md:text-5xl">0{i + 1}</span>
+            <div class="grid gap-4 px-2 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:items-start md:gap-8 md:px-4 md:py-10">
               <div>
                 <h3 class="text-xl font-semibold md:text-2xl">{w.h}</h3>
                 <p class="mt-2 font-mono text-xs text-accent/70">{w.key}</p>
@@ -194,7 +191,7 @@ const serviceJsonLd = {
           </Reveal>
         ))
       }
-    </ol>
+    </ul>
 
     <Reveal delay={100} class="mt-8 flex flex-wrap items-center gap-5">
       <CtaButton
