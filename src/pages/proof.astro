@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
 import Reveal from "../components/Reveal.astro";
+import { SCAN_HREF } from "../lib/site";
 
 const title = "Work · Case Studies | Forrest Blade";
 const description =
@@ -33,7 +34,7 @@ const jobs = [
 ];
 
 /**
- * The project ledger. Newest entry first.
+ * The project ledger. The entry a visitor can try fastest comes first.
  * Each entry is one record: a scannable row that expands into the full
  * file — spec, brief, what shipped, checkable numbers, and links.
  * Native <details> rows, so the index works without JavaScript.
@@ -56,12 +57,54 @@ interface Entry {
 
 const entries: Entry[] = [
   {
+    id: "003",
+    name: "scan.forrestblade.com",
+    tagline:
+      "A free scanner that loads any website in a real browser and reports every ad and analytics tag that fires.",
+    stack: "Astro · TypeScript · Cloudflare Workers",
+    open: true,
+    spec: [
+      ["client", "Forrest Blade (my own product)"],
+      ["scope", "Scanner, shareable report, health score"],
+      ["stack", "Astro · Cloudflare Workers · headless Chromium"],
+      ["price", "Free, with no email needed"],
+      ["report", "A link you can share"],
+      ["status", "Live"],
+    ],
+    brief: [
+      "I built the scanner so a business owner can see what their website sends to Google, Meta and the other ad platforms. It loads the page the way a visitor would, records every request, and reports what it can prove.",
+      "It only ever clicks three kinds of buttons, which are a cookie banner's accept button, a cookie banner's reject button and an age check. It never fills in a form and never sends one.",
+    ],
+    shipped: [
+      "A check of the page source and a live browser check, covering the home page and up to two contact or booking pages",
+      "Detection for about 45 analytics, ad and consent tools",
+      "A consent test that accepts the cookie banner, then rejects it in a fresh visit and reports anything that still tracks",
+      "A second load as a phone, which shows when phone visitors are tracked differently",
+      "A cookie list with names, vendors and lifetimes, and never the cookie values",
+      "A health score out of 100 with a letter grade, where the same findings always give the same score",
+      "A comparison with the last scan of the same site",
+    ],
+    facts: [
+      ["19", "Cookie banners", "consent tools it knows how to accept and reject"],
+      ["~45", "Tools detected", "analytics, ad and consent vendors"],
+      ["3", "Kinds of clicks", "banner accept, banner reject and age check"],
+      ["$0", "Price", "the full report is free and asks for no email"],
+    ],
+    links: [
+      {
+        label: "The scanner",
+        rest: "runs on any website address, yours or a competitor's.",
+        href: SCAN_HREF,
+        external: true,
+      },
+    ],
+  },
+  {
     id: "002",
     name: "enshroudedserverconfig.com",
     tagline:
       "A config editor for Enshrouded dedicated servers. Makes an invalid file impossible to export.",
     stack: "Astro · Svelte · Cloudflare D1",
-    open: true,
     spec: [
       ["client", "Forrest Blade (my own product)"],
       ["scope", "Editor, accounts, sharing, search"],
