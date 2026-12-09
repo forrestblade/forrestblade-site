@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
-import Eyebrow from "../components/Eyebrow.astro";
 import CtaButton from "../components/CtaButton.astro";
 import Faq from "../components/Faq.astro";
 import ConsoleMotif from "../components/ConsoleMotif.astro";
@@ -14,32 +13,26 @@ const description =
 
 const work = [
   {
-    key: "conversion_tracking",
     h: "Analytics and conversion tracking, set up properly",
     b: "GA4 and Google Tag Manager configured, tested, and verified, so a form submission or a phone call shows up in your numbers as exactly what it is. Most setups I audit are counting the wrong things or counting them twice.",
   },
   {
-    key: "consent",
     h: "A cookie consent setup that holds up",
     b: "A banner where accept and decline both work, and nothing loads before permission. It keeps you on the right side of privacy rules, and it means the numbers you do collect are numbers you can defend.",
   },
   {
-    key: "attribution",
     h: "Finding out which channels bring customers",
     b: "When someone enquires, the source travels with them: the ad, the search, the referral. Over a month or two you learn which spending brings customers through the door and which just brings clicks.",
   },
   {
-    key: "ad_campaigns",
     h: "Ad campaigns, run on that measurement",
     b: "Google Ads and Meta campaigns planned, launched, and managed on top of tracking that has been verified first. Budgets and targeting move on what the numbers show, and the monthly report states what the spend returned.",
   },
   {
-    key: "scanner",
     h: "The free ad tracking scanner",
     b: "A self-serve tool that reads any site and reports which ad and analytics tags are installed, missing, or firing before consent. It runs instantly without asking for an email, and it is often the first step of an audit.",
   },
   {
-    key: "reporting",
     h: "A monthly report you can read in a minute",
     b: "One short report in normal sentences: how many people visited, where they came from, how many enquired, and what changed since last month.",
   },
@@ -97,17 +90,11 @@ const serviceJsonLd = {
 >
   <!-- ============================================================ HERO -->
   <Section class="pt-8 md:pt-10">
-    <Reveal
-      class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4"
-    >
-      <p class="meta-line">page: <b data-scramble>/marketing</b></p>
-      <p class="meta-line">runs_ads: <b data-scramble>yes</b></p>
-      <p class="meta-line">measures_them: <b data-scramble>first</b></p>
-    </Reveal>
-
-    <Reveal class="mt-10 md:mt-14">
-      <Eyebrow event="section_view" value="marketing" />
-      <h1 class="display-giant mt-6 text-[clamp(2.3rem,8vw,8rem)]">
+    <Reveal class="mt-6 md:mt-10">
+      <h1
+        class="display-giant text-[clamp(2.3rem,8vw,8rem)]"
+        data-section-view="marketing"
+      >
         <span class="mask-line"
           ><span class="chars" data-titlefx="stamp">Marketing you can</span
           ></span
@@ -133,8 +120,11 @@ const serviceJsonLd = {
   <Section id="telemetry" class="py-12 md:py-20">
     <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
       <Reveal fx="slide-l" class="lg:sticky lg:top-28 lg:self-start">
-        <Eyebrow event="section_view" value="live_proof" />
-        <h2 class="display mt-6 text-[length:var(--text-section)]" data-repel>
+        <h2
+          class="display text-[length:var(--text-section)]"
+          data-repel
+          data-section-view="live_proof"
+        >
           This site measures itself in the open.
         </h2>
         <p class="mt-6 max-w-md text-muted">
@@ -160,8 +150,10 @@ const serviceJsonLd = {
   <!-- ===================================================== WHAT I DO -->
   <Section class="py-10 md:py-16">
     <Reveal class="border-b border-line pb-6">
-      <Eyebrow event="section_view" value="marketing_work" />
-      <h2 class="display mt-5 text-[length:var(--text-section)]">
+      <h2
+        class="display text-[length:var(--text-section)]"
+        data-section-view="marketing_work"
+      >
         All of this can be set up on a site you already have.
       </h2>
       <p class="mt-4 max-w-2xl text-muted">
@@ -182,10 +174,7 @@ const serviceJsonLd = {
             class="border-b border-line"
           >
             <div class="grid gap-4 px-2 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:items-start md:gap-8 md:px-4 md:py-10">
-              <div>
-                <h3 class="text-xl font-semibold md:text-2xl">{w.h}</h3>
-                <p class="mt-2 font-mono text-xs text-accent/70">{w.key}</p>
-              </div>
+              <h3 class="text-xl font-semibold md:text-2xl">{w.h}</h3>
               <p class="text-muted">{w.b}</p>
             </div>
           </Reveal>
@@ -212,8 +201,10 @@ const serviceJsonLd = {
   <div class="theme-paper">
     <Section width="narrow" class="py-12 md:py-16">
       <Reveal>
-        <Eyebrow event="section_view" value="marketing_method" />
-        <h2 class="display mt-5 text-[length:var(--text-section)]">
+        <h2
+          class="display text-[length:var(--text-section)]"
+          data-section-view="marketing_method"
+        >
           The rule every campaign runs on.
         </h2>
       </Reveal>
@@ -245,8 +236,10 @@ const serviceJsonLd = {
   <Section class="py-12 md:py-20">
     <div class="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
       <Reveal class="lg:sticky lg:top-28 lg:self-start">
-        <Eyebrow event="section_view" value="marketing_faq" />
-        <h2 class="display mt-5 text-[length:var(--text-section)]">
+        <h2
+          class="display text-[length:var(--text-section)]"
+          data-section-view="marketing_faq"
+        >
           Common questions.
         </h2>
       </Reveal>
@@ -259,8 +252,10 @@ const serviceJsonLd = {
   <!-- ============================================================== CTA -->
   <Section class="py-12 md:py-16">
     <Reveal fx="rise" class="theme-signal px-6 py-12 md:px-14 md:py-16">
-      <Eyebrow event="section_view" value="marketing_cta" />
-      <h2 class="display mt-5 max-w-3xl text-[length:var(--text-section)]">
+      <h2
+        class="display max-w-3xl text-[length:var(--text-section)]"
+        data-section-view="marketing_cta"
+      >
         Start with an audit.
       </h2>
       <p class="mt-5 max-w-xl text-muted">
