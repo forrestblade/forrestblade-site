@@ -167,14 +167,13 @@ const labelCls = "font-mono text-xs uppercase tracking-[0.08em] text-accent";
         entries.map((e, i) => (
           <li class="border-b border-line">
             <details class="group" name="work-ledger" open={e.open}>
-              <!-- Scannable row: number, name, one-liner, stack, status. -->
+              <!-- Scannable row: name, one-liner, stack, status. -->
               <summary
                 class="ledger-row block cursor-pointer list-none px-2 py-8 md:px-4 md:py-10"
                 data-section-view={`entry_${e.id}`}
               >
                 <Reveal fx="slide-l" delay={i * 80}>
-                  <div class="grid gap-3 md:grid-cols-[6rem_minmax(0,1.25fr)_minmax(0,0.75fr)_3rem] md:items-baseline md:gap-8">
-                    <span class="index-num text-4xl md:text-5xl">{e.id}</span>
+                  <div class="grid gap-3 md:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)_3rem] md:items-baseline md:gap-8">
                     <div>
                       <h2 class="text-2xl font-semibold md:text-[2rem] md:leading-[1.05]">
                         {e.name}
@@ -198,7 +197,7 @@ const labelCls = "font-mono text-xs uppercase tracking-[0.08em] text-accent";
               </summary>
 
               <!-- The full record. -->
-              <div class="entry-body px-2 pb-12 md:pl-32 md:pr-12">
+              <div class="entry-body px-2 pb-12 md:pl-4 md:pr-12">
                 <div class="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
                   {e.spec.map(([k, v]) => (
                     <div class="bg-paper p-4">
@@ -211,17 +210,13 @@ const labelCls = "font-mono text-xs uppercase tracking-[0.08em] text-accent";
                 </div>
 
                 <div class="mt-10 grid gap-10 lg:grid-cols-2">
-                  <div>
-                    <p class={labelCls}>brief</p>
-                    <div class="mt-4 grid max-w-xl gap-4 text-muted">
-                      {e.brief.map((p) => (
-                        <p>{p}</p>
-                      ))}
-                    </div>
+                  <div class="grid max-w-xl content-start gap-4 text-muted">
+                    {e.brief.map((p) => (
+                      <p>{p}</p>
+                    ))}
                   </div>
                   <div>
-                    <p class={labelCls}>shipped</p>
-                    <ul class="mt-4 grid gap-3">
+                    <ul class="grid gap-3">
                       {e.shipped.map((item) => (
                         <li class="flex items-start gap-3 text-sm text-muted">
                           <span
@@ -280,7 +275,9 @@ const labelCls = "font-mono text-xs uppercase tracking-[0.08em] text-accent";
                 )}
 
                 <div class="mt-10">
-                  <p class={labelCls}>check_it_yourself</p>
+                  <p class="text-sm font-semibold">
+                    You can check all of this yourself.
+                  </p>
                   <ul class="mt-4 grid max-w-2xl gap-2.5">
                     {e.links.map((item) => (
                       <li class="flex items-start gap-3 text-sm text-muted">
