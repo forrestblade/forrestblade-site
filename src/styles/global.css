@@ -600,6 +600,18 @@ p {
   box-shadow: 4px 4px 0 var(--color-ink);
 }
 
+/* Hover tint for cells that sit on a line-colored gap grid (the doors on
+   the home page, the package and platform grids). The tint is mixed into
+   the paper color so the cell stays solid. A see-through tint lets the
+   grid's dark background show through and buries the text. */
+.cell-hover:hover {
+  background-color: color-mix(
+    in oklab,
+    var(--color-ink) 6%,
+    var(--color-paper)
+  );
+}
+
 /* Editorial ledger rows (full-width list). Hover is a full invert: the
    row slams down from the top edge and the type flips. */
 .ledger-row {
