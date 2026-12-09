@@ -319,7 +319,10 @@ const host = (href: string) => href.replace(/^https?:\/\//, "");
       outline-offset: -3px;
     }
   }
+  /* The hover transform lifts the arrow above the stretched link, so the
+     arrow has to let clicks pass through to that link. */
   .door-arrow {
+    pointer-events: none;
     transition: transform 0.25s var(--ease-snap);
   }
   .door:hover .door-arrow {
