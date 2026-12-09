@@ -92,7 +92,7 @@ export const OFFERS = [
     name: "Websites",
     href: "/websites",
     who: "For local shops and small teams that need a site that brings in customers.",
-    what: "I design it, build it and set up the measurement, so you can see whether the site is working. We agree on the price before I start, most sites ship in as fast as two weeks, and everything is in your name at the end.",
+    what: "I design it, build it and set up the tracking, so you can see whether the site is working. We agree on the price before I start, most sites take about two weeks, and everything is in your name at the end.",
     linkLabel: "See how a build works",
     serviceType: "Web design and development",
   },
