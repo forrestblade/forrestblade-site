@@ -161,11 +161,11 @@ const serviceJsonLd = {
     <Reveal class="border-b border-line pb-6">
       <Eyebrow event="section_view" value="plano_package" />
       <h2 class="display mt-5 text-[length:var(--text-section)]">
-        What the build buys.
+        The build gets you a site, the measurement and a complete handoff.
       </h2>
     </Reveal>
 
-    <ol class="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
+    <ul class="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
       {
         [
           {
@@ -182,15 +182,14 @@ const serviceJsonLd = {
           },
         ].map((s, i) => (
           <Reveal as="li" fx="rise" delay={i * 90} class="group">
-            <div class="flex items-baseline justify-between border-t border-line pt-5 transition-colors group-hover:border-signal">
-              <span class="index-num text-5xl md:text-6xl">0{i + 1}</span>
-            </div>
-            <h3 class="mt-6 text-xl font-semibold">{s.h}</h3>
+            <h3 class="border-t border-line pt-5 text-xl font-semibold transition-colors group-hover:border-signal">
+              {s.h}
+            </h3>
             <p class="mt-3 text-muted">{s.b}</p>
           </Reveal>
         ))
       }
-    </ol>
+    </ul>
 
     <Reveal delay={120} class="mt-10 max-w-2xl">
       <p class="text-muted">
