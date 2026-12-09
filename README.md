@@ -1,6 +1,6 @@
 # forrestblade.com
 
-The personal studio site for Forrest Blade. Marketing sites that measure
+The personal site for Forrest Blade. Marketing sites that measure
 themselves: design to deployment to attribution.
 
 This site is the pitch. It is fast, measured, and documented, and it publishes
