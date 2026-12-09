@@ -3,7 +3,7 @@ import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import ConsentBanner from "../components/ConsentBanner.astro";
-import { SITE, cleanPath } from "../lib/site";
+import { SITE, OFFERS, cleanPath } from "../lib/site";
 
 interface Props {
   title: string;
@@ -35,12 +35,13 @@ const cfBeaconToken = SITE.cfBeaconToken;
 
 // Breadcrumbs for non-home pages (helps search engines understand structure).
 const crumbLabels: Record<string, string> = {
+  "/websites": "Websites",
   "/services": "Services",
   "/proof": "Proof of work",
   "/about": "About",
   "/audit": "Website audit",
   "/how-this-site-is-measured": "How this site is measured",
-  "/marketing": "Marketing",
+  "/marketing": "Tracking and ads",
   "/web-design-mckinney": "Web design in McKinney",
   "/web-design-frisco": "Web design in Frisco",
   "/web-design-plano": "Web design in Plano",
@@ -64,7 +65,28 @@ const breadcrumb =
       }
     : null;
 
-// Site-wide structured data: Person, ProfessionalService, WebSite.
+// The three things Forrest sells, as Offers on the Person node. Built from
+// the same list as the doors on the home page, so the two cannot drift.
+const personOffers = OFFERS.map((o) => {
+  const url = new URL(o.href, SITE.origin).href;
+  return {
+    "@type": "Offer",
+    name: o.name,
+    url,
+    itemOffered: {
+      "@type": "Service",
+      name: o.name,
+      serviceType: o.serviceType,
+      description: `${o.who} ${o.what}`,
+      url,
+      provider: { "@id": `${SITE.origin}/#person` },
+    },
+  };
+});
+
+// Site-wide structured data. Person is the main entity: Forrest, who sells
+// several things. ProfessionalService is the web studio he runs (it matches
+// the Google Business Profile), and WebSite is this site.
 const baseGraph = {
   "@context": "https://schema.org",
   "@graph": [
@@ -75,16 +97,22 @@ const baseGraph = {
       url: SITE.origin,
       email: `mailto:${SITE.email}`,
       telephone: SITE.phoneE164,
+      image: `${SITE.origin}/images/forrest.webp`,
       sameAs: ["https://github.com/forrestblade"],
-      jobTitle: "Website designer and developer",
+      jobTitle: "Independent web developer and marketing analyst",
       description:
-        "Independent. Designs, builds, and sets up websites end to end for small businesses and marketing teams, so the site works and you can see that it is working.",
+        "Forrest Blade works for himself in McKinney, Texas. He sells data lists of homes and businesses, builds websites, and sets up tracking and manages ads for small businesses. He also publishes open source TypeScript.",
       // Entity disambiguation: "Forrest Blade" collides with Forrest
       // Manufacturing (forrestblades.com), a saw blade maker. This property
       // exists precisely to help search engines and LLMs split the entities.
       disambiguatingDescription:
-        "Forrest Blade is a web designer based in McKinney, Texas. Not related to the Forrest saw blade manufacturer.",
+        "Forrest Blade is a web developer and marketing analyst based in McKinney, Texas, who also sells data lists. Not related to the Forrest saw blade manufacturer.",
+      worksFor: { "@id": `${SITE.origin}/#business` },
+      makesOffer: personOffers,
       knowsAbout: [
+        "Data lists for contractors and service companies",
+        "TypeScript",
+        "Open source software",
         "Google Analytics 4",
         "Google Tag Manager",
         "Consent Mode v2",
@@ -194,23 +222,41 @@ const baseGraph = {
         { "@type": "AdministrativeArea", name: "North Texas" },
         ...SITE.serviceAreas.map((c) => ({ "@type": "City", name: `${c}, TX` })),
       ],
-      makesOffer: {
-        "@type": "Offer",
-        description:
-          "Marketing website designed, built, and instrumented end to end, with a written tracking plan. Scope and price agreed before work begins.",
-        itemOffered: {
-          "@type": "Service",
-          name: "Custom marketing website",
-          serviceType: "Web design and website analytics setup",
-          provider: { "@id": `${SITE.origin}/#business` },
+      makesOffer: [
+        {
+          "@type": "Offer",
+          url: `${SITE.origin}/websites`,
+          description:
+            "Marketing website designed, built, and instrumented end to end, with a written tracking plan. Scope and price agreed before work begins.",
+          itemOffered: {
+            "@type": "Service",
+            name: "Custom marketing website",
+            serviceType: "Web design and website analytics setup",
+            provider: { "@id": `${SITE.origin}/#business` },
+          },
         },
-      },
+        {
+          "@type": "Offer",
+          url: `${SITE.origin}/marketing`,
+          description:
+            "Conversion tracking set up and verified first, then Google Ads and Meta campaigns managed on top of it, with a monthly report on what the spend returned.",
+          itemOffered: {
+            "@type": "Service",
+            name: "Tracking and ad management",
+            serviceType: "Conversion tracking and ad campaign management",
+            provider: { "@id": `${SITE.origin}/#business` },
+          },
+        },
+      ],
     },
     {
       "@type": "WebSite",
       "@id": `${SITE.origin}/#website`,
       url: SITE.origin,
       name: SITE.name,
+      description:
+        "The personal site of Forrest Blade in McKinney, Texas: data lists, websites, tracking and ads, and open source work.",
+      about: { "@id": `${SITE.origin}/#person` },
       publisher: { "@id": `${SITE.origin}/#person` },
       inLanguage: "en-US",
     },
