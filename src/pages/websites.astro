@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
-import Eyebrow from "../components/Eyebrow.astro";
 import CtaButton from "../components/CtaButton.astro";
 import Reveal from "../components/Reveal.astro";
 import { Image } from "astro:assets";
@@ -37,17 +36,14 @@ const accentWords = new Set(["numbers.", "report"]);
 
 const failures = [
   {
-    key: "cant_tell_its_working",
     title: "You can't tell if it's working.",
     body: "Your website is up and it looks fine, but that's about all you know. You can't see how many people find it or whether any of them become customers, so you can't tell if it's helping your business at all.",
   },
   {
-    key: "lost_enquiries",
     title: "People try to reach you and the message vanishes.",
     body: "Someone fills in your contact form and the message lands in a spam folder or gets lost in your inbox. You never see it, so you never reply, and the customer moves on to another business.",
   },
   {
-    key: "wasted_ad_spend",
     title: "You're spending on ads with no idea what works.",
     body: "You boost a post or run an ad and a few people come in, but you can't tell which effort brought them. So you set next month's budget on a guess instead of on real information.",
   },
@@ -166,28 +162,12 @@ const included = [
     id="hero"
     class="relative isolate flex min-h-[calc(100svh-3.75rem)] flex-col overflow-hidden"
   >
-    <!-- Hero meta strip: desktop only. On phones it read like a form
-         header, so below sm it simply doesn't exist. -->
-    <div class="mx-auto hidden w-full max-w-[var(--shell)] px-5 sm:block md:px-8">
-      <Reveal class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4 pt-8">
-        <p class="meta-line">33.1976°N / 96.6153°W · McKinney, TX</p>
-        <p class="meta-line">
-          local_time: <b><span id="hero-clock">--:--:--</span> CT</b>
-        </p>
-        <p class="meta-line">status: <b>measuring</b></p>
-      </Reveal>
-    </div>
-
     <div class="flex flex-1 flex-col justify-center py-10">
-      <div class="mx-auto w-full max-w-[var(--shell)] px-5 md:px-8">
-        <Reveal>
-          <Eyebrow event="section_view" value="the_offer" />
-        </Reveal>
-      </div>
       <Reveal
         as="h1"
-        class="display-giant mt-5 w-full px-3 text-[clamp(2.1rem,10.6vw,11rem)] leading-[0.86] md:px-5"
+        class="display-giant w-full px-3 text-[clamp(2.1rem,10.6vw,11rem)] leading-[0.86] md:px-5"
         data-title-repel
+        data-section-view="the_offer"
       >
         <!-- The letter spans are decoration: screen readers and search
              engines get the plain sentence, the cascade stays visual. -->
@@ -288,7 +268,7 @@ const included = [
       <div
         class="flex min-h-[1.05rem] flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-line pt-3"
       >
-        <p class="meta-line" hidden data-vitals></p>
+        <p class="text-xs text-muted" hidden data-vitals></p>
       </div>
     </div>
   </section>
@@ -361,10 +341,10 @@ const included = [
         ))
       }
     </div>
-    <Eyebrow event="section_view" value="the_point" />
     <p
-      class="manifesto display mt-8 max-w-5xl text-[clamp(1.7rem,3.6vw,3.3rem)] leading-[1.12]"
+      class="manifesto display max-w-5xl text-[clamp(1.7rem,3.6vw,3.3rem)] leading-[1.12]"
       data-manifesto
+      data-section-view="the_point"
     >
       {
         manifesto.split(" ").map((word) => (
@@ -402,8 +382,11 @@ const included = [
   <Section id="who" class="py-12 md:py-24">
     <div class="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end lg:gap-16">
       <Reveal>
-        <Eyebrow event="section_view" value="who_i_build_for" />
-        <h2 class="display mt-6 text-[length:var(--text-section)]" data-repel>
+        <h2
+          class="display text-[length:var(--text-section)]"
+          data-repel
+          data-section-view="who_i_build_for"
+        >
           The work is for real places and the people who run them.
         </h2>
       </Reveal>
@@ -467,8 +450,11 @@ const included = [
   <!-- ========================================================= THE PAIN -->
   <Section id="pain" class="py-12 md:py-24">
     <Reveal class="max-w-3xl">
-      <Eyebrow event="section_view" value="broken_attribution" />
-      <h2 class="display mt-6 text-[length:var(--text-section)]" data-repel>
+      <h2
+        class="display text-[length:var(--text-section)]"
+        data-repel
+        data-section-view="broken_attribution"
+      >
         Most websites look fine and do nothing for the business.
       </h2>
       <p class="mt-6 max-w-xl text-muted">
@@ -492,7 +478,6 @@ const included = [
                 <h3 class="text-2xl font-semibold md:text-[2rem] md:leading-[1.05]">
                   {f.title}
                 </h3>
-                <p class="mt-2.5 font-mono text-xs text-accent/70">{f.key}</p>
               </div>
               <p class="ledger-body text-muted">{f.body}</p>
               <span
@@ -514,8 +499,11 @@ const included = [
     <Section class="py-16 md:py-28">
       <Reveal class="flex flex-wrap items-end justify-between gap-6 border-b border-line pb-8">
         <div>
-          <Eyebrow event="section_view" value="package" />
-          <h2 class="display mt-6 text-[length:var(--text-section)]" data-repel>
+          <h2
+            class="display text-[length:var(--text-section)]"
+            data-repel
+            data-section-view="package"
+          >
             The price is fixed and everything is included.
           </h2>
         </div>
@@ -527,10 +515,7 @@ const included = [
       </Reveal>
 
       <Reveal fx="rise" class="border-b border-line py-8 md:py-12">
-        <p class="font-mono text-xs uppercase tracking-[0.08em] text-muted">
-          pricing: fixed, per project
-        </p>
-        <p class="display-giant mt-2 text-[clamp(2.4rem,9vw,8rem)]">
+        <p class="display-giant text-[clamp(2.4rem,9vw,8rem)]">
           I scope it first, then I price it.
         </p>
         <div class="mt-4 flex flex-wrap items-center gap-x-10 gap-y-2">
@@ -569,8 +554,11 @@ const included = [
   <!-- ===================================================== HOW IT WORKS -->
   <Section id="how" class="py-12 md:py-24">
     <Reveal>
-      <Eyebrow event="section_view" value="the_process" />
-      <h2 class="display mt-6 max-w-2xl text-[length:var(--text-section)]" data-repel>
+      <h2
+        class="display max-w-2xl text-[length:var(--text-section)]"
+        data-repel
+        data-section-view="the_process"
+      >
         Every project runs in the same order.
       </h2>
     </Reveal>
@@ -595,8 +583,11 @@ const included = [
       fx="rise"
       class="theme-signal relative px-6 py-14 md:px-14 md:py-20"
     >
-      <Eyebrow event="section_view" value="who_i_am" />
-      <h2 class="display mt-6 max-w-3xl text-[length:var(--text-section)]" data-repel>
+      <h2
+        class="display max-w-3xl text-[length:var(--text-section)]"
+        data-repel
+        data-section-view="who_i_am"
+      >
         I do the design and the tech. Usually those are two different people.
       </h2>
       <p class="mt-6 max-w-2xl text-muted">
@@ -923,23 +914,6 @@ const included = [
         if (--pending === 0) heroH1?.removeAttribute("data-fx-busy");
       });
     });
-  }
-
-  // --------------------------------------------------------- hero clock ---
-  const clock = document.getElementById("hero-clock");
-  if (clock) {
-    const fmt = new Intl.DateTimeFormat("en-US", {
-      timeZone: "America/Chicago",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hour12: false,
-    });
-    const tickClock = () => {
-      clock.textContent = fmt.format(new Date());
-    };
-    tickClock();
-    setInterval(tickClock, 1000);
   }
 
   // ---------------------------------------------------- hero word cycle ---
