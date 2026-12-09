@@ -1,12 +1,27 @@
 ---
 import {
   SITE,
-  NAV,
   SERVICE_AREA_PAGES,
   CTA_LABEL,
   SCAN_LABEL,
   SCAN_HREF,
+  LISTS_HREF,
+  BLOG_HREF,
+  CHAT_HREF,
 } from "../lib/site";
+
+// Footer links: everything in the top nav plus the pages that are not in it.
+const links = [
+  { href: "/", label: "Home" },
+  { href: LISTS_HREF, label: "Data lists" },
+  { href: "/websites", label: "Websites" },
+  { href: "/services", label: "What a build includes" },
+  { href: "/marketing", label: "Tracking & ads" },
+  { href: "/proof", label: "Proof" },
+  { href: "/about", label: "About" },
+  { href: BLOG_HREF, label: "Blog" },
+  { href: "/how-this-site-is-measured", label: "How it's measured" },
+];
 
 interface Props {
   /** Hide the closing CTA block on conversion pages (/audit, /thanks),
@@ -28,11 +43,11 @@ const year = new Date().getFullYear();
           </p>
           <h2 class="display-giant mt-8 text-[clamp(2.2rem,8vw,7.5rem)]">
             <span class="mask-line">
-              <span class="chars" data-titlefx="drop">Let's build a site</span>
+              <span class="chars" data-titlefx="drop">Tell me what</span>
             </span>
             <span class="mask-line">
               <span class="chars" data-titlefx="drop">
-                that <span class="text-accent">proves itself.</span>
+                you <span class="text-accent">need.</span>
               </span>
             </span>
           </h2>
@@ -75,8 +90,8 @@ const year = new Date().getFullYear();
       <div class="max-w-xs">
         <p class="font-semibold tracking-tight">{SITE.name}</p>
         <p class="mt-3 text-sm text-muted">
-          A web design and marketing studio in McKinney, TX. I build websites
-          that show you they're working.
+          I'm in McKinney, TX. I sell data lists, build websites, and set up
+          tracking and run ads for small businesses.
         </p>
 
       </div>
@@ -84,14 +99,8 @@ const year = new Date().getFullYear();
       <nav aria-label="Footer" class="text-sm">
         <p class="meta-line mb-4">site_map: <b>links</b></p>
         <ul class="space-y-2.5">
-          <li>
-            <a
-              class="text-muted transition-colors hover:text-signal"
-              href="/">Home</a
-            >
-          </li>
           {
-            NAV.map((item) => (
+            links.map((item) => (
               <li>
                 <a
                   class="text-muted transition-colors hover:text-signal"
@@ -102,12 +111,6 @@ const year = new Date().getFullYear();
               </li>
             ))
           }
-          <li>
-            <a
-              class="text-muted transition-colors hover:text-signal"
-              href="/marketing">Marketing</a
-            >
-          </li>
           <li>
             <a
               class="text-muted transition-colors hover:text-signal"
