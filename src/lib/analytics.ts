@@ -70,7 +70,7 @@ export function readAttribution(): Record<string, string> | null {
  * section_view: fires once per section per page load, when the element that
  * carries data-section-view (the section's heading) scrolls into view. Keep
  * the attribute on a compact element: at threshold 0.5 an element taller
- * than the viewport would never fire.
+ * than twice the viewport would never fire.
  */
 function initSectionViews(): void {
   const els = document.querySelectorAll<HTMLElement>("[data-section-view]");
