@@ -102,7 +102,7 @@ export const OFFERS = [
     href: "/marketing",
     who: "For businesses that already have a site and spend money on marketing.",
     what: "I set up the tracking so the forms and phone calls from your site get counted. Then I run your Google and Meta ads and send a short report each month that says what your money brought in.",
-    linkLabel: "See how tracking and ads work",
+    linkLabel: "See how it works",
     serviceType: "Conversion tracking and ad campaign management",
   },
 ] as const;
