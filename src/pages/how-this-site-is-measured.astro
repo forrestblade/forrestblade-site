@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
-import Eyebrow from "../components/Eyebrow.astro";
 import EventTable from "../components/EventTable.astro";
 import CtaButton from "../components/CtaButton.astro";
 import Reveal from "../components/Reveal.astro";
@@ -35,15 +34,11 @@ const tools = [
 <BaseLayout title={title} description={description} ogImage="/og/measured.png">
   <!-- ============================================================ HEADER -->
   <Section class="pt-8 md:pt-10">
-    <Reveal class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4">
-      <p class="meta-line">document: <b data-scramble>tracking_plan</b></p>
-      <p class="meta-line">applies_to: <b data-scramble>{SITE.domain}</b></p>
-      <p class="meta-line">status: <b data-scramble>public</b></p>
-    </Reveal>
-
-    <Reveal class="mt-10 md:mt-14">
-      <Eyebrow event="section_view" value="event_spec" />
-      <h1 class="display-giant mt-6 text-[clamp(2.1rem,7.5vw,7.5rem)]">
+    <Reveal class="mt-6 md:mt-10">
+      <h1
+        class="display-giant text-[clamp(2.1rem,7.5vw,7.5rem)]"
+        data-section-view="event_spec"
+      >
         <span class="mask-line"
           ><span class="chars" data-titlefx="drop">How this site</span></span
         >
