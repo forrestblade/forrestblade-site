@@ -187,7 +187,21 @@ const year = new Date().getFullYear();
     <div
       class="mx-auto flex max-w-[var(--shell)] flex-col gap-2 px-5 py-6 font-mono text-xs text-muted md:flex-row md:items-center md:justify-between md:px-8"
     >
-      <p>&copy; {year} {SITE.name}. Built and measured by hand.</p>
+      <p class="flex items-center gap-1">
+        <span>&copy; {year} {SITE.name}. Built and measured by hand.</span>
+        <!-- Easter egg: this unlabelled mark opens the chat. So does typing
+             "chat" on any page (see the script below). -->
+        <a
+          href={CHAT_HREF}
+          class="inline-flex h-6 w-6 items-center justify-center text-[0.6rem] text-muted transition-colors hover:text-signal"
+          aria-label="Chat"
+          data-chat-mark
+          data-cta-id="footer_chat"
+          data-cta-location="footer"
+        >
+          <span aria-hidden="true">■</span>
+        </a>
+      </p>
       <p>McKinney, TX · 33.1976° N, 96.6153° W</p>
     </div>
   </div>
@@ -216,6 +230,28 @@ const year = new Date().getFullYear();
 </style>
 
 <script>
+  import { trackCta } from "../lib/analytics";
+
+  // Easter egg: typing "chat" anywhere outside a form field opens the chat.
+  // The address comes from the footer mark, so there is one source for it.
+  const chatMark = document.querySelector<HTMLAnchorElement>("[data-chat-mark]");
+  if (chatMark) {
+    let typed = "";
+    document.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1) return;
+      const target = e.target as HTMLElement | null;
+      if (target?.closest?.("input, textarea, select, [contenteditable]")) {
+        typed = "";
+        return;
+      }
+      typed = (typed + e.key.toLowerCase()).slice(-4);
+      if (typed !== "chat") return;
+      typed = "";
+      trackCta("typed_chat", "keyboard");
+      window.location.href = chatMark.href;
+    });
+  }
+
   // "measuring" ticker in the footer status: seconds across the whole visit.
   // Start time is persisted so a full-page navigation does not reset it. A
   // ticking number is not vestibular motion, so it runs regardless of the
