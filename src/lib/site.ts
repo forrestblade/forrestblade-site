@@ -7,7 +7,7 @@ export const SITE = {
   name: "Forrest Blade",
   domain: "forrestblade.com",
   origin: "https://forrestblade.com",
-  role: "Websites that work, and prove it",
+  role: "Data lists, websites, and tracking and ads",
   email: "mail@forrestblade.com",
   // Phone. E.164 for tel: links and structured data; display for humans.
   phone: "(972) 815-7910",
@@ -57,11 +57,74 @@ export const SERVICE_AREA_PAGES = [
   { href: "/web-design-dfw", label: "Web design across DFW" },
 ] as const;
 
+// Forrest's other sites, each on its own subdomain.
+export const LISTS_HREF = "https://lists.forrestblade.com";
+export const BLOG_HREF = "https://blog.forrestblade.com";
+// Chat is an easter egg: typing "chat" on any page or the small mark in the
+// footer opens it. It is deliberately not in the nav.
+export const CHAT_HREF = "https://chat.forrestblade.com";
+
+// Top nav. The first three are the things Forrest sells, in the same order
+// as the doors on the home page. Absolute hrefs are his other subdomains.
 export const NAV = [
-  { href: "/services", label: "Services" },
+  { href: LISTS_HREF, label: "Data lists" },
+  { href: "/websites", label: "Websites" },
+  { href: "/marketing", label: "Tracking & ads" },
   { href: "/proof", label: "Proof" },
   { href: "/about", label: "About" },
-  { href: "/how-this-site-is-measured", label: "How it's measured" },
+  { href: BLOG_HREF, label: "Blog" },
+] as const;
+
+// The three offer doors on the home page. ctaId is printed on each door and
+// is the cta_click id that fires when the door is used.
+export const OFFERS = [
+  {
+    ctaId: "door_lists",
+    name: "Data lists",
+    href: LISTS_HREF,
+    who: "For roofers, solar service companies, restoration crews and anyone who sells to new businesses.",
+    what: "You get a spreadsheet of the homes or businesses that fit what you sell, like solar homes whose installer closed, homes that took big hail, or businesses that opened in the last 30 days. Most lists can be cut down to just the zip codes you work in.",
+    linkLabel: "See the lists and prices",
+    serviceType: "Data lists of homes and businesses",
+  },
+  {
+    ctaId: "door_websites",
+    name: "Websites",
+    href: "/websites",
+    who: "For local shops and small teams that need a site that brings in customers.",
+    what: "I design it, build it and set up the measurement, so you can see whether the site is working. We agree on the price before I start, most sites ship in as fast as two weeks, and everything is in your name at the end.",
+    linkLabel: "See how a build works",
+    serviceType: "Web design and development",
+  },
+  {
+    ctaId: "door_marketing",
+    name: "Tracking and ads",
+    href: "/marketing",
+    who: "For businesses that already have a site and spend money on marketing.",
+    what: "I set up the tracking so a form or a phone call shows up in your numbers as what it is. Then I run your Google and Meta ads on top of it and send a short report each month that says what the spend brought back.",
+    linkLabel: "See tracking and ads",
+    serviceType: "Conversion tracking and ad campaign management",
+  },
+] as const;
+
+// Open source projects linked from the home page.
+export const OPEN_SOURCE = [
+  {
+    name: "valence",
+    repo: "valencets/valence",
+    href: "https://github.com/valencets/valence",
+    body: "A schema-driven web framework in TypeScript. You describe the app in one config file and the rest of the stack is derived from it, including the database tables, the admin panel and the API. I built it to teach myself how the pieces fit together.",
+    post: `${BLOG_HREF}/valence`,
+    docs: "",
+  },
+  {
+    name: "resultkit",
+    repo: "valencets/resultkit",
+    href: "https://github.com/valencets/resultkit",
+    body: "A small, opinionated Result monad for TypeScript. It treats errors as values with Ok, Err, map, andThen and match, so a function says in its type that it can fail.",
+    post: `${BLOG_HREF}/resultkit`,
+    docs: "https://valencets.github.io/resultkit/",
+  },
 ] as const;
 
 // Primary CTA text, used everywhere. Kept plain so it reads the same to a

@@ -1,0 +1,347 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/Section.astro";
+import Eyebrow from "../components/Eyebrow.astro";
+import CtaButton from "../components/CtaButton.astro";
+import Reveal from "../components/Reveal.astro";
+import {
+  SITE,
+  SCAN_LABEL,
+  SCAN_HREF,
+  BLOG_HREF,
+  OFFERS,
+  OPEN_SOURCE,
+} from "../lib/site";
+
+const title = "Forrest Blade · Data Lists, Websites, Tracking & Ads · McKinney, TX";
+const description =
+  "I'm Forrest Blade in McKinney, TX. I sell data lists of homes and businesses, build websites, and set up tracking and run ads for small businesses.";
+
+// The home page is Forrest's profile: the Person node in the site-wide
+// graph is the main entity, and the offers hang off that person.
+const profileJsonLd = {
+  "@type": "ProfilePage",
+  "@id": `${SITE.origin}/#profile`,
+  url: SITE.origin,
+  name: "Forrest Blade",
+  description,
+  isPartOf: { "@id": `${SITE.origin}/#website` },
+  about: { "@id": `${SITE.origin}/#person` },
+  mainEntity: { "@id": `${SITE.origin}/#person` },
+};
+
+const isExternal = (href: string) => href.startsWith("http");
+const host = (href: string) => href.replace(/^https?:\/\//, "");
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage="/og/home.png"
+  jsonLd={profileJsonLd}
+>
+  <!-- ============================================================ HERO -->
+  <section id="hero" class="relative isolate overflow-hidden">
+    <!-- Meta strip: desktop only. On phones it read like a form header. -->
+    <div class="mx-auto hidden w-full max-w-[var(--shell)] px-5 sm:block md:px-8">
+      <Reveal class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4 pt-8">
+        <p class="meta-line">33.1976°N / 96.6153°W · McKinney, TX</p>
+        <p class="meta-line">
+          local_time: <b><span id="hero-clock">--:--:--</span> CT</b>
+        </p>
+        <p class="meta-line">status: <b>measuring</b></p>
+      </Reveal>
+    </div>
+
+    <div class="mx-auto w-full max-w-[var(--shell)] px-5 pb-10 pt-10 md:px-8 md:pb-14 md:pt-14">
+      <Reveal>
+        <Eyebrow event="section_view" value="forrest_blade" />
+        <h1 class="display-giant mt-6 text-[clamp(2.7rem,11.5vw,11rem)]">
+          <span class="mask-line"
+            ><span class="chars" data-titlefx="drop">I'm Forrest</span></span
+          >
+          <span class="mask-line"
+            ><span class="chars text-accent" data-titlefx="drop">Blade.</span
+            ></span
+          >
+        </h1>
+      </Reveal>
+
+      <div class="mt-10 grid gap-8 md:mt-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
+        <Reveal delay={100}>
+          <p class="display max-w-4xl text-[clamp(1.55rem,3.1vw,2.8rem)] leading-[1.08]">
+            I sell data lists, build websites, and set up tracking and run ads
+            for small businesses.
+          </p>
+          <p class="mt-6 max-w-2xl text-lg text-muted">
+            I work for myself in McKinney, Texas, so the person you talk to is
+            the person doing the work. If you aren't sure what you need yet,
+            the free scan is the easy way in.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-5">
+            <CtaButton
+              ctaId="hero_scan"
+              ctaLocation="hero"
+              href={SCAN_HREF}
+              label={SCAN_LABEL}
+            />
+            <CtaButton
+              ctaId="hero_audit"
+              ctaLocation="hero"
+              variant="secondary"
+            />
+          </div>
+        </Reveal>
+
+        <Reveal
+          as="figure"
+          delay={180}
+          class="order-first flex items-center gap-5 lg:order-none lg:block"
+        >
+          <img
+            src="/images/forrest.webp"
+            alt="Forrest Blade"
+            width="224"
+            height="224"
+            loading="eager"
+            decoding="async"
+            class="h-24 w-24 shrink-0 border-2 border-line object-cover sm:h-32 sm:w-32 lg:h-56 lg:w-56"
+          />
+          <figcaption class="font-mono text-xs lg:mt-4">
+            <p class="font-semibold uppercase tracking-[0.08em]">{SITE.name}</p>
+            <p class="mt-1 text-muted">{SITE.city}</p>
+            <p class="mt-1">
+              <a
+                class="text-ink/80 transition-colors hover:text-signal"
+                href={`tel:${SITE.phoneE164}`}>{SITE.phone}</a
+              >
+            </p>
+          </figcaption>
+        </Reveal>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================= THE THREE DOORS -->
+  <!-- Each door prints the cta_click id it fires. No heading over the set:
+       the hero sentence above already says what the three are. -->
+  <Section id="offers" class="pb-12 pt-0 md:pb-20 md:pt-0">
+    <ul class="grid gap-px border-2 border-line bg-line lg:grid-cols-3">
+      {
+        OFFERS.map((o, i) => (
+          <Reveal
+            as="li"
+            fx="rise"
+            delay={i * 90}
+            class="door relative flex flex-col bg-paper p-7 transition-colors duration-300 hover:bg-ink/[0.06] md:p-9"
+          >
+            <p
+              class="font-mono text-[0.68rem] font-medium uppercase tracking-[0.08em] text-muted"
+              data-section-view={i === 0 ? "offer_doors" : undefined}
+            >
+              cta_click: <b class="font-semibold text-accent">{o.ctaId}</b>
+            </p>
+            <h2 class="display mt-6 text-[clamp(2.1rem,3.6vw,3.2rem)]">
+              <a
+                href={o.href}
+                class="door-link"
+                data-cta-id={o.ctaId}
+                data-cta-location="home_doors"
+              >
+                {o.name}
+              </a>
+            </h2>
+            <p class="mt-6 font-semibold">{o.who}</p>
+            <p class="mt-3 text-muted">{o.what}</p>
+            <p class="mt-auto flex items-baseline justify-between gap-4 pt-10 font-mono text-xs font-medium uppercase tracking-[0.08em]">
+              <span>
+                {o.linkLabel}
+                {isExternal(o.href) && (
+                  <span class="mt-1 block normal-case tracking-normal text-muted">
+                    {host(o.href)}
+                  </span>
+                )}
+              </span>
+              <span class="door-arrow text-2xl text-accent" aria-hidden="true">
+                →
+              </span>
+            </p>
+          </Reveal>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <!-- ======================================================= FREE SCAN -->
+  <div class="theme-signal" id="scan">
+    <Section class="py-16 md:py-24">
+      <div class="grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end lg:gap-16">
+        <Reveal>
+          <Eyebrow event="section_view" value="free_scan" />
+          <h2 class="display mt-6 text-[length:var(--text-section)]" data-repel>
+            The free scan is the easy way in.
+          </h2>
+        </Reveal>
+        <Reveal delay={100}>
+          <p class="max-w-xl text-muted lg:text-lg">
+            Give it any website address and it loads the site in a real
+            browser, then shows you which ad and analytics tags fire and what
+            loads before a visitor gives consent. It takes a few seconds, it
+            doesn't ask for an email, and it works on your competitors' sites
+            too.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-5">
+            <CtaButton
+              ctaId="home_scan"
+              ctaLocation="home_scan"
+              href={SCAN_HREF}
+              label={SCAN_LABEL}
+            />
+            <p class="max-w-xs text-sm text-muted">
+              If you'd rather have me look at it,
+              <a
+                class="link-underline text-ink"
+                href="/audit"
+                data-cta-id="home_scan_audit"
+                data-cta-location="home_scan">the audit is free too</a
+              > and I reply within one business day.
+            </p>
+          </div>
+        </Reveal>
+      </div>
+    </Section>
+  </div>
+
+  <!-- ============================================================ ABOUT -->
+  <div class="theme-paper">
+    <Section id="about" class="py-16 md:py-24">
+      <div class="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
+        <Reveal>
+          <Eyebrow event="section_view" value="who_i_am" />
+          <h2 class="display mt-6 text-[length:var(--text-section)]" data-repel>
+            I spent {SITE.years} years measuring websites for big companies
+            before I went out on my own.
+          </h2>
+        </Reveal>
+        <Reveal delay={100} class="lg:pt-12">
+          <p class="max-w-xl text-muted lg:text-lg">
+            That work was for large hospitality and manufacturing companies,
+            where a small mistake shows up in a boardroom report. Now I do the
+            same kind of work for small businesses, and I build lists for
+            companies that need to know who to call next.
+          </p>
+          <p class="mt-5 max-w-xl text-muted lg:text-lg">
+            I write about what I'm working on at
+            <a class="link-underline text-ink" href={BLOG_HREF}>the blog</a>,
+            and some of the code I write is open source.
+          </p>
+          <div class="mt-9">
+            <a
+              href="/about"
+              class="btn btn-secondary"
+              data-cta-id="about_read"
+              data-cta-location="home_about"
+            >
+              <span class="btn-dot" aria-hidden="true"></span>
+              <span class="btn-text" data-text="More about me"
+                ><span>More about me</span></span
+              >
+            </a>
+          </div>
+        </Reveal>
+      </div>
+    </Section>
+  </div>
+
+  <!-- ====================================================== OPEN SOURCE -->
+  <Section id="open-source" class="py-16 md:py-24">
+    <Reveal class="max-w-3xl">
+      <Eyebrow event="section_view" value="open_source" />
+      <h2 class="display mt-6 text-[length:var(--text-section)]" data-repel>
+        Some of the code I write is open source.
+      </h2>
+    </Reveal>
+
+    <div class="mt-10 grid gap-px border border-line bg-line md:grid-cols-2">
+      {
+        OPEN_SOURCE.map((p, i) => (
+          <Reveal fx="tip" delay={i * 90} class="flex flex-col bg-paper p-7 md:p-9">
+            <p class="font-mono text-xs text-accent">github.com/{p.repo}</p>
+            <h3 class="mt-4 text-2xl font-semibold md:text-3xl">{p.name}</h3>
+            <p class="mt-3 max-w-xl text-muted">{p.body}</p>
+            <p class="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-8 font-mono text-xs font-medium uppercase tracking-[0.08em]">
+              <a class="link-underline" href={p.href}>Code on GitHub</a>
+              {p.docs && (
+                <a class="link-underline" href={p.docs}>
+                  Docs
+                </a>
+              )}
+              <a class="link-underline" href={p.post}>Blog post</a>
+            </p>
+          </Reveal>
+        ))
+      }
+    </div>
+
+    <Reveal delay={120} class="mt-8">
+      <p class="max-w-2xl text-muted">
+        The rest is on
+        <a class="link-underline text-ink" href="https://github.com/forrestblade"
+          >my GitHub</a
+        >, including the source for the Enshrouded server config editor on the
+        <a class="link-underline text-ink" href="/proof">proof page</a>.
+      </p>
+    </Reveal>
+  </Section>
+</BaseLayout>
+
+<style>
+  /* The door's link is the heading. Its hit area is stretched over the
+     whole card, so the card is one big target with a short link name. */
+  .door-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .door-link:focus-visible {
+    outline: none;
+  }
+  .door:has(.door-link:focus-visible) {
+    outline: 3px solid var(--color-accent);
+    outline-offset: -3px;
+  }
+  .door-arrow {
+    transition: transform 0.25s var(--ease-snap);
+  }
+  .door:hover .door-arrow {
+    transform: translateX(0.4rem);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .door-arrow {
+      transition: none;
+    }
+    .door:hover .door-arrow {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  // Hero clock: McKinney local time, ticking once a second. A changing
+  // number is not vestibular motion, so it runs under reduced motion too.
+  const clock = document.getElementById("hero-clock");
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Chicago",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    });
+    const tickClock = () => {
+      clock.textContent = fmt.format(new Date());
+    };
+    tickClock();
+    setInterval(tickClock, 1000);
+  }
+</script>
