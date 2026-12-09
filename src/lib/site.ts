@@ -83,7 +83,7 @@ export const OFFERS = [
     name: "Data lists",
     href: LISTS_HREF,
     who: "For roofers, solar service companies, restoration crews and anyone who sells to new businesses.",
-    what: "You get a spreadsheet of the homes or businesses that fit what you sell, like solar homes whose installer closed, homes that took big hail, or businesses that opened in the last 30 days. Most lists can be cut down to just the zip codes you work in.",
+    what: "You get a spreadsheet of the homes or businesses that fit what you sell, like solar homes whose installer closed, solar homes that took big hail, or businesses that opened in the last 30 days. Most lists can be cut down to just the zip codes you work in.",
     linkLabel: "See the lists and prices",
     serviceType: "Data lists of homes and businesses",
   },
