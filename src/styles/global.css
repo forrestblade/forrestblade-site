@@ -730,62 +730,6 @@ p {
   font-size: clamp(1.4rem, 3vw, 3rem);
 }
 
-/* Live telemetry dock: a small fixed console chip, site-wide. Drops in. */
-.dock {
-  position: fixed;
-  left: 0.9rem;
-  bottom: 0.9rem;
-  z-index: 45;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  max-width: min(92vw, 30rem);
-  border: 2px solid var(--color-ink);
-  background: var(--color-paper);
-  box-shadow: 0.25rem 0.25rem 0 var(--color-ink);
-  padding: 0.45rem 0.7rem;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  letter-spacing: 0.04em;
-  color: var(--color-muted);
-  text-decoration: none;
-  opacity: 0;
-  transform: translateY(-14px);
-  transition:
-    opacity 0.3s linear,
-    transform 0.7s var(--ease-bounce);
-  pointer-events: none;
-}
-.dock.on {
-  opacity: 1;
-  transform: none;
-  pointer-events: auto;
-}
-.dock:hover {
-  background: var(--color-ink);
-  color: var(--color-paper);
-}
-.dock .dock-pulse {
-  width: 0.45rem;
-  height: 0.45rem;
-  flex-shrink: 0;
-  background: var(--color-accent);
-}
-.dock .dock-event {
-  color: var(--color-accent);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.dock:hover .dock-event {
-  color: #34d399; /* inverted dock: light-scope green fails contrast */
-}
-@media (max-width: 40rem) {
-  .dock {
-    display: none;
-  }
-}
-
 /* Art-directed image frames: hard ink border, in-frame parallax drift. */
 .art-frame {
   position: relative;

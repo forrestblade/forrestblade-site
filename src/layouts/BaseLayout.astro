@@ -523,58 +523,6 @@ const extraJsonLd = jsonLd
     <Footer cta={footerCta} />
     <ConsentBanner />
 
-    <!-- Live telemetry dock: the visitor's last dataLayer event, printed
-         site-wide. Links to the public tracking plan. -->
-    <!-- Accessible name starts with the visible (dynamic) event text so
-         WCAG 2.5.3 label-in-name holds; the sr-only suffix explains it. -->
-    <a id="telemetry-dock" class="dock" href="/how-this-site-is-measured">
-      <span class="dock-pulse" aria-hidden="true"></span>
-      <span class="dock-event" id="dock-event">listening…</span>
-      <span class="sr-only">: live event log. Read how this site is measured</span>
-    </a>
-    <script is:inline>
-      (function () {
-        var dock = document.getElementById("telemetry-dock");
-        var out = document.getElementById("dock-event");
-        if (!dock || !out) return;
-        var shown = false;
-        function show() {
-          if (!shown) {
-            shown = true;
-            dock.classList.add("on");
-          }
-        }
-        function label(item) {
-          if (!item || !item.event) return "";
-          var detail =
-            item.section_id || item.cta_id || item.form_id ||
-            (item.percent ? item.percent + "%" : "") ||
-            item.consent_state || "";
-          return item.event + (detail ? " · " + detail : "");
-        }
-        // Replay the last mirrored event from this session, then live-update.
-        try {
-          var prev = (window.__fbEvents || [])[
-            (window.__fbEvents || []).length - 1
-          ];
-          if (prev) {
-            out.textContent = label(prev);
-            show();
-          }
-        } catch (e) {}
-        window.addEventListener("fb:event", function (e) {
-          var text = label(e.detail);
-          if (text) {
-            out.textContent = text;
-            show();
-          }
-        });
-        // Even with no events yet (consent pending, no scroll), surface the
-        // dock after a beat so the chrome reads as alive.
-        setTimeout(show, 2500);
-      })();
-    </script>
-
     <!-- Scroll reveal: a real gravity integrator, not an easing curve.
          Every [data-reveal] element is a body with its own drop height,
          gravity, restitution and angular momentum. It falls, bounces on
