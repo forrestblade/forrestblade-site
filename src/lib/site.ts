@@ -75,8 +75,8 @@ export const NAV = [
   { href: BLOG_HREF, label: "Blog" },
 ] as const;
 
-// The three offer doors on the home page. ctaId is printed on each door and
-// is the cta_click id that fires when the door is used.
+// The three offer doors on the home page. ctaId is the cta_click id that
+// fires when a door is used.
 export const OFFERS = [
   {
     ctaId: "door_lists",
