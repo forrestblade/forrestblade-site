@@ -67,9 +67,10 @@ export function readAttribution(): Record<string, string> | null {
 }
 
 /**
- * section_view: fires once per labelled section per page load, when the
- * section's eyebrow scrolls into view. The eyebrows render the event name on
- * screen, so this keeps the motif honest: what you see is what fires.
+ * section_view: fires once per section per page load, when the element that
+ * carries data-section-view (the section's heading) scrolls into view. Keep
+ * the attribute on a compact element: at threshold 0.5 an element taller
+ * than the viewport would never fire.
  */
 function initSectionViews(): void {
   const els = document.querySelectorAll<HTMLElement>("[data-section-view]");

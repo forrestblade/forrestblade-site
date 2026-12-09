@@ -285,31 +285,8 @@ p {
   top: 0.5rem;
 }
 
-/* ---------------------------------------------------------- telemetry --- */
-/* Mono metadata labels styled as dataLayer telemetry. Square marker. */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-muted);
-}
-.eyebrow::before {
-  content: "";
-  width: 0.5rem;
-  height: 0.5rem;
-  background: var(--color-accent);
-}
-.eyebrow b {
-  color: var(--color-accent);
-  font-weight: 600;
-}
-
-/* Corner-of-the-frame metadata (coordinates, clock, status). */
+/* ----------------------------------------------------------- captions --- */
+/* Small mono caption: the coordinates in the menu and the map label. */
 .meta-line {
   font-family: var(--font-mono);
   font-size: 0.7rem;
