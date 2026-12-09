@@ -959,6 +959,9 @@ const extraJsonLd = jsonLd
               }
               var reqs = res.length + 1;
               var t = nav ? nav.domContentLoadedEventEnd : 0;
+              /* No timing from the browser means there is nothing true to
+                 print, so the slot stays hidden. */
+              if (!(t > 0)) return;
               var size =
                 bytes > 1048576
                   ? (bytes / 1048576).toFixed(1) + " MB"
@@ -975,8 +978,7 @@ const extraJsonLd = jsonLd
                   "."
                 : "Your browser loaded this page with " +
                   count +
-                  " and " +
-                  size +
+                  (bytes > 0 ? " and " + size : "") +
                   ", and it was ready in " +
                   secs +
                   ".";
