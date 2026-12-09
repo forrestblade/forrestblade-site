@@ -161,7 +161,7 @@ const entries: Entry[] = [
         entries.map((e, i) => (
           <li class="border-b border-line">
             <details class="group" name="work-ledger" open={e.open}>
-              <!-- Scannable row: name, one-liner, stack, status. -->
+              <!-- Scannable row: name, one-liner, stack. -->
               <summary
                 class="ledger-row block cursor-pointer list-none px-2 py-8 md:px-4 md:py-10"
                 data-section-view={`entry_${e.id}`}
@@ -177,7 +177,6 @@ const entries: Entry[] = [
                       </p>
                     </div>
                     <div class="flex flex-wrap items-baseline gap-x-6 gap-y-1 font-mono text-xs md:flex-col md:items-end md:gap-1">
-                      <span class="row-status text-signal">Live</span>
                       <span class="ledger-body text-muted">{e.stack}</span>
                     </div>
                     <span
@@ -313,10 +312,6 @@ const entries: Entry[] = [
   /* Project ledger: native <details> rows, marker hidden (the "+" is ours). */
   summary::-webkit-details-marker {
     display: none;
-  }
-  /* Status chips stay legible when the row inverts on hover. */
-  .ledger-row:hover .row-status {
-    color: #34d399;
   }
   /* The opened record drops in — same gravity as everything else. */
   details[open] .entry-body {
