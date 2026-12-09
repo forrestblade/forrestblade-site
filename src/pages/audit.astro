@@ -95,15 +95,6 @@ const steps = [
 
       <!-- Form card -->
       <Reveal delay={120} fx="rise" class="theme-paper border border-line">
-        <div class="flex items-center justify-between border-b border-line px-6 py-4 md:px-9">
-          <p class="font-mono text-xs text-accent">Audit request</p>
-          <p
-            class="font-mono text-[0.65rem] uppercase tracking-[0.08em] text-muted"
-            id="form-progress"
-          >
-            ~1 minute
-          </p>
-        </div>
         <form
           id="audit-form"
           method="POST"
@@ -296,23 +287,6 @@ const steps = [
       },
       { once: false },
     );
-
-    // Live form progress in the card header: required fields completed,
-    // counted locally as they are filled. Switches on at first interaction.
-    const progress = document.getElementById("form-progress");
-    if (form && progress) {
-      const required = Array.from(
-        form.querySelectorAll<HTMLInputElement>("input[required]"),
-      );
-      const update = () => {
-        const done = required.filter((f) => f.value.trim() && f.checkValidity())
-          .length;
-        progress.textContent = `${done} of ${required.length} filled in`;
-        progress.classList.toggle("text-accent", done === required.length);
-      };
-      form.addEventListener("input", update, { passive: true });
-      form.addEventListener("focusin", update, { once: true });
-    }
 
     // Client-side guard only. The server is the source of truth and revalidates.
     form?.addEventListener("submit", (e) => {
