@@ -87,13 +87,10 @@ const steps = [
         </p>
         <ol class="mt-10 border-t border-line">
           {
-            steps.map((s, i) => (
-              <li class="grid grid-cols-[3.5rem_minmax(0,1fr)] items-baseline gap-4 border-b border-line py-5">
-                <span class="index-num text-2xl">0{i + 1}</span>
-                <div>
-                  <h2 class="text-base font-semibold">{s.h}</h2>
-                  <p class="mt-1 text-sm text-muted">{s.b}</p>
-                </div>
+            steps.map((s) => (
+              <li class="border-b border-line py-5">
+                <h2 class="text-base font-semibold">{s.h}</h2>
+                <p class="mt-1 text-sm text-muted">{s.b}</p>
               </li>
             ))
           }
