@@ -940,8 +940,10 @@ const extraJsonLd = jsonLd
               var nav = performance.getEntriesByType("navigation")[0];
               var res = performance.getEntriesByType("resource");
               var bytes = (nav && nav.transferSize) || 0;
+              var body = (nav && nav.encodedBodySize) || 0;
               for (var i = 0; i < res.length; i++) {
                 bytes += res[i].transferSize || 0;
+                body += res[i].encodedBodySize || 0;
               }
               var reqs = res.length + 1;
               var t = nav ? nav.domContentLoadedEventEnd : 0;
@@ -950,15 +952,23 @@ const extraJsonLd = jsonLd
                   ? (bytes / 1048576).toFixed(1) + " MB"
                   : Math.max(1, Math.round(bytes / 1024)) + " kB";
               var secs = (t / 1000).toFixed(2);
-              slots.forEach(function (el) {
-                el.textContent =
-                  "This page was ready in " +
+              /* On a repeat visit most files come from the browser's own
+                 copy and little or nothing crosses the network, so the
+                 size would read as almost zero. Say that instead. */
+              var cached = body > 0 && bytes < body / 2;
+              var line = cached
+                ? "This page was ready in " +
+                  secs +
+                  "s because your browser already had most of it saved."
+                : "This page was ready in " +
                   secs +
                   "s using " +
                   reqs +
                   " requests and " +
                   kb +
                   ", measured in your browser.";
+              slots.forEach(function (el) {
+                el.textContent = line;
                 el.hidden = false;
               });
             } catch (err) {
