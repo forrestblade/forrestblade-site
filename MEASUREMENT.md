@@ -64,7 +64,7 @@ There are no analytics snippets hardcoded in the site. GTM is the only pipe.
 | ---------------- | ------------------------------------ | ------------------------ | --------------- |
 | `consent_update` | Banner accept or decline             | `consent_state`          | `consent_update`|
 | `cta_click`      | Any primary or secondary CTA         | `cta_id`, `cta_location` | `cta_click`     |
-| `section_view`   | Labelled section scrolls into view   | `section_id`             | `section_view`  |
+| `section_view`   | Section heading scrolls into view    | `section_id`             | `section_view`  |
 | `scroll_depth`   | 50 and 90 percent of page height     | `percent`, `page_path`   | `scroll`        |
 | `form_start`     | First interaction with audit form    | `form_id`                | `form_start`    |
 | `form_submit`    | /thanks page load after submit       | `form_id`                | `generate_lead` |
@@ -81,7 +81,7 @@ is not a success until the server confirms it.
 | `consent_state`| string | `granted` / `denied`            | The visitor's choice               |
 | `cta_id`       | string | `hero_audit`                    | Stable id per CTA                  |
 | `cta_location` | string | `hero`                          | Where the CTA lives                |
-| `section_id`   | string | `the_offer`                     | Which labelled section was seen (fires once each per page load) |
+| `section_id`   | string | `the_offer`                     | Which section was seen (fires once each per page load) |
 | `percent`      | number | `50` / `90`                     | Scroll threshold reached           |
 | `page_path`    | string | `/services`                     | Path at time of scroll             |
 | `form_id`      | string | `audit`                         | Which form                         |
@@ -136,7 +136,7 @@ client's ownership from day one. There is no lock-in and no proprietary layer.
 2. Accept the banner. Confirm GTM loads, `consent_update` fires, and GA4
    begins. Confirm `analytics_storage` is granted while all `ad_*` signals
    remain denied.
-3. Walk the funnel: click a CTA, scroll a labelled section into view
+3. Walk the funnel: click a CTA, scroll a section heading into view
    (`section_view`), scroll to 50 and 90 percent, start and submit the form.
    Confirm each event and its params in GTM Preview and in GA4 DebugView.
 4. Confirm `generate_lead` fires once on `/thanks` after a real submission,
