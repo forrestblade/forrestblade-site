@@ -46,22 +46,27 @@ const pages = [
   {
     slug: "default",
     eyebrow: "section_view: forrest_blade",
-    title: "A website that works, and proves it.",
+    title: "I sell data lists, build websites, and run tracking and ads.",
   },
   {
     slug: "home",
+    eyebrow: "section_view: forrest_blade",
+    title: "I sell data lists, build websites, and run tracking and ads.",
+  },
+  {
+    slug: "websites",
     eyebrow: "section_view: the_offer",
     title: "A website that works, and proves it.",
   },
   {
     slug: "services",
     eyebrow: "section_view: services",
-    title: "Five pages. Two weeks. Working from day one.",
+    title: "Everything that comes with a website build.",
   },
   {
     slug: "proof",
     eyebrow: "section_view: proof",
-    title: "Case study 001: the site you're on.",
+    title: "The work, with numbers you can check.",
   },
   {
     slug: "about",
