@@ -111,7 +111,7 @@ export const OPEN_SOURCE = [
   {
     name: "valence",
     href: "https://github.com/valencets/valence",
-    body: "Valence is a web framework for TypeScript. You describe the app in one config file and it builds the rest from that file, including the database tables, the admin panel and the API. I built it to teach myself how the pieces fit together.",
+    body: "Valence is a web framework for TypeScript. You describe the app in one config file and Valence builds the rest from that file, including the database tables, the admin panel and the API. I built it to teach myself how the pieces fit together.",
     post: `${BLOG_HREF}/valence`,
     docs: "",
   },
