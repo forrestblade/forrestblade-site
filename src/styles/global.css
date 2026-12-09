@@ -874,21 +874,6 @@ p {
   transition-delay: calc(var(--i) * 90ms);
 }
 
-/* --------------------------------------------------------- soft blink --- */
-/* "collecting" statuses breathe instead of sitting dead on the page. */
-@keyframes blinkSoft {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.35;
-  }
-}
-.blink-soft {
-  animation: blinkSoft 1.8s ease-in-out infinite;
-}
-
 /* Reduced motion is a user request, not a suggestion: everything stops. */
 @media (prefers-reduced-motion: reduce) {
   html {

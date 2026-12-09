@@ -258,12 +258,7 @@ const entries: Entry[] = [
                     >
                       {e.pending.map(([k, note]) => (
                         <li class="border-b border-line pb-4">
-                          <div class="flex items-baseline justify-between gap-4">
-                            <span class="text-ink/80">{k}</span>
-                            <span class="blink-soft shrink-0 text-[#8f6400]">
-                              collecting
-                            </span>
-                          </div>
+                          <p class="text-ink/80">{k}</p>
                           <p class="mt-1 font-sans text-sm text-muted">{note}</p>
                         </li>
                       ))}
