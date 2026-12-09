@@ -401,9 +401,9 @@ const extraJsonLd = jsonLd
         form_submit: 1,
         outbound_click: 1,
       };
-      // Mirror spec events into the hero console. Called once per event from the
-      // typed track() helper, so there is no double-firing from GTM re-wrapping
-      // dataLayer.push.
+      // Mirror spec events into the event panel on /marketing. Called once per
+      // event from the typed track() helper, so there is no double-firing from
+      // GTM re-wrapping dataLayer.push.
       window.__fbMirror = function (item) {
         if (!item || typeof item !== "object") return;
         var name = item.event;
