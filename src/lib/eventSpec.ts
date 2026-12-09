@@ -60,7 +60,7 @@ export const TOOLS_IN_GTM = [
 ];
 
 export const NOT_COLLECTED = [
-  "No data of any kind before you accept. Google's scripts are not even loaded until then; decline and they never load at all.",
+  "No data of any kind before you accept. Google's scripts are not even loaded until then, and if you decline they never load at all.",
   "No cross-site advertising cookies. This site runs no ad pixels, and accepting only ever grants analytics, never advertising signals.",
   "No form field contents in analytics. Your audit details, plus the page and source that brought you here, go only to HubSpot and my email.",
   "No session recordings or heatmaps until you accept. Clarity is gated on consent.",
