@@ -1,8 +1,8 @@
 /**
  * Build-time Open Graph image generation.
  * Renders one static 1200x630 PNG per page into public/og using satori + resvg.
- * On-brand: cool off-white paper, viridian accent, mono eyebrow, dark console
- * chip. No network, no runtime cost. Runs from the `prebuild` npm script.
+ * On-brand: cool off-white paper and viridian accent. No network, no runtime
+ * cost. Runs from the `prebuild` npm script.
  */
 import { readFileSync, mkdirSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -45,72 +45,58 @@ const SYMBOL_URI = `data:image/svg+xml;utf8,${encodeURIComponent(SYMBOL_SVG)}`;
 const pages = [
   {
     slug: "default",
-    eyebrow: "section_view: forrest_blade",
     title: "I sell data lists, build websites, and run tracking and ads.",
   },
   {
     slug: "home",
-    eyebrow: "section_view: forrest_blade",
     title: "I sell data lists, build websites, and run tracking and ads.",
   },
   {
     slug: "websites",
-    eyebrow: "section_view: the_offer",
     title: "A website that works, and proves it.",
   },
   {
     slug: "services",
-    eyebrow: "section_view: services",
     title: "Everything that comes with a website build.",
   },
   {
     slug: "proof",
-    eyebrow: "section_view: proof",
     title: "The work, with numbers you can check.",
   },
   {
     slug: "about",
-    eyebrow: "section_view: about",
     title: "A designer who can build, and handle the tech.",
   },
   {
     slug: "audit",
-    eyebrow: "section_view: audit",
     title: "Get a free 5-minute website check.",
   },
   {
     slug: "measured",
-    eyebrow: "section_view: how_this_site_is_measured",
     title: "Exactly what this site measures. Nothing hidden.",
   },
   {
     slug: "marketing",
-    eyebrow: "section_view: marketing",
     title: "Marketing you can check the math on.",
   },
   {
     slug: "web-design-mckinney",
-    eyebrow: "section_view: web_design_mckinney",
     title: "A web designer in McKinney who shows you the numbers.",
   },
   {
     slug: "web-design-frisco",
-    eyebrow: "section_view: web_design_frisco",
     title: "Web design in Frisco, with proof it's working.",
   },
   {
     slug: "web-design-plano",
-    eyebrow: "section_view: web_design_plano",
     title: "Web design in Plano that answers to the numbers.",
   },
   {
     slug: "web-design-allen",
-    eyebrow: "section_view: web_design_allen",
     title: "Web design for Allen's shops and service businesses.",
   },
   {
     slug: "web-design-dfw",
-    eyebrow: "section_view: web_design_dfw",
     title: "Web design across DFW, run from McKinney.",
   },
 ];
@@ -119,7 +105,7 @@ const mono = fonts.some((f) => f.name === "IBM Plex Mono")
   ? "IBM Plex Mono"
   : "Switzer";
 
-function template({ eyebrow, title }) {
+function template({ title }) {
   return {
     type: "div",
     props: {
@@ -162,35 +148,6 @@ function template({ eyebrow, title }) {
           props: {
             style: { display: "flex", flexDirection: "column", gap: "24px" },
             children: [
-              {
-                type: "div",
-                props: {
-                  style: {
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "12px",
-                    fontFamily: mono,
-                    fontSize: "22px",
-                    color: ACCENT,
-                  },
-                  children: [
-                    {
-                      type: "div",
-                      props: {
-                        style: {
-                          display: "flex",
-                          width: "12px",
-                          height: "12px",
-                          borderRadius: "999px",
-                          backgroundColor: SIGNAL,
-                        },
-                        children: "",
-                      },
-                    },
-                    { type: "div", props: { children: eyebrow } },
-                  ],
-                },
-              },
               {
                 type: "div",
                 props: {
