@@ -959,26 +959,27 @@ const extraJsonLd = jsonLd
               }
               var reqs = res.length + 1;
               var t = nav ? nav.domContentLoadedEventEnd : 0;
-              var kb =
+              var size =
                 bytes > 1048576
                   ? (bytes / 1048576).toFixed(1) + " MB"
-                  : Math.max(1, Math.round(bytes / 1024)) + " kB";
-              var secs = (t / 1000).toFixed(2);
+                  : Math.max(1, Math.round(bytes / 1024)) + " KB";
+              var secs = (t / 1000).toFixed(2) + " seconds";
+              var count = reqs + (reqs === 1 ? " request" : " requests");
               /* On a repeat visit most files come from the browser's own
                  copy and little or nothing crosses the network, so the
                  size would read as almost zero. Say that instead. */
               var cached = body > 0 && bytes < body / 2;
               var line = cached
-                ? "This page was ready in " +
+                ? "Your browser already had most of this page saved, so it was ready in " +
                   secs +
-                  "s because your browser already had most of it saved."
-                : "This page was ready in " +
+                  "."
+                : "Your browser loaded this page with " +
+                  count +
+                  " and " +
+                  size +
+                  ", and it was ready in " +
                   secs +
-                  "s using " +
-                  reqs +
-                  " requests and " +
-                  kb +
-                  ", measured in your browser.";
+                  ".";
               slots.forEach(function (el) {
                 el.textContent = line;
                 el.hidden = false;
