@@ -291,8 +291,17 @@ const entries: Entry[] = [
   </Section>
 
   <!-- ==================================================== PROJECT LEDGER -->
-  <Section class="py-4 md:py-8">
-    <ol class="border-t border-line">
+  <Section class="pb-16 pt-10 md:pb-24 md:pt-16">
+    <Reveal>
+      <h2
+        class="display max-w-4xl text-[length:var(--text-section)]"
+        data-repel
+        data-section-view="live_sites"
+      >
+        My own sites are live, so you can try each one yourself.
+      </h2>
+    </Reveal>
+    <ol class="mt-8 border-t border-line md:mt-12">
       {
         entries.map((e, i) => (
           <li class="border-b border-line">
@@ -305,9 +314,9 @@ const entries: Entry[] = [
                 <Reveal fx="slide-l" delay={i * 80}>
                   <div class="grid gap-3 md:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)_3rem] md:items-baseline md:gap-8">
                     <div>
-                      <h2 class="text-2xl font-semibold md:text-[2rem] md:leading-[1.05]">
+                      <h3 class="text-2xl font-semibold md:text-[2rem] md:leading-[1.05]">
                         {e.name}
-                      </h2>
+                      </h3>
                       <p class="ledger-body mt-2 max-w-xl text-sm text-muted">
                         {e.tagline}
                       </p>
