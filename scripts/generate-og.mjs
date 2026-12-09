@@ -69,7 +69,7 @@ const pages = [
   },
   {
     slug: "audit",
-    title: "Get a free 5-minute website check.",
+    title: "Start with a free website audit.",
   },
   {
     slug: "measured",
