@@ -111,7 +111,6 @@ export const OFFERS = [
 export const OPEN_SOURCE = [
   {
     name: "valence",
-    repo: "valencets/valence",
     href: "https://github.com/valencets/valence",
     body: "A schema-driven web framework in TypeScript. You describe the app in one config file and the rest of the stack is derived from it, including the database tables, the admin panel and the API. I built it to teach myself how the pieces fit together.",
     post: `${BLOG_HREF}/valence`,
@@ -119,7 +118,6 @@ export const OPEN_SOURCE = [
   },
   {
     name: "resultkit",
-    repo: "valencets/resultkit",
     href: "https://github.com/valencets/resultkit",
     body: "A small, opinionated Result monad for TypeScript. It treats errors as values with Ok, Err, map, andThen and match, so a function says in its type that it can fail.",
     post: `${BLOG_HREF}/resultkit`,
