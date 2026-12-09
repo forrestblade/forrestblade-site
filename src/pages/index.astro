@@ -30,6 +30,16 @@ const profileJsonLd = {
   mainEntity: { "@id": `${SITE.origin}/#person` },
 };
 
+// The open source projects, credited to the same Person node.
+const codeJsonLd = OPEN_SOURCE.map((p) => ({
+  "@type": "SoftwareSourceCode",
+  name: p.name,
+  description: p.body,
+  codeRepository: p.href,
+  programmingLanguage: "TypeScript",
+  author: { "@id": `${SITE.origin}/#person` },
+}));
+
 const isExternal = (href: string) => href.startsWith("http");
 const host = (href: string) => href.replace(/^https?:\/\//, "");
 ---
@@ -38,7 +48,7 @@ const host = (href: string) => href.replace(/^https?:\/\//, "");
   title={title}
   description={description}
   ogImage="/og/home.png"
-  jsonLd={profileJsonLd}
+  jsonLd={[profileJsonLd, ...codeJsonLd]}
 >
   <!-- ============================================================ HERO -->
   <section id="hero" class="relative isolate overflow-hidden">
