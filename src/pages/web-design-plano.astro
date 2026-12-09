@@ -1,7 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Section from "../components/Section.astro";
-import Eyebrow from "../components/Eyebrow.astro";
 import CtaButton from "../components/CtaButton.astro";
 import Faq from "../components/Faq.astro";
 import Reveal from "../components/Reveal.astro";
@@ -80,21 +79,15 @@ const serviceJsonLd = {
 >
   <!-- ============================================================ HERO -->
   <Section class="pt-8 md:pt-10">
-    <Reveal
-      class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line pb-4"
-    >
-      <p class="meta-line">page: <b data-scramble>/web-design-plano</b></p>
-      <p class="meta-line">based_in: <b data-scramble>mckinney_tx</b></p>
-      <p class="meta-line">reply: <b data-scramble>one business day</b></p>
-    </Reveal>
-
     <div
-      class="mt-10 grid gap-10 md:mt-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center"
+      class="mt-6 grid gap-10 md:mt-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center"
     >
       <div>
         <Reveal>
-          <Eyebrow event="section_view" value="web_design_plano" />
-          <h1 class="display-giant mt-6 text-[clamp(2.2rem,6.2vw,5.6rem)]">
+          <h1
+            class="display-giant text-[clamp(2.2rem,6.2vw,5.6rem)]"
+            data-section-view="web_design_plano"
+          >
             <span class="mask-line"
               ><span class="chars" data-titlefx="rise"
                 >Web design in Plano</span
@@ -129,8 +122,10 @@ const serviceJsonLd = {
   <div class="theme-paper">
     <Section width="narrow" class="py-12 md:py-16">
       <Reveal>
-        <Eyebrow event="section_view" value="plano_local" />
-        <h2 class="display mt-5 text-[length:var(--text-section)]">
+        <h2
+          class="display text-[length:var(--text-section)]"
+          data-section-view="plano_local"
+        >
           Corporate on one side, independent on the other.
         </h2>
       </Reveal>
@@ -159,8 +154,10 @@ const serviceJsonLd = {
   <!-- ========================================================= PACKAGE -->
   <Section class="py-10 md:py-16">
     <Reveal class="border-b border-line pb-6">
-      <Eyebrow event="section_view" value="plano_package" />
-      <h2 class="display mt-5 text-[length:var(--text-section)]">
+      <h2
+        class="display text-[length:var(--text-section)]"
+        data-section-view="plano_package"
+      >
         The build gets you a site, the measurement and a complete handoff.
       </h2>
     </Reveal>
@@ -210,8 +207,10 @@ const serviceJsonLd = {
     <Section class="py-12 md:py-20">
       <div class="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
         <Reveal class="lg:sticky lg:top-28 lg:self-start">
-          <Eyebrow event="section_view" value="plano_faq" />
-          <h2 class="display mt-5 text-[length:var(--text-section)]">
+          <h2
+            class="display text-[length:var(--text-section)]"
+            data-section-view="plano_faq"
+          >
             What Plano businesses ask.
           </h2>
         </Reveal>
@@ -225,8 +224,10 @@ const serviceJsonLd = {
   <!-- ============================================================== CTA -->
   <Section class="py-12 md:py-16">
     <Reveal fx="slide-l" class="theme-signal px-6 py-12 md:px-14 md:py-16">
-      <Eyebrow event="section_view" value="plano_cta" />
-      <h2 class="display mt-5 max-w-3xl text-[length:var(--text-section)]">
+      <h2
+        class="display max-w-3xl text-[length:var(--text-section)]"
+        data-section-view="plano_cta"
+      >
         Find out what your site did last month.
       </h2>
       <p class="mt-5 max-w-xl text-muted">
