@@ -40,7 +40,7 @@ a single page was built. The pages were then built to fire them honestly.
 - Every measurement tag in GTM additionally requires `analytics_storage`, as
   defense in depth on top of the deferred load.
 
-The home page prints this honestly in a live console panel: events read
+The marketing page prints this in a live console panel, where events read
 `queued: consent pending` before consent and `pushed` after.
 
 ---
