@@ -2,6 +2,7 @@
 import { SITE, NAV, CTA_HREF, cleanPath } from "../lib/site";
 const path = cleanPath(Astro.url.pathname);
 const isActive = (href: string) => path === href || path.startsWith(href + "/");
+const menu = [{ href: "/", label: "Home" }, ...NAV];
 
 // On the audit page the primary CTA would point at itself, so it becomes a
 // direct email instead. Same slot, different exit.
@@ -41,7 +42,7 @@ const onAudit = path === CTA_HREF;
     <!-- Desktop links: mono telemetry register. -->
     <ul class="hidden items-center gap-6 lg:flex" aria-label="Site sections">
       {
-        NAV.map((item, i) => (
+        NAV.map((item) => (
           <li>
             <a
               href={item.href}
@@ -51,14 +52,6 @@ const onAudit = path === CTA_HREF;
               ]}
               aria-current={isActive(item.href) ? "page" : undefined}
             >
-              <span
-                class:list={[
-                  "text-[0.62rem]",
-                  isActive(item.href) ? "text-signal" : "text-accent/60",
-                ]}
-              >
-                0{i + 1}
-              </span>
               {item.label}
               {isActive(item.href) && (
                 <span class="h-1 w-1 rounded-full bg-signal" aria-hidden="true" />
@@ -128,22 +121,24 @@ const onAudit = path === CTA_HREF;
   <div class="mx-auto flex w-full max-w-[var(--shell)] flex-1 flex-col px-5 pb-8 pt-24 md:px-8">
     <ul class="flex flex-1 flex-col justify-center gap-1 border-t border-line">
       {
-        [{ href: "/", label: "Home" }, ...NAV].map((item, i) => (
+        menu.map((item) => (
           <li class="border-b border-line">
             <a
               href={item.href}
               class:list={[
-                "group flex items-baseline justify-between gap-4 py-4",
+                "group flex items-baseline justify-between gap-4 py-3.5",
                 isActive(item.href) && item.href !== "/" ? "text-accent" : "",
               ]}
               aria-current={
                 isActive(item.href) && item.href !== "/" ? "page" : undefined
               }
             >
-              <span class="display text-[clamp(1.9rem,8vw,3.4rem)]">
+              <span class="display text-[clamp(1.7rem,7vw,3.2rem)]">
                 {item.label}
               </span>
-              <span class="font-mono text-xs text-accent/70">0{i}</span>
+              <span class="font-mono text-xs text-accent/70" aria-hidden="true">
+                →
+              </span>
             </a>
           </li>
         ))
