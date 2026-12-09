@@ -207,7 +207,11 @@ const steps = [
   </Section>
 
   <script>
-    import { trackFormStart, readAttribution } from "../lib/analytics";
+    import {
+      trackFormStart,
+      captureAttribution,
+      readAttribution,
+    } from "../lib/analytics";
     import { SITE } from "../lib/site";
     const form = document.getElementById("audit-form");
     const errEl = document.getElementById("form-error");
@@ -221,7 +225,10 @@ const steps = [
       /* storage blocked */
     }
 
-    // Fill the hidden first-touch attribution fields captured on landing.
+    // Fill the hidden first-touch attribution fields. This script runs before
+    // the layout's tracking script, so when a visit starts on this page the
+    // capture has to happen here first. It does nothing if it already ran.
+    captureAttribution();
     const attrib = readAttribution();
     if (attrib && form) {
       for (const [key, value] of Object.entries(attrib)) {
