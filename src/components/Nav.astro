@@ -72,10 +72,10 @@ const onAudit = path === CTA_HREF;
             data-cta-location="nav"
           >
             <span class="btn-dot" aria-hidden="true" />
-            <span class="btn-text sm:hidden" data-text="Email">
+            <span class="btn-text sm:!hidden" data-text="Email">
               <span>Email</span>
             </span>
-            <span class="btn-text hidden sm:inline-block" data-text={SITE.email}>
+            <span class="btn-text !hidden sm:!inline-block" data-text={SITE.email}>
               <span>{SITE.email}</span>
             </span>
           </a>
@@ -87,11 +87,11 @@ const onAudit = path === CTA_HREF;
             data-cta-location="nav"
           >
             <span class="btn-dot" aria-hidden="true" />
-            <span class="btn-text sm:hidden" data-text="Audit">
+            <span class="btn-text sm:!hidden" data-text="Audit">
               <span>Audit</span>
             </span>
             <span
-              class="btn-text hidden sm:inline-block"
+              class="btn-text !hidden sm:!inline-block"
               data-text="Start with an audit"
             >
               <span>Start with an audit</span>
