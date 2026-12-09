@@ -2,7 +2,7 @@
 // names and params stay consistent with the spec in MEASUREMENT.md.
 import type { FbEvent } from "./events";
 
-/** Push a spec event to the dataLayer, and mirror it into the hero console. */
+/** Push a spec event to the dataLayer, and mirror it into the event panel on /marketing. */
 export function track(payload: FbEvent): void {
   if (typeof window === "undefined") return;
   window.dataLayer = window.dataLayer || [];
