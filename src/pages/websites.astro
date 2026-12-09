@@ -10,10 +10,25 @@ import barbershop from "../assets/photos/barbershop.jpg";
 import workshop from "../assets/photos/workshop.jpg";
 import { SITE, CTA_LABEL, SCAN_LABEL, SCAN_HREF } from "../lib/site";
 
-const title =
-  "Web Design & Marketing Studio · McKinney & DFW | Forrest Blade";
+const title = "Web Design in McKinney & DFW | Forrest Blade";
 const description =
-  "Web design and marketing studio in McKinney, TX, serving Dallas, Fort Worth and the DFW metroplex. Websites designed, built, and measured end to end, so you can see them working.";
+  "Web design in McKinney, TX for businesses across Dallas, Fort Worth and the DFW metroplex. I design, build and measure each website end to end, so you can see it working.";
+
+// Structured data: the website build as one of the services Forrest offers.
+const serviceJsonLd = {
+  "@type": "Service",
+  "@id": `${SITE.origin}/websites#service`,
+  name: "Website design and build",
+  serviceType: "Web design",
+  description:
+    "A website designed, built, and measured end to end at a fixed price agreed before work begins.",
+  url: `${SITE.origin}/websites`,
+  provider: { "@id": `${SITE.origin}/#person` },
+  areaServed: [
+    { "@type": "AdministrativeArea", name: "Dallas-Fort Worth metroplex" },
+    { "@type": "City", name: "McKinney, TX" },
+  ],
+};
 
 const manifesto =
   "You paid for a website. Do you know what it did for you last week? Most owners don't, because most sites are built to be looked at, not to report back. I build sites that answer that question every day, in numbers.";
@@ -148,7 +163,12 @@ const included = [
 ];
 ---
 
-<BaseLayout title={title} description={description} ogImage="/og/home.png">
+<BaseLayout
+  title={title}
+  description={description}
+  ogImage="/og/websites.png"
+  jsonLd={serviceJsonLd}
+>
   <!-- ============================================================ HERO -->
   <!-- Full-bleed poster. Type is sized to the viewport, not the shell. -->
   <section
@@ -238,10 +258,13 @@ const included = [
               >
             </p>
             <div class="mt-8 flex flex-wrap items-center gap-5">
-              <CtaButton ctaId="hero_audit" ctaLocation="hero" />
               <CtaButton
-                ctaId="hero_scan"
-                ctaLocation="hero"
+                ctaId="websites_hero_audit"
+                ctaLocation="websites_hero"
+              />
+              <CtaButton
+                ctaId="websites_hero_scan"
+                ctaLocation="websites_hero"
                 href={SCAN_HREF}
                 label={SCAN_LABEL}
                 variant="secondary"
@@ -249,8 +272,8 @@ const included = [
               <a
                 href="/services"
                 class="link-underline font-mono text-xs font-medium uppercase tracking-[0.08em]"
-                data-cta-id="hero_services"
-                data-cta-location="hero"
+                data-cta-id="websites_hero_services"
+                data-cta-location="websites_hero"
               >
                 See what is included
               </a>
