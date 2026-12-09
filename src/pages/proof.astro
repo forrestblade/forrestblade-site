@@ -8,6 +8,31 @@ const description =
   "I show my work here with the spec, what shipped, and numbers you can check. Two sites are live now, forrestblade.com and enshroudedserverconfig.com.";
 
 /**
+ * Work history, most recent first. Employer names appear in text only,
+ * with no logos.
+ */
+const jobs = [
+  {
+    company: "Marriott International",
+    role: "Digital merchandising developer",
+    years: "2022 to 2026",
+    body: [
+      "I built and tested the credit card offers that Marriott Bonvoy members see when they sign in. Each offer goes to a chosen group of members for a set time. The program covers more than 30 brands and more than 10 languages.",
+      "I checked the audience, the traffic split, the success measure and the end date on every one before it went live, because a mistake there goes out to real members. The tools were Adobe Target and Adobe Experience Manager.",
+    ],
+  },
+  {
+    company: "John Deere",
+    role: "Web application developer",
+    years: "2018 to 2022",
+    body: [
+      "I rebuilt John Deere's dealer-facing web apps in React, including the dealer locator at dealerlocator.deere.com and the Sales Center app.",
+      "I also owned the analytics on them. I built the tracking in from the start, on a plan agreed with the people who read the reports, so years of report history carried over to the new apps. The tools were Adobe Analytics and Adobe Launch.",
+    ],
+  },
+];
+
+/**
  * The project ledger. Newest entry first.
  * Each entry is one record: a scannable row that expands into the full
  * file — spec, brief, what shipped, checkable numbers, and links.
@@ -152,6 +177,39 @@ const entries: Entry[] = [
         >
       </h1>
     </Reveal>
+  </Section>
+
+  <!-- ====================================================== WORK HISTORY -->
+  <Section class="pb-4 pt-10 md:pb-6 md:pt-16">
+    <Reveal>
+      <h2
+        class="display max-w-4xl text-[length:var(--text-section)]"
+        data-repel
+        data-section-view="work_history"
+      >
+        I spent eight years doing this work at Marriott and John Deere.
+      </h2>
+    </Reveal>
+    <ul class="mt-8 grid gap-px border border-line bg-line md:mt-12 md:grid-cols-2">
+      {
+        jobs.map((j, i) => (
+          <Reveal as="li" fx="rise" delay={i * 90} class="bg-paper p-6 md:p-8">
+            <h3 class="text-2xl font-semibold">{j.company}</h3>
+            <p class="mt-2 text-sm font-medium">
+              {j.role}, {j.years}
+            </p>
+            <div class="mt-5 grid max-w-xl gap-4 text-muted">
+              {j.body.map((p) => (
+                <p>{p}</p>
+              ))}
+            </div>
+          </Reveal>
+        ))
+      }
+    </ul>
+    <p class="mt-6 max-w-2xl text-muted">
+      I set up tracking for small businesses the same way now.
+    </p>
   </Section>
 
   <!-- ==================================================== PROJECT LEDGER -->
