@@ -45,11 +45,11 @@ const SYMBOL_URI = `data:image/svg+xml;utf8,${encodeURIComponent(SYMBOL_SVG)}`;
 const pages = [
   {
     slug: "default",
-    title: "I sell data lists, build websites, and run tracking and ads.",
+    title: "I sell data lists, build websites, and set up tracking and run ads.",
   },
   {
     slug: "home",
-    title: "I sell data lists, build websites, and run tracking and ads.",
+    title: "I sell data lists, build websites, and set up tracking and run ads.",
   },
   {
     slug: "websites",
