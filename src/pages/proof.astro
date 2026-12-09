@@ -338,6 +338,39 @@ const entries: Entry[] = [
 
               <!-- The full record. -->
               <div class="entry-body px-2 pb-12 md:pl-4 md:pr-12">
+                <div class="mb-10">
+                  <p class="text-sm font-semibold">
+                    You can check it yourself.
+                  </p>
+                  <ul class="mt-4 grid max-w-2xl gap-2.5">
+                    {e.links.map((item) => (
+                      <li class="flex items-start gap-3 text-sm text-muted">
+                        <span
+                          class="mt-0.5 font-mono text-xs text-accent"
+                          aria-hidden="true"
+                        >
+                          →
+                        </span>
+                        <span>
+                          {item.href ? (
+                            <a
+                              class="link-underline"
+                              href={item.href}
+                              {...(item.external
+                                ? { target: "_blank", rel: "noopener" }
+                                : {})}
+                            >
+                              {item.label}
+                            </a>
+                          ) : (
+                            item.label
+                          )}{" "}
+                          {item.rest}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
                 <div class="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
                   {e.spec.map(([k, v]) => (
                     <div class="bg-paper p-4">
@@ -412,39 +445,6 @@ const entries: Entry[] = [
                   </div>
                 )}
 
-                <div class="mt-10">
-                  <p class="text-sm font-semibold">
-                    You can check all of this yourself.
-                  </p>
-                  <ul class="mt-4 grid max-w-2xl gap-2.5">
-                    {e.links.map((item) => (
-                      <li class="flex items-start gap-3 text-sm text-muted">
-                        <span
-                          class="mt-0.5 font-mono text-xs text-accent"
-                          aria-hidden="true"
-                        >
-                          →
-                        </span>
-                        <span>
-                          {item.href ? (
-                            <a
-                              class="link-underline"
-                              href={item.href}
-                              {...(item.external
-                                ? { target: "_blank", rel: "noopener" }
-                                : {})}
-                            >
-                              {item.label}
-                            </a>
-                          ) : (
-                            item.label
-                          )}{" "}
-                          {item.rest}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
               </div>
             </details>
           </li>
