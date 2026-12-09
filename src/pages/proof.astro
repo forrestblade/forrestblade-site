@@ -275,7 +275,7 @@ const entries: Entry[] = [
           <Reveal as="li" fx="rise" delay={i * 90} class="bg-paper p-6 md:p-8">
             <h3 class="text-2xl font-semibold">{j.company}</h3>
             <p class="mt-2 text-sm font-medium">
-              {j.role}, {j.years}
+              {j.role}, <span class="whitespace-nowrap">{j.years}</span>
             </p>
             <div class="mt-5 grid max-w-xl gap-4 text-muted">
               {j.body.map((p) => (
