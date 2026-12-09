@@ -84,7 +84,7 @@ const host = (href: string) => href.replace(/^https?:\/\//, "");
             for small businesses.
           </p>
           <p class="mt-6 max-w-2xl text-lg text-muted">
-            I work for myself in McKinney, Texas, so the person you talk to is
+            I work on my own in McKinney, Texas, so the person you talk to is
             the person doing the work. If you aren't sure what you need yet,
             the free scan is the easy way in.
           </p>
@@ -229,16 +229,16 @@ const host = (href: string) => href.replace(/^https?:\/\//, "");
         <Reveal>
           <Eyebrow event="section_view" value="who_i_am" />
           <h2 class="display mt-6 text-[length:var(--text-section)]" data-repel>
-            I spent {SITE.years} years measuring websites for big companies
-            before I went out on my own.
+            I spent {SITE.years} years measuring websites for big companies,
+            and now I do that work for small businesses.
           </h2>
         </Reveal>
         <Reveal delay={100} class="lg:pt-12">
           <p class="max-w-xl text-muted lg:text-lg">
-            That work was for large hospitality and manufacturing companies,
-            where a small mistake shows up in a boardroom report. Now I do the
-            same kind of work for small businesses, and I build lists for
-            companies that need to know who to call next.
+            Those companies were in hospitality and manufacturing, where a
+            small mistake shows up in a boardroom report. I work the same way
+            on a local shop's website or ad budget, and on the lists I build
+            for companies that need to know who to call next.
           </p>
           <p class="mt-5 max-w-xl text-muted lg:text-lg">
             I write about what I'm working on at
@@ -313,12 +313,17 @@ const host = (href: string) => href.replace(/^https?:\/\//, "");
     position: absolute;
     inset: 0;
   }
-  .door-link:focus-visible {
-    outline: none;
-  }
-  .door:has(.door-link:focus-visible) {
-    outline: 3px solid var(--color-accent);
-    outline-offset: -3px;
+  /* Where :has() works, the focus ring moves from the heading link to the
+     whole door. Elsewhere the link keeps the site's normal focus ring. */
+  @supports selector(:has(a)) {
+    .door-link:focus-visible {
+      outline: none;
+      box-shadow: none;
+    }
+    .door:has(.door-link:focus-visible) {
+      outline: 3px solid var(--color-ink);
+      outline-offset: -3px;
+    }
   }
   .door-arrow {
     transition: transform 0.25s var(--ease-snap);
