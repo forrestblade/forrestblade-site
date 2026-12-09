@@ -40,7 +40,7 @@ function esc(s: string): string {
     .replace(/>/g, "&gt;");
 }
 
-/** Session clock, shared with the footer's uptime ticker. */
+/** Session clock: when this visit started, kept across pages. */
 function sessionStart(): number {
   const KEY = "fb_visit_start";
   const now = Date.now();

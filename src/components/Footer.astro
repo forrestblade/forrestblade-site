@@ -38,10 +38,7 @@ const year = new Date().getFullYear();
     {
       cta && (
         <div data-reveal class="border-b border-line pb-14 md:pb-20">
-          <p class="eyebrow">
-            next_step: <b>start</b>
-          </p>
-          <h2 class="display-giant mt-8 text-[clamp(2.2rem,8vw,7.5rem)]">
+          <h2 class="display-giant text-[clamp(2.2rem,8vw,7.5rem)]">
             <span class="mask-line">
               <span class="chars" data-titlefx="drop">Tell me what</span>
             </span>
@@ -93,7 +90,6 @@ const year = new Date().getFullYear();
           I'm in McKinney, TX. I sell data lists, build websites, and set up
           tracking and run ads for small businesses.
         </p>
-
       </div>
 
       <nav aria-label="Footer" class="text-sm">
@@ -141,7 +137,6 @@ const year = new Date().getFullYear();
       </nav>
 
       <div class="text-sm">
-        <p class="meta-line mb-4">contact: <b>open</b></p>
         <a
           class="font-mono text-ink/80 transition-colors hover:text-signal"
           href={`mailto:${SITE.email}`}>{SITE.email}</a
@@ -158,17 +153,10 @@ const year = new Date().getFullYear();
         </p>
       </div>
 
+      <!-- This page's real load numbers, measured in the visitor's own
+           browser after load (the layout script fills the slot). -->
       <div class="text-sm">
-        <p class="meta-line mb-4">status: <b>live</b></p>
-        <p class="font-mono text-muted">
-          <span id="footer-uptime" class="text-signal">measuring</span> this
-          visit
-        </p>
-        <a
-          class="mt-3 inline-block font-mono text-muted transition-colors hover:text-signal"
-          href="/how-this-site-is-measured">how this site is measured →</a
-        >
-        <p class="meta-line mt-4 max-w-[24ch]" hidden data-vitals></p>
+        <p class="max-w-[28ch] text-muted" hidden data-vitals></p>
       </div>
     </div>
   </div>
@@ -248,32 +236,5 @@ const year = new Date().getFullYear();
       trackCta("typed_chat", "keyboard");
       window.location.href = chatMark.href;
     });
-  }
-
-  // "measuring" ticker in the footer status: seconds across the whole visit.
-  // Start time is persisted so a full-page navigation does not reset it. A
-  // ticking number is not vestibular motion, so it runs regardless of the
-  // reduced-motion setting (this is why it looked frozen on iOS before).
-  // sessionStorage is wrapped in try/catch because it throws in some mobile
-  // private-browsing modes.
-  const el = document.getElementById("footer-uptime");
-  if (el) {
-    const KEY = "fb_visit_start";
-    let start = Date.now();
-    try {
-      const saved = Number(sessionStorage.getItem(KEY));
-      if (saved && !Number.isNaN(saved)) {
-        start = saved;
-      } else {
-        sessionStorage.setItem(KEY, String(start));
-      }
-    } catch (e) {
-      /* storage blocked: fall back to a per-page start */
-    }
-    const render = () => {
-      el.textContent = `${Math.floor((Date.now() - start) / 1000)}s`;
-    };
-    render();
-    setInterval(render, 1000);
   }
 </script>
