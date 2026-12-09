@@ -5,7 +5,6 @@
 
 export const SITE = {
   name: "Forrest Blade",
-  domain: "forrestblade.com",
   origin: "https://forrestblade.com",
   role: "Data lists, websites, and tracking and ads",
   email: "mail@forrestblade.com",
