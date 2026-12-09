@@ -40,7 +40,8 @@ function esc(s: string): string {
     .replace(/>/g, "&gt;");
 }
 
-/** Session clock: when this visit started, kept across pages. */
+/** Session clock: when this visit started. The layout's head script stamps
+ *  it on the first page of the visit, so it is kept across pages. */
 function sessionStart(): number {
   const KEY = "fb_visit_start";
   const now = Date.now();

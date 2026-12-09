@@ -380,6 +380,18 @@ const extraJsonLd = jsonLd
         window.__fbEvents = [];
       }
       if (!Array.isArray(window.__fbEvents)) window.__fbEvents = [];
+      // When this visit started, kept across pages. The event panel on
+      // /marketing counts its time column from here, so it has to be set on
+      // whichever page the visit starts on.
+      try {
+        if (!sessionStorage.getItem("fb_visit_start")) {
+          var firstTs = window.__fbEvents[0] && window.__fbEvents[0].__ts;
+          sessionStorage.setItem(
+            "fb_visit_start",
+            String(typeof firstTs === "number" ? firstTs : Date.now()),
+          );
+        }
+      } catch (e) {}
       var SPEC = {
         consent_update: 1,
         cta_click: 1,
