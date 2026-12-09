@@ -4,7 +4,7 @@ import Section from "../components/Section.astro";
 import Eyebrow from "../components/Eyebrow.astro";
 import CtaButton from "../components/CtaButton.astro";
 import Reveal from "../components/Reveal.astro";
-import { SITE } from "../lib/site";
+import { SITE, LISTS_HREF } from "../lib/site";
 
 const title = "About · Web Designer in McKinney & DFW | Forrest Blade";
 const description =
@@ -127,14 +127,32 @@ const tools = [
         site should have a job, the numbers should show whether it's doing
         it, and you own everything at the end.
       </p>
+
+      <h2>What I sell now</h2>
+      <p>
+        Websites are still a big part of the work, and so is the
+        <a class="link-underline" href="/marketing"
+          >tracking and ad management</a
+        > that goes with them. The newest part is
+        <a class="link-underline" href={LISTS_HREF}>data lists</a>. I build
+        lists of homes and businesses for roofers, solar service companies,
+        restoration crews and companies that sell to new businesses, so they
+        know who to call.
+      </p>
     </div>
 
     <div class="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2">
       <Reveal class="bg-paper p-6">
-        <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent">
-          tools_i_have_run
+        <p class="text-sm text-muted">
+          I have run all of these tools in {SITE.years} years of corporate
+          analytics work. This site deliberately runs a smaller stack, and you
+          can
+          <a class="link-underline" href="/how-this-site-is-measured"
+            >see exactly what and why</a
+          >. If none of these names mean anything to you, that is fine. They
+          are my job.
         </p>
-        <ul class="mt-4 flex flex-wrap gap-2">
+        <ul class="mt-5 flex flex-wrap gap-2">
           {
             tools.map((t) => (
               <li class="border border-line px-3 py-1 font-mono text-xs">
@@ -143,14 +161,6 @@ const tools = [
             ))
           }
         </ul>
-        <p class="mt-4 text-sm text-muted">
-          From eight years of corporate analytics work. This site deliberately
-          runs a smaller stack, and you can
-          <a class="link-underline" href="/how-this-site-is-measured"
-            >see exactly what and why</a
-          >. If none of these names mean anything to you, that is fine. They
-          are my job.
-        </p>
       </Reveal>
       <Reveal delay={80} class="bg-paper p-6">
         <p class="font-mono text-xs uppercase tracking-[0.08em] text-accent">
