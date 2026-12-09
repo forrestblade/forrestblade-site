@@ -191,13 +191,6 @@ function template({ title }) {
             },
             children: [
               { type: "div", props: { children: "forrestblade.com" } },
-              {
-                type: "div",
-                props: {
-                  style: { color: ACCENT },
-                  children: "get a free 5-minute website check",
-                },
-              },
             ],
           },
         },
