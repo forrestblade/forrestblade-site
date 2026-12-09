@@ -48,13 +48,10 @@ const next = [
     <Reveal delay={100}>
       <ol class="mt-10 border-t border-line">
         {
-          next.map((s, i) => (
-            <li class="grid grid-cols-[3.5rem_minmax(0,1fr)] items-baseline gap-4 border-b border-line py-6">
-              <span class="index-num text-2xl">0{i + 1}</span>
-              <div>
-                <h2 class="text-base font-semibold">{s.h}</h2>
-                <p class="mt-1 text-sm text-muted">{s.b}</p>
-              </div>
+          next.map((s) => (
+            <li class="border-b border-line py-6">
+              <h2 class="text-base font-semibold">{s.h}</h2>
+              <p class="mt-1 text-sm text-muted">{s.b}</p>
             </li>
           ))
         }
@@ -67,7 +64,7 @@ const next = [
     </Reveal>
 
     <Reveal delay={160} class="mt-10 flex flex-wrap gap-6 text-sm">
-      <a href="/proof" class="link-underline font-medium">Read case study 001 while you wait</a>
+      <a href="/proof" class="link-underline font-medium">Read the case studies while you wait</a>
       <a href="/how-this-site-is-measured" class="link-underline font-medium"
         >See how this site is measured</a
       >
