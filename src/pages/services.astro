@@ -57,19 +57,16 @@ const included = [
 
 const timeline = [
   {
-    days: "Days 1 to 3",
     h: "Plan",
-    b: "An audit of what exists, a short call, and an agreed page plan in plain words.",
+    b: "In the first three days I audit what you have, we have a short call, and we agree on a page plan in plain words.",
   },
   {
-    days: "Days 4 to 10",
     h: "Build",
-    b: "Design and build, with measurement wired in as the pages take shape.",
+    b: "Over the next week I design and build the site, and I wire in the measurement as the pages take shape.",
   },
   {
-    days: "Days 11 to 14",
     h: "Verify and hand off",
-    b: "The setup is tested end to end, then everything transfers with the guide.",
+    b: "In the last four days I test the setup end to end, and then I hand everything over with the guide.",
   },
 ];
 
@@ -257,10 +254,9 @@ const serviceJsonLd = {
       {
         timeline.map((t, i) => (
           <Reveal as="li" delay={i * 90} class="group">
-            <div class="border-t border-line pt-5 transition-colors group-hover:border-signal">
-              <span class="font-mono text-xs text-accent">{t.days}</span>
-            </div>
-            <h3 class="mt-4 text-2xl font-semibold md:text-3xl">{t.h}</h3>
+            <h3 class="border-t border-line pt-5 text-2xl font-semibold transition-colors group-hover:border-signal md:text-3xl">
+              {t.h}
+            </h3>
             <p class="mt-3 text-muted">{t.b}</p>
           </Reveal>
         ))
