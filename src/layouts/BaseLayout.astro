@@ -947,18 +947,18 @@ const extraJsonLd = jsonLd
               var t = nav ? nav.domContentLoadedEventEnd : 0;
               var kb =
                 bytes > 1048576
-                  ? (bytes / 1048576).toFixed(1) + " mb"
-                  : Math.max(1, Math.round(bytes / 1024)) + " kb";
+                  ? (bytes / 1048576).toFixed(1) + " MB"
+                  : Math.max(1, Math.round(bytes / 1024)) + " kB";
               var secs = (t / 1000).toFixed(2);
               slots.forEach(function (el) {
-                el.innerHTML =
-                  "this_page: <b>" +
-                  kb +
-                  "</b> \u00b7 <b>" +
-                  reqs +
-                  " requests</b> \u00b7 interactive <b>" +
+                el.textContent =
+                  "This page was ready in " +
                   secs +
-                  "s</b> \u00b7 measured locally";
+                  "s using " +
+                  reqs +
+                  " requests and " +
+                  kb +
+                  ", measured in your browser.";
                 el.hidden = false;
               });
             } catch (err) {
