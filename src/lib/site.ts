@@ -145,7 +145,7 @@ export const OPEN_SOURCE: readonly OpenSourceProject[] = [
     name: "tribunal",
     href: "https://github.com/forrestblade/tribunal",
     lang: ["TypeScript"],
-    body: "Tribunal is a Discord bot that lets a small server moderate itself by vote, from a short timeout up to a ban, and lifts each punishment when its time is up. It is TypeScript on discord.js and SQLite.",
+    body: "Tribunal is a Discord bot that lets a small server moderate itself by vote, from a short timeout up to a permanent ban, and lifts each timed punishment when its time is up. It is TypeScript on discord.js and SQLite.",
   },
   {
     name: "target-profile-scripts",
