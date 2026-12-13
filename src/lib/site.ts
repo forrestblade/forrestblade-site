@@ -106,23 +106,36 @@ export const OFFERS = [
   },
 ] as const;
 
-// Open source projects linked from the home page.
-export const OPEN_SOURCE = [
+// Open source projects linked from the home page. Each body says what the
+// project does in one or two sentences, using only what its public repo
+// shows. lang is the languages its code is written in (also used for the
+// structured data); post and docs are optional links.
+type OpenSourceProject = {
+  readonly name: string;
+  readonly href: string;
+  readonly lang: readonly string[];
+  readonly body: string;
+  readonly post?: string;
+  readonly docs?: string;
+};
+
+export const OPEN_SOURCE: readonly OpenSourceProject[] = [
   {
     name: "valence",
     href: "https://github.com/valencets/valence",
+    lang: ["TypeScript"],
     body: "Valence is a web framework for TypeScript. You describe the app in one config file and Valence builds the rest from that file, including the database tables, the admin panel and the API. I built it to teach myself how the pieces fit together.",
     post: `${BLOG_HREF}/valence`,
-    docs: "",
   },
   {
     name: "resultkit",
     href: "https://github.com/valencets/resultkit",
+    lang: ["TypeScript"],
     body: "Resultkit is a small TypeScript library for handling errors. It treats errors as values with Ok, Err, map, andThen and match, so a function says in its type that it can fail.",
     post: `${BLOG_HREF}/resultkit`,
     docs: "https://valencets.github.io/resultkit/",
   },
-] as const;
+];
 
 // Primary CTA text, used everywhere. Kept plain so it reads the same to a
 // local shop owner and a marketing lead.
