@@ -151,7 +151,7 @@ export const OPEN_SOURCE: readonly OpenSourceProject[] = [
     name: "target-profile-scripts",
     href: "https://github.com/forrestblade/target-profile-scripts",
     lang: ["TypeScript"],
-    body: "A TypeScript harness for testing Adobe Target profile scripts on your own machine: it runs them against sample requests, replays visitor sessions and lints them against Target's limits. It comes with 12 reusable scripts.",
+    body: "A TypeScript harness for testing Adobe Target profile scripts on your own machine: it runs them against sample requests, replays visitor sessions and lints them against Target's limits. It comes with a library of reusable scripts.",
   },
   {
     name: "lr5-liberation",
