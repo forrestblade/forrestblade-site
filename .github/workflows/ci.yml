@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check, test, build, links
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          # Vitest needs Node 22.12 or later; Cloudflare's build image may differ.
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Unit tests (Vitest)
+        run: npm test
+
+      - name: Type and template check (astro check)
+        run: npm run check
+
+      - name: Build
+        run: npm run build
+
+      - name: Internal link check of dist/
+        run: npm run check:links
