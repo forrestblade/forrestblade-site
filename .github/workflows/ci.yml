@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   check:
-    name: Check, test, build, links
+    name: Check, test, build, links, a11y
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -40,3 +40,8 @@ jobs:
 
       - name: Internal link check of dist/
         run: npm run check:links
+
+      # axe-core in headless Chrome against every built page. ubuntu-latest
+      # ships Google Chrome at /usr/bin/google-chrome; the script finds it.
+      - name: Accessibility check of dist/ (axe-core)
+        run: npm run check:a11y
