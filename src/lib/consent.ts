@@ -62,8 +62,26 @@ export function initConsentBanner(): void {
 
   banner.hidden = false;
 
+  // The banner is fixed to the bottom edge, so it would cover whatever
+  // keyboard focus lands on behind it (WCAG 2.4.11). While it is up, keep
+  // its height as scroll padding, and as room under the footer so the last
+  // links can scroll clear of it. Both go away with the banner.
+  const root = document.documentElement;
+  const reserve = () => {
+    const h = `${banner.offsetHeight}px`;
+    root.style.scrollPaddingBottom = h;
+    document.body.style.paddingBottom = h;
+  };
+  reserve();
+  const ro =
+    typeof ResizeObserver === "function" ? new ResizeObserver(reserve) : null;
+  ro?.observe(banner);
+
   const decide = (state: ConsentState) => {
     applyConsent(state);
+    ro?.disconnect();
+    root.style.scrollPaddingBottom = "";
+    document.body.style.paddingBottom = "";
     banner.hidden = true;
     banner.remove();
     // Return focus to the document so keyboard users are not stranded.
