@@ -16,7 +16,8 @@
     "astro": "astro",
     "og": "node scripts/generate-og.mjs",
     "favicons": "node scripts/generate-favicons.mjs",
-    "indexnow": "node scripts/submit-indexnow.mjs"
+    "indexnow": "node scripts/submit-indexnow.mjs",
+    "check:links:external": "node scripts/check-external-links.mjs"
   },
   "dependencies": {
     "astro": "^5.6.0"
