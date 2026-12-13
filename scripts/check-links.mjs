@@ -8,8 +8,9 @@
  * on the target page. Same-site means root-relative, relative, or an absolute
  * URL on SITE_HOST (canonical, og:url, og:image, sitemap <loc>).
  *
- * External links are not fetched: they make CI flaky and depend on other
- * people's servers.
+ * External links are not fetched here: they make CI flaky and depend on other
+ * people's servers. scripts/check-external-links.mjs (npm run
+ * check:links:external) checks them on its own, outside the default CI run.
  *
  * Usage: node scripts/check-links.mjs [distDir]   (default: dist)
  */

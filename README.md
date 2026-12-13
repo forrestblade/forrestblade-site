@@ -51,6 +51,7 @@ regenerates the Open Graph images (`npm run og`).
 | `npm test`      | Vitest tests for the form function (fetch is mocked)     |
 | `npm run check` | `astro check` (types and templates)                      |
 | `npm run check:links` | Checks internal links and anchors in dist (build first) |
+| `npm run check:links:external` | Fetches every outside link in dist (HEAD, then GET), about one request a second per host; reports dead, redirected and not-checked links (build first; `--strict` also fails on redirects) |
 | `npm run check:a11y` | Runs axe-core on every page in dist in headless Chrome (build first; `CHROME_PATH` if Chrome is elsewhere) |
 
 CI (`.github/workflows/ci.yml`) runs `npm test`, `npm run check`,
@@ -58,6 +59,12 @@ CI (`.github/workflows/ci.yml`) runs `npm test`, `npm run check`,
 for pushes to main and for pull requests. Vitest and puppeteer-core need
 Node 22.12 or later. The a11y check fails on any axe violation except the
 open design decisions listed in `KNOWN` in `scripts/check-a11y.mjs`.
+
+The outside link check is not in CI, because other people's servers flake.
+It has its own workflow (`.github/workflows/links.yml`, run by hand from the
+Actions tab) and runs locally with `npm run check:links:external`. Links that
+answer 401, 403, 429 or 503, and Google search URLs, are reported as "not
+checked" and do not fail it.
 
 ---
 
