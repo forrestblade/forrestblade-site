@@ -399,6 +399,7 @@ const included = [
               format="webp"
               quality={80}
               widths={[500, 800, 1100]}
+              width={Math.min(1100, plates[0].img.width)}
               sizes="(min-width: 768px) 46vw, 94vw"
             />
           </div>
@@ -422,6 +423,7 @@ const included = [
                     format="webp"
                     quality={78}
                     widths={[440, 760, 1100]}
+                    width={Math.min(1100, p.img.width)}
                     sizes="(min-width: 768px) 46vw, 94vw"
                   />
                 </div>
