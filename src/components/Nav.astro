@@ -197,4 +197,17 @@ const onAudit = path === CTA_HREF;
 
   applyChrome();
   window.addEventListener("scroll", applyChrome, { passive: true });
+
+  // The header is sticky, so anything the browser scrolls into view for
+  // keyboard focus or an #anchor would otherwise stop underneath it (WCAG
+  // 2.4.11). Its height becomes the page's top scroll padding.
+  if (header) {
+    const reserve = () => {
+      document.documentElement.style.scrollPaddingTop = `${header.offsetHeight}px`;
+    };
+    reserve();
+    if (typeof ResizeObserver === "function") {
+      new ResizeObserver(reserve).observe(header);
+    }
+  }
 </script>
