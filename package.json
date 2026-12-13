@@ -10,6 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "test": "vitest run",
     "astro": "astro",
     "og": "node scripts/generate-og.mjs",
     "favicons": "node scripts/generate-favicons.mjs",
@@ -24,6 +25,7 @@
     "@tailwindcss/vite": "^4.1.0",
     "satori": "^0.12.0",
     "tailwindcss": "^4.1.0",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "vitest": "^5.1.2"
   }
 }
