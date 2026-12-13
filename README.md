@@ -19,7 +19,7 @@ here is part of the offer, not overhead.
 
 ## 1. Local setup
 
-Requirements: Node 20+ and npm.
+Requirements: Node 22.12 or later (what CI uses) and npm.
 
 ```bash
 npm install
@@ -267,7 +267,7 @@ false success.
    - Framework preset: Astro
    - Build command: `npm run build`
    - Build output directory: `dist`
-   - Environment variable `NODE_VERSION` = `20`
+   - Environment variable `NODE_VERSION` = `22`
 4. Add environment variables (Production and Preview):
    - Plaintext: `PUBLIC_GTM_ID`, `PUBLIC_TURNSTILE_SITE_KEY`
    - Encrypted (Secret): `TURNSTILE_SECRET_KEY`, `HUBSPOT_TOKEN`, `RESEND_API_KEY`
