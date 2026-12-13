@@ -31,15 +31,23 @@ if (!existsSync(root)) {
 
 /**
  * Violations that need a design decision, so they warn instead of fail.
- * Each entry: axe rule id, page path, and a substring of the element's
- * selector. Remove an entry once its decision is made and applied.
+ * Each entry: axe rule id, page path, and either a substring of the
+ * element's selector or a RegExp the whole selector must match. Remove an
+ * entry once its decision is made and applied.
  */
 const KNOWN = [
   // Small "(if you have one)" / "(optional)" hints at muted/70 on the dark
   // form panel: 3.96:1, needs 4.5:1.
   { rule: "color-contrast", page: "/audit", target: ".text-muted\\/70" },
-  // Dimmed older rows of the decorative dataLayer console.
-  { rule: "color-contrast", page: "/marketing", target: ".console-" },
+  // Rows 8 and older of the decorative dataLayer console are dimmed to
+  // opacity 0.72: the timestamp (3.59:1) and the param names (4.16:1) fall
+  // under 4.5:1. Only those two elements, only in those rows.
+  {
+    rule: "color-contrast",
+    page: "/marketing",
+    target:
+      /^\.console-row\[data-state="\w+"\]:nth-child\((?:[89]|[1-9]\d+)\) > (?:\.console-t|\.console-params > \.console-kv:nth-child\(\d+\) > b)$/,
+  },
 ];
 
 const VIEWPORTS = [
@@ -115,7 +123,12 @@ const pages = readdirSync(root)
   .sort();
 
 const isKnown = (page, rule, target) =>
-  KNOWN.some((k) => k.rule === rule && k.page === page && target.includes(k.target));
+  KNOWN.some(
+    (k) =>
+      k.rule === rule &&
+      k.page === page &&
+      (k.target instanceof RegExp ? k.target.test(target) : target.includes(k.target)),
+  );
 
 const browser = await puppeteer.launch({
   executablePath,
