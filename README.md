@@ -48,6 +48,13 @@ regenerates the Open Graph images (`npm run og`).
 | `npm run build` | Generates OG images, then builds the static site to dist |
 | `npm run og`    | Regenerates OG images only                               |
 | `npm run preview` | Preview the built static output                        |
+| `npm test`      | Vitest tests for the form function (fetch is mocked)     |
+| `npm run check` | `astro check` (types and templates)                      |
+| `npm run check:links` | Checks internal links and anchors in dist (build first) |
+
+CI (`.github/workflows/ci.yml`) runs `npm test`, `npm run check`,
+`npm run build` and `npm run check:links` on Node 22 for pushes to main and
+for pull requests. Vitest needs Node 22.12 or later.
 
 ---
 
