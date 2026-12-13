@@ -39,7 +39,15 @@
     <span class="console-cols-status">status</span>
   </div>
 
-  <ol id="console-lines" class="console-lines" aria-hidden="true"></ol>
+  <!-- Hidden from screen readers (the note above says what it shows), so
+       it stays out of the tab order too: Chrome would otherwise make the
+       scrolling list a nameless tab stop inside aria-hidden content. -->
+  <ol
+    id="console-lines"
+    class="console-lines"
+    aria-hidden="true"
+    tabindex="-1"
+  ></ol>
 
   <p class="console-foot">
     <span id="console-tally" class="console-tally">0 events · 0 held · 0 sent</span>
