@@ -29,6 +29,13 @@ describe("descriptionsIn", () => {
     ]);
   });
 
+  it("reads a description that has a raw > in it", () => {
+    const text = `Send it ${"x".repeat(150)} -> done > now`;
+    const html = `<meta name="description" content="${text}"><meta property="og:description" content='a > b'>`;
+    expect(descriptionsIn(html).map((d) => d.text)).toEqual([text, "a > b"]);
+    expect(tooLong(html).map((d) => d.key)).toEqual(["description"]);
+  });
+
   it("counts characters after decoding, not bytes or entity text", () => {
     const [d] = descriptionsIn(`<meta name="description" content="what&#39;s · é">`);
     expect(d.length).toBe(10);

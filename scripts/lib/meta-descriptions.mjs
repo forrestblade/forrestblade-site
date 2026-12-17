@@ -36,7 +36,8 @@ function attrs(tag) {
 /** [{ key, text, length }] for each description meta tag in the HTML. */
 export function descriptionsIn(html) {
   const found = [];
-  for (const m of html.matchAll(/<meta\b[^>]*>/gi)) {
+  // A quoted value may hold a raw ">" (Astro escapes only & and " in attributes).
+  for (const m of html.matchAll(/<meta\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi)) {
     const a = attrs(m[0]);
     const key = (a.name ?? a.property ?? "").toLowerCase();
     if (!KEYS.has(key) || a.content === undefined) continue;
