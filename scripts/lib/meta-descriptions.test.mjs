@@ -1,0 +1,50 @@
+import { describe, expect, it } from "vitest";
+import { MAX_DESCRIPTION, decodeEntities, descriptionsIn, tooLong } from "./meta-descriptions.mjs";
+
+describe("decodeEntities", () => {
+  it("decodes the named and numeric entities Astro writes", () => {
+    expect(decodeEntities("McKinney &amp; DFW &#38; what&#39;s &#x27;x&#x27; &quot;q&quot;")).toBe(
+      `McKinney & DFW & what's 'x' "q"`,
+    );
+  });
+
+  it("leaves unknown entities as they are", () => {
+    expect(decodeEntities("a &bogus; b")).toBe("a &bogus; b");
+  });
+});
+
+describe("descriptionsIn", () => {
+  it("reads name and property tags in any attribute order and quote style", () => {
+    const html = `
+      <meta charset="utf-8"><meta name="viewport" content="width=device-width">
+      <meta name="description" content="One &amp; two">
+      <meta content='Three' property="og:description">
+      <meta name="twitter:description" content="Four">
+      <meta property="og:title" content="Not a description">
+    `;
+    expect(descriptionsIn(html).map((d) => [d.key, d.text, d.length])).toEqual([
+      ["description", "One & two", 9],
+      ["og:description", "Three", 5],
+      ["twitter:description", "Four", 4],
+    ]);
+  });
+
+  it("counts characters after decoding, not bytes or entity text", () => {
+    const [d] = descriptionsIn(`<meta name="description" content="what&#39;s · é">`);
+    expect(d.length).toBe(10);
+  });
+});
+
+describe("tooLong", () => {
+  const meta = (n) => `<meta name="description" content="${"x".repeat(n)}">`;
+
+  it("allows exactly the limit and flags one character over", () => {
+    expect(MAX_DESCRIPTION).toBe(160);
+    expect(tooLong(meta(160))).toEqual([]);
+    expect(tooLong(meta(161)).map((d) => d.length)).toEqual([161]);
+  });
+
+  it("counts an entity as the one character it stands for", () => {
+    expect(tooLong(`<meta name="description" content="${"x".repeat(159)}&amp;">`)).toEqual([]);
+  });
+});

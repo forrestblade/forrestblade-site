@@ -13,6 +13,7 @@
     "test": "vitest run",
     "check:links": "node scripts/check-links.mjs",
     "check:a11y": "node scripts/check-a11y.mjs",
+    "check:meta": "node scripts/check-meta.mjs",
     "astro": "astro",
     "og": "node scripts/generate-og.mjs",
     "favicons": "node scripts/generate-favicons.mjs",
