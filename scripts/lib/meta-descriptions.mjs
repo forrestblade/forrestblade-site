@@ -25,6 +25,11 @@ export function decodeEntities(s) {
   });
 }
 
+/** Length in characters (code points); an emoji counts once, not as two UTF-16 units. */
+export function countCharacters(text) {
+  return [...text].length;
+}
+
 function attrs(tag) {
   const out = {};
   for (const m of tag.matchAll(/([a-z:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
@@ -42,7 +47,7 @@ export function descriptionsIn(html) {
     const key = (a.name ?? a.property ?? "").toLowerCase();
     if (!KEYS.has(key) || a.content === undefined) continue;
     const text = decodeEntities(a.content);
-    found.push({ key, text, length: [...text].length });
+    found.push({ key, text, length: countCharacters(text) });
   }
   return found;
 }

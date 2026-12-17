@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MAX_DESCRIPTION, decodeEntities, descriptionsIn, tooLong } from "./meta-descriptions.mjs";
+import { MAX_DESCRIPTION, countCharacters, decodeEntities, descriptionsIn, tooLong } from "./meta-descriptions.mjs";
 
 describe("decodeEntities", () => {
   it("decodes the named and numeric entities Astro writes", () => {
@@ -39,6 +39,20 @@ describe("descriptionsIn", () => {
   it("counts characters after decoding, not bytes or entity text", () => {
     const [d] = descriptionsIn(`<meta name="description" content="what&#39;s · é">`);
     expect(d.length).toBe(10);
+  });
+});
+
+describe("character counting", () => {
+  it("counts an astral character once, not as two UTF-16 units", () => {
+    const [d] = descriptionsIn(`<meta name="description" content="a😀b">`);
+    expect(d.length).toBe(3);
+    expect(countCharacters("😀")).toBe(1);
+  });
+
+  it("passes 160 emoji and fails 161", () => {
+    const meta = (n) => `<meta name="description" content="${"😀".repeat(n)}">`;
+    expect(tooLong(meta(MAX_DESCRIPTION))).toEqual([]);
+    expect(tooLong(meta(MAX_DESCRIPTION + 1))).toHaveLength(1);
   });
 });
 
