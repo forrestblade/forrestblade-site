@@ -143,6 +143,7 @@
 /* ---------------------------------------------------------------- base --- */
 html {
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
   scroll-behavior: smooth;
   background-color: var(--color-paper);
 }
@@ -156,7 +157,13 @@ body {
   font-synthesis-weight: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  /* clip, not just hidden: hidden on body passes to the viewport, and phones
+     still widen the page while a slide-in is off to the side (up to 488px
+     at 375px on /websites). clip on html and body keeps it at the screen
+     width and, unlike hidden, leaves position: sticky working. hidden stays
+     as the fallback for browsers without clip. */
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 h1,
