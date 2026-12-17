@@ -59,8 +59,11 @@ CI (`.github/workflows/ci.yml`) runs `npm test`, `npm run check`,
 `npm run build`, `npm run check:links` and `npm run check:a11y` on Node 22
 for pushes to main and for pull requests. Vitest needs Node 22.12 or
 later, 24, or 26 and later (`^22.12.0 || ^24.0.0 || >=26.0.0`), and
-puppeteer-core needs 22.12 or later. The a11y check fails on any axe violation except the
-open design decisions listed in `KNOWN` in `scripts/check-a11y.mjs`.
+puppeteer-core needs 22.12 or later. The a11y check fails on any axe
+violation except the open design decisions listed in `KNOWN` in
+`scripts/check-a11y.mjs`, and it also fails when a `KNOWN` entry matches
+nothing, so a decided entry gets removed. On `/marketing` it fires 12
+events first, so the dimmed rows of the event console are checked too.
 
 The outside link check is not in CI, because other people's servers flake.
 It has its own workflow (`.github/workflows/links.yml`, run by hand from the

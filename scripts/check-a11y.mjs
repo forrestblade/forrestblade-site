@@ -122,13 +122,35 @@ const pages = readdirSync(root)
   .map((f) => (f === "index.html" ? "/" : `/${f.slice(0, -5)}`))
   .sort();
 
-const isKnown = (page, rule, target) =>
-  KNOWN.some(
+/** Index of the KNOWN entry that covers this violation, or -1. */
+const knownIndex = (page, rule, target) =>
+  KNOWN.findIndex(
     (k) =>
       k.rule === rule &&
       k.page === page &&
       (k.target instanceof RegExp ? k.target.test(target) : target.includes(k.target)),
   );
+// KNOWN entries that covered at least one violation in this run. An entry
+// that covers nothing fails the check, so a fixed decision gets its entry
+// removed and an entry cannot silently stop matching.
+const usedKnown = new Set();
+
+// The /marketing console shows events as they fire, newest first, and dims
+// rows 8 and older. A fresh page load shows one row, so the check fires
+// enough spec events to fill it and the dimmed rows are audited too.
+const CONSOLE_FILL = 12;
+async function fillConsole(page) {
+  await page.evaluate((n) => {
+    if (!document.getElementById("console-lines")) return;
+    for (let i = 0; i < n; i++) {
+      window.dispatchEvent(
+        new CustomEvent("fb:event", {
+          detail: { event: "cta_click", cta_id: `check_${i}`, cta_location: "a11y", __ts: Date.now() },
+        }),
+      );
+    }
+  }, CONSOLE_FILL);
+}
 
 const browser = await puppeteer.launch({
   executablePath,
@@ -156,6 +178,7 @@ async function audit(vp, path) {
       }
       window.scrollTo(0, 0);
     });
+    await fillConsole(page);
     await new Promise((r) => setTimeout(r, 300));
     await page.evaluate(axeSource);
     const result = await page.evaluate(
@@ -180,7 +203,9 @@ try {
       for (const v of results[j]) {
         for (const node of v.nodes) {
           const target = node.target.join(" ");
-          const known = isKnown(path, v.id, target);
+          const k = knownIndex(path, v.id, target);
+          const known = k !== -1;
+          if (known) usedKnown.add(k);
           if (known) warnings++;
           else failures++;
           console.log(
@@ -194,6 +219,14 @@ try {
   await browser.close();
   server.close();
 }
+
+KNOWN.forEach((k, i) => {
+  if (usedKnown.has(i)) return;
+  failures++;
+  console.log(
+    `FAIL KNOWN entry ${i} (${k.rule} on ${k.page}) matched nothing: remove it, or fix the check so it reaches that element`,
+  );
+});
 
 const checked = `${pages.length} pages at ${VIEWPORTS.length} widths`;
 if (failures) {
