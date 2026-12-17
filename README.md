@@ -19,7 +19,8 @@ here is part of the offer, not overhead.
 
 ## 1. Local setup
 
-Requirements: Node 22.12 or later (what CI uses) and npm.
+Requirements: Node 22 (22.12 or later, what CI uses), 24, or 26 and later,
+and npm. Vitest does not support Node 23 or 25.
 
 ```bash
 npm install
@@ -56,8 +57,9 @@ regenerates the Open Graph images (`npm run og`).
 
 CI (`.github/workflows/ci.yml`) runs `npm test`, `npm run check`,
 `npm run build`, `npm run check:links` and `npm run check:a11y` on Node 22
-for pushes to main and for pull requests. Vitest and puppeteer-core need
-Node 22.12 or later. The a11y check fails on any axe violation except the
+for pushes to main and for pull requests. Vitest needs Node 22.12 or
+later, 24, or 26 and later (`^22.12.0 || ^24.0.0 || >=26.0.0`), and
+puppeteer-core needs 22.12 or later. The a11y check fails on any axe violation except the
 open design decisions listed in `KNOWN` in `scripts/check-a11y.mjs`.
 
 The outside link check is not in CI, because other people's servers flake.
