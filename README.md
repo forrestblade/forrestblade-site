@@ -19,7 +19,8 @@ here is part of the offer, not overhead.
 
 ## 1. Local setup
 
-Requirements: Node 20+ and npm.
+Requirements: Node 22 (22.12 or later, what CI uses), 24, or 26 and later,
+and npm. Vitest does not support Node 23 or 25.
 
 ```bash
 npm install
@@ -48,6 +49,29 @@ regenerates the Open Graph images (`npm run og`).
 | `npm run build` | Generates OG images, then builds the static site to dist |
 | `npm run og`    | Regenerates OG images only                               |
 | `npm run preview` | Preview the built static output                        |
+| `npm test`      | Vitest tests for the form function (fetch is mocked) and the check scripts |
+| `npm run check` | `astro check` (types and templates)                      |
+| `npm run check:links` | Checks internal links and anchors in dist (build first) |
+| `npm run check:meta` | Fails on any meta description in dist over 160 characters (build first) |
+| `npm run check:links:external` | Fetches every outside link in dist (HEAD, then GET), about one request a second per host; reports dead, redirected and not-checked links (build first; `--strict` also fails on redirects) |
+| `npm run check:a11y` | Runs axe-core on every page in dist in headless Chrome (build first; `CHROME_PATH` if Chrome is elsewhere) |
+
+CI (`.github/workflows/ci.yml`) runs `npm test`, `npm run check`,
+`npm run build`, `npm run check:links`, `npm run check:meta` and
+`npm run check:a11y` on Node 22
+for pushes to main and for pull requests. Vitest needs Node 22.12 or
+later, 24, or 26 and later (`^22.12.0 || ^24.0.0 || >=26.0.0`), and
+puppeteer-core needs 22.12 or later. The a11y check fails on any axe
+violation except the open design decisions listed in `KNOWN` in
+`scripts/check-a11y.mjs`, and it also fails when a `KNOWN` entry matches
+nothing, so a decided entry gets removed. On `/marketing` it fires 12
+events first, so the dimmed rows of the event console are checked too.
+
+The outside link check is not in CI, because other people's servers flake.
+It has its own workflow (`.github/workflows/links.yml`, run by hand from the
+Actions tab) and runs locally with `npm run check:links:external`. Links that
+answer 401, 403, 429 or 503, and Google search URLs, are reported as "not
+checked" and do not fail it.
 
 ---
 
@@ -250,7 +274,7 @@ false success.
    - Framework preset: Astro
    - Build command: `npm run build`
    - Build output directory: `dist`
-   - Environment variable `NODE_VERSION` = `20`
+   - Environment variable `NODE_VERSION` = `22`
 4. Add environment variables (Production and Preview):
    - Plaintext: `PUBLIC_GTM_ID`, `PUBLIC_TURNSTILE_SITE_KEY`
    - Encrypted (Secret): `TURNSTILE_SECRET_KEY`, `HUBSPOT_TOKEN`, `RESEND_API_KEY`

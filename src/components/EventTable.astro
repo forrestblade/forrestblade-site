@@ -7,7 +7,14 @@ interface Props {
 const { showGa4 = true } = Astro.props;
 ---
 
-<div class="overflow-x-auto">
+<!-- The table scrolls sideways on narrow screens, so the scroll box takes
+     keyboard focus (arrow keys scroll it) and is named for screen readers. -->
+<div
+  class="overflow-x-auto"
+  tabindex="0"
+  role="region"
+  aria-label="The event spec"
+>
   <table class="w-full border-collapse text-left text-sm">
     <thead>
       <tr class="border-b border-line">

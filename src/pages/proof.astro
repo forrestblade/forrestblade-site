@@ -199,7 +199,7 @@ const entries: Entry[] = [
       "I needed a marketing site with two jobs. It had to explain the offer in plain language and demonstrate the measurement setup that comes with every build. Since there was no client work to show yet, the site itself had to carry the demonstration.",
     ],
     shipped: [
-      "The core pages: home, services, work, about, and the audit form",
+      "The core pages: home, services, proof, about, and the audit form",
       "GA4 and Google Tag Manager configured with a documented event spec",
       "Consent banner wired so no third-party script loads before acceptance",
       "Form delivery to CRM and inbox, with failed deliveries saved",
@@ -207,7 +207,7 @@ const entries: Entry[] = [
       "Handoff documentation, published as the measurement page",
     ],
     facts: [
-      ["~13 KB", "First-party JavaScript", "total JavaScript written for the site"],
+      ["~19.5 KB", "First-party JavaScript", "all JavaScript written for the site, each file gzipped on its own and added up (~48 KB uncompressed); no page loads all of it"],
       ["< 90 KB", "Fonts", "self-hosted fonts, no CDN"],
       ["0", "Scripts before consent", "third-party scripts loaded before you choose*"],
       ["$0/mo", "Hosting cost", "static hosting on Cloudflare"],
@@ -315,8 +315,8 @@ const entries: Entry[] = [
               >
                 <Reveal fx="slide-l" delay={i * 80}>
                   <div class="grid gap-3 md:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)_3rem] md:items-baseline md:gap-8">
-                    <div>
-                      <h3 class="text-2xl font-semibold md:text-[2rem] md:leading-[1.05]">
+                    <div class="min-w-0">
+                      <h3 class="text-2xl font-semibold wrap-anywhere md:text-[2rem] md:leading-[1.05]">
                         {e.name}
                       </h3>
                       <p class="ledger-body mt-2 max-w-xl text-sm text-muted">

@@ -106,23 +106,66 @@ export const OFFERS = [
   },
 ] as const;
 
-// Open source projects linked from the home page.
-export const OPEN_SOURCE = [
+// Open source projects linked from the home page. Each body says what the
+// project does in one or two sentences, using only what its public repo
+// shows. lang is the languages its code is written in (also used for the
+// structured data); post and docs are optional links.
+type OpenSourceProject = {
+  readonly name: string;
+  readonly href: string;
+  readonly lang: readonly string[];
+  readonly body: string;
+  readonly post?: string;
+  readonly docs?: string;
+};
+
+export const OPEN_SOURCE: readonly OpenSourceProject[] = [
   {
     name: "valence",
     href: "https://github.com/valencets/valence",
-    body: "Valence is a web framework for TypeScript. You describe the app in one config file and Valence builds the rest from that file, including the database tables, the admin panel and the API. I built it to teach myself how the pieces fit together.",
+    lang: ["TypeScript"],
+    body: "Valence is a web framework for TypeScript. You describe the app in one config file, and Valence builds the Postgres tables, the admin panel and the REST and GraphQL APIs from it.",
     post: `${BLOG_HREF}/valence`,
-    docs: "",
   },
   {
     name: "resultkit",
     href: "https://github.com/valencets/resultkit",
-    body: "Resultkit is a small TypeScript library for handling errors. It treats errors as values with Ok, Err, map, andThen and match, so a function says in its type that it can fail.",
+    lang: ["TypeScript"],
+    body: "Resultkit is a small TypeScript library that treats errors as values with Ok, Err, map, andThen and match, so a function says in its type that it can fail. It ships an ESLint preset that bans throw, try/catch and switch.",
     post: `${BLOG_HREF}/resultkit`,
     docs: "https://valencets.github.io/resultkit/",
   },
-] as const;
+  {
+    name: "sentinel",
+    href: "https://github.com/forrestblade/sentinel",
+    lang: ["Python", "Rust", "TypeScript"],
+    body: "Sentinel runs beside the pi coding agent and allows or blocks each tool call by rules kept outside the model's prompt, then writes a signed, hash-chained receipt for every call that runs. The server is in Python and Rust, and the pi extension in TypeScript.",
+  },
+  {
+    name: "tribunal",
+    href: "https://github.com/forrestblade/tribunal",
+    lang: ["TypeScript"],
+    body: "Tribunal is a Discord bot that lets a small server moderate itself by vote, from a short timeout up to a permanent ban, and lifts each timed punishment when its time is up. It is TypeScript on discord.js and SQLite.",
+  },
+  {
+    name: "target-profile-scripts",
+    href: "https://github.com/forrestblade/target-profile-scripts",
+    lang: ["TypeScript"],
+    body: "A TypeScript harness for testing Adobe Target profile scripts on your own machine: it runs them against sample requests, replays visitor sessions and lints them against Target's limits. It comes with a library of reusable scripts.",
+  },
+  {
+    name: "lr5-liberation",
+    href: "https://github.com/forrestblade/lr5-liberation",
+    lang: ["Python", "TypeScript"],
+    body: "A security advisory for the camera module in the Litter-Robot 5 Pro, showing how someone on the same network can take full control of its cameras. It ships a Python audit toolkit and a TypeScript dashboard that serves the camera feed locally.",
+  },
+  {
+    name: "Cracked-Oura",
+    href: "https://github.com/forrestblade/Cracked-Oura",
+    lang: ["Python", "TypeScript"],
+    body: "Reads an Oura Ring 4 directly over Bluetooth and shows the data in a local dashboard, with no Oura account or cloud. I wrote the Python ring client and sync pipeline on top of EIrno's Cracked-Oura dashboard and the open_ring decoders.",
+  },
+];
 
 // Primary CTA text, used everywhere. Kept plain so it reads the same to a
 // local shop owner and a marketing lead.

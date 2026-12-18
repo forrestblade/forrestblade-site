@@ -12,7 +12,7 @@ import {
   OPEN_SOURCE,
 } from "../lib/site";
 
-const title = "Forrest Blade · Data Lists, Websites, Tracking & Ads · McKinney, TX";
+const title = "Forrest Blade · Data Lists, Websites & Ads · McKinney, TX";
 const description =
   "I'm Forrest Blade in McKinney, TX. I sell data lists of homes and businesses, build websites, and set up tracking and run ads for small businesses.";
 
@@ -35,7 +35,7 @@ const codeJsonLd = OPEN_SOURCE.map((p) => ({
   name: p.name,
   description: p.body,
   codeRepository: p.href,
-  programmingLanguage: "TypeScript",
+  programmingLanguage: p.lang.length === 1 ? p.lang[0] : [...p.lang],
   author: { "@id": `${SITE.origin}/#person` },
 }));
 
@@ -270,17 +270,31 @@ const host = (href: string) => href.replace(/^https?:\/\//, "");
     <div class="mt-10 grid gap-px border border-line bg-line md:grid-cols-2">
       {
         OPEN_SOURCE.map((p, i) => (
-          <Reveal fx="tip" delay={i * 90} class="flex flex-col bg-paper p-7 md:p-9">
-            <h3 class="text-2xl font-semibold md:text-3xl">{p.name}</h3>
+          <Reveal
+            fx="tip"
+            delay={(i % 2) * 90}
+            class="flex flex-col bg-paper p-7 md:p-9 md:last:odd:col-span-2"
+          >
+            <h3 class="text-2xl font-semibold break-words md:text-3xl">{p.name}</h3>
+            <p class="mt-2 font-mono text-xs font-medium uppercase tracking-[0.08em] text-muted">
+              <span class="sr-only">Written in </span>
+              {p.lang.join(" · ")}
+            </p>
             <p class="mt-3 max-w-xl text-muted">{p.body}</p>
             <p class="mt-auto flex flex-wrap gap-x-6 gap-y-2 pt-8 font-mono text-xs font-medium uppercase tracking-[0.08em]">
-              <a class="link-underline" href={p.href}>Code on GitHub</a>
+              <a class="link-underline" href={p.href}>
+                Code on GitHub<span class="sr-only">: {p.name}</span>
+              </a>
               {p.docs && (
                 <a class="link-underline" href={p.docs}>
-                  Docs
+                  Docs<span class="sr-only">: {p.name}</span>
                 </a>
               )}
-              <a class="link-underline" href={p.post}>Blog post</a>
+              {p.post && (
+                <a class="link-underline" href={p.post}>
+                  Blog post<span class="sr-only">: {p.name}</span>
+                </a>
+              )}
             </p>
           </Reveal>
         ))

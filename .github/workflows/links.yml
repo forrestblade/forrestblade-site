@@ -1,0 +1,31 @@
+name: Outside links
+
+# Optional and separate from CI: outside servers flake, so a dead or slow
+# third-party site must never block a push or pull request. Run it by hand
+# from the Actions tab. To run it on a timer, add a schedule trigger here.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  external-links:
+    name: Check outside links in dist/
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Outside link check (slow, about one request a second per host)
+        run: npm run check:links:external
